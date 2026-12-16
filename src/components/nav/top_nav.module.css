@@ -1,74 +1,95 @@
 .nav {
-  -webkit-app-region: drag;
-  padding: var(--pad);
-  margin: calc(-1 * var(--pad));
+	-webkit-app-region: drag;
+	padding: var(--pad);
+	margin: calc(-1 * var(--pad));
 
-  display: flex;
-  align-items: center;
+	display: flex;
+	align-items: center;
 }
 
 .larp {
 	display: block;
-	width: 90px;
+	width: 80px;
 }
 
 .main {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
 
-  flex: 1;
+	flex: 1;
 
-  pointer-events: none;
+	pointer-events: none;
+}
+
+.arrows {
+	display: flex;
+	border-radius: 50px;
+	box-shadow: inset 0 0 0 1px var(--separator-base);
 }
 
 .controls {
-  display: flex;
-  gap: 4px;
+	display: flex;
+	gap: 4px;
 }
 
 .windowControls {
-  flex: 1;
-  justify-content: end;
-  pointer-events: none;
+	flex: 1;
+	justify-content: end;
+	pointer-events: none;
 }
 
 .windowControl {
-  --bg: transparent !important;
-  --bg-hov: oklch(var(--b4) / 60%) !important;
-  --bg-atv: oklch(var(--b4) / 80%) !important;
-  --shadow: none !important;
-  --button-sides: var(--button-verts) !important;
-  --button-verts: 9px !important;
+	--bg: transparent !important;
+	--bg-hov: oklch(var(--b4) / 60%) !important;
+	--bg-atv: oklch(var(--b4) / 80%) !important;
+	--shadow: none !important;
+	--button-sides: var(--button-verts) !important;
+	--button-verts: 9px !important;
 
-  min-width: 34px;
-  height: 34px;
-  pointer-events: auto;
+	min-width: 34px;
+	height: 34px;
+	pointer-events: auto;
 
-  justify-content: center;
+	justify-content: center;
+}
+.arrow {
+	border-radius: 50px;
+	padding: unset;
+
+	min-width: 28px;
+	height: 32px;
+}
+.left {
+	border-top-right-radius: unset;
+	border-bottom-right-radius: unset;
+}
+.right {
+	border-top-left-radius: unset;
+	border-bottom-left-radius: unset;
 }
 
 .searchHolder {
-  display: flex;
-  justify-content: center;
-  flex: 1;
+	display: flex;
+	justify-content: center;
+	flex: 1;
 }
 
 .searchBtn {
-  --button-sides: var(--button-verts);
-  width: var(--button-height);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+	--button-sides: var(--button-verts);
+	width: var(--button-height);
+	display: flex;
+	justify-content: center;
+	align-items: center;
 
-  margin-left: calc(-1 * var(--button-height));
+	margin-left: calc(-1 * var(--button-height));
 
-  --bg: transparent !important;
-  --bg-hov: transparent !important;
-  --bg-atv: transparent !important;
-  --shadow: none !important;
+	--bg: transparent !important;
+	--bg-hov: transparent !important;
+	--bg-atv: transparent !important;
+	--shadow: none !important;
 }
 
 .search {
-  width: 400px;
+	width: 400px;
 }

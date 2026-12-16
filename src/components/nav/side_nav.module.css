@@ -1,56 +1,55 @@
 .nav {
-  pointer-events: auto;
-  width: 300px;
+	pointer-events: auto;
+	width: 250px;
 
-  margin: calc(-1 * var(--pad)) 0;
+	margin: calc(-1 * var(--pad)) 0 0;
 
-  position: relative;
+	position: relative;
 
-  &:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: block;
-    height: var(--pad);
+	&:before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		display: block;
+		height: var(--pad);
 
-    background: linear-gradient(0deg, transparent, oklch(var(--b6)));
-  }
+		background: linear-gradient(0deg, transparent, oklch(var(--b6)));
+	}
 
-  &:after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: block;
-    height: var(--pad);
+	&:after {
+		content: "";
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		display: block;
+		height: var(--pad);
 
-    background: linear-gradient(180deg, transparent, oklch(var(--b6)));
-  }
+		background: linear-gradient(180deg, transparent, oklch(var(--b6)));
+	}
 
-  overflow: hidden;
+	overflow: hidden;
 }
 
 .navInner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pad);
+	display: flex;
+	flex-direction: column;
+	gap: var(--pad);
 
-  padding: var(--pad) 0;
+	padding: var(--pad) 0;
 
-  overflow-y: auto;
+	overflow-y: auto;
 
-  max-height: 100%;
+	max-height: 100%;
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 }
-
 
 .collapsibleContent {
 	max-height: 0;
@@ -68,7 +67,8 @@
 	--outset: 3px;
 	--outset-s: 7px;
 
-	margin: calc(-1 * var(--outset)) calc(var(--button-sides) - var(--outset-s)) calc(10px - var(--outset));
+	margin: calc(-1 * var(--outset)) calc(var(--button-sides) - var(--outset-s))
+		calc(10px - var(--outset));
 
 	color: oklch(var(--c3));
 	cursor: pointer;

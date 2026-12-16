@@ -1,118 +1,171 @@
 import styles from "./side_nav.module.css";
-import { SakuraButton } from '@/components/button/button.tsx';
-import { IconChevronDown, IconChevronUp, IconHeart, IconListSearch, IconSmartHome } from '@tabler/icons-react';
-import { useSession } from '@/session.tsx';
-import { useAlbums } from '@/hook/album.ts';
-import { ErrorHandler } from '@/errorHandler.tsx';
-import { SakuraAlbumListSide, SakuraAlbumSide } from '@/components/album/album.tsx';
-import { usePlayer } from '@/api/player.ts';
-import { usePlaylists } from '@/hook/playlist.ts';
-import { SakuraPlaylistListSide, SakuraPlaylistSide } from '@/components/playlist/playlist.tsx';
+import { SakuraButton } from "@/components/button/button.tsx";
+import {
+	IconChevronDown,
+	IconChevronUp,
+	IconHeart,
+	IconListSearch,
+	IconSmartHome,
+} from "@tabler/icons-react";
+import { useSession } from "@/session.tsx";
+import { useAlbums } from "@/hook/album.ts";
+import { ErrorHandler } from "@/errorHandler.tsx";
+import {
+	SakuraAlbumListSide,
+	SakuraAlbumSide,
+} from "@/components/album/album.tsx";
+import { usePlayer } from "@/api/player.ts";
+import { usePlaylists } from "@/hook/playlist.ts";
+import {
+	SakuraPlaylistListSide,
+	SakuraPlaylistSide,
+} from "@/components/playlist/playlist.tsx";
 import type { session } from "@/api/client.ts";
 import type { playlist } from "@/types/playlist.ts";
 import { useLocation } from "react-router-dom";
 import { useState, type PropsWithChildren, type ReactNode } from "react";
+import {
+	Album2Regular,
+	HeartRegular,
+	Home4Regular,
+} from "@mingcute/react/core-regular";
+import {
+	Album2Filled,
+	HeartFilled,
+	Home4Filled,
+} from "@mingcute/react/core-filled";
 
 export function SideNav() {
-  const path = useLocation().pathname;
-  const { session } = useSession();
+	const path = useLocation().pathname;
+	const { session } = useSession();
 
-  if (!session) return <></>;
+	if (!session) return <></>;
 
-  return (
-    <nav className={styles.nav}>
-      <div className={styles.navInner}>
-        <ul className={styles.list}>
-          <SakuraButton elem="link" href="/" identifyOwn="tab" primary={path == '/'}>
-            <IconSmartHome size={16} />
-            Home
-          </SakuraButton>
-          <SakuraButton elem="link" href="/albums" identifyOwn="tab" primary={path.startsWith('/albums') || path.startsWith('/artists') || path.startsWith('/songs')}>
-            <IconListSearch size={16} />
-            Browse
-          </SakuraButton>
-          <SakuraButton elem="link" href="/loved" identifyOwn="tab" primary={path.startsWith('/loved')}>
-            <IconHeart size={16} />
-            Loved
-          </SakuraButton>
+	const isBrowse =
+		path.startsWith("/albums") ||
+		path.startsWith("/artists") ||
+		path.startsWith("/songs");
+
+	return (
+		<nav className={styles.nav}>
+			<div className={styles.navInner}>
+				<ul className={styles.list}>
+					<SakuraButton
+						elem="link"
+						href="/"
+						identifyOwn="tab"
+						primary={path == "/"}
+					>
+						{path == "/" ? (
+							<Home4Filled size={16} />
+						) : (
+							<Home4Regular size={16} />
+						)}
+						Home
+					</SakuraButton>
+					<SakuraButton
+						elem="link"
+						href="/albums"
+						identifyOwn="tab"
+						primary={isBrowse}
+					>
+						{isBrowse ? (
+							<Album2Filled size={16} />
+						) : (
+							<Album2Regular size={16} />
+						)}
+						Browse
+					</SakuraButton>
+					<SakuraButton
+						elem="link"
+						href="/loved"
+						identifyOwn="tab"
+						primary={path.startsWith("/loved")}
+					>
+						{path.startsWith("/loved") ? (
+							<HeartFilled size={16} />
+						) : (
+							<HeartRegular size={16} />
+						)}
+						Loved
+					</SakuraButton>
 				</ul>
 				<CollapsibleSidebarGroup label="Recent">
 					<SideAlbumList session={session} />
 				</CollapsibleSidebarGroup>
 				<CollapsibleSidebarGroup label="Playlists">
 					<SidePlaylistList session={session} />
-        </CollapsibleSidebarGroup>
-      </div>
-    </nav>
-  );
+				</CollapsibleSidebarGroup>
+			</div>
+		</nav>
+	);
 }
 
 interface CollapsibleSidebarGroupProps {
-  label: string;
-  children: ReactNode;
+	label: string;
+	children: ReactNode;
 }
 
 function CollapsibleSidebarGroup({
-  label,
-  children
+	label,
+	children,
 }: CollapsibleSidebarGroupProps) {
 	const [open, setOpen] = useState(true);
 
-  return (
-    <div className={styles.collapsible}>
-      <div className={styles.collapsibleTop} onClick={() => setOpen(!open)}>
-        <label>
-          {label}
-				</label>
-				<IconChevronUp className={[
-					styles.collapsibleArrow,
-					open && styles.openedArrow
-					].join(' ')} />
+	return (
+		<div className={styles.collapsible}>
+			<div className={styles.collapsibleTop} onClick={() => setOpen(!open)}>
+				<label>{label}</label>
+				<IconChevronUp
+					className={[styles.collapsibleArrow, open && styles.openedArrow].join(
+						" ",
+					)}
+				/>
 			</div>
-			<div className={[
-				styles.collapsibleContent,
-				open && styles.opened
-			].join(' ')}>
+			<div
+				className={[styles.collapsibleContent, open && styles.opened].join(" ")}
+			>
 				{children}
-      </div>
-    </div>
-  )
+			</div>
+		</div>
+	);
 }
 
-export function SideAlbumList({
-  session
-}: { session: session }) {
-  const currentSong = usePlayer(s => s.currentSong);
+export function SideAlbumList({ session }: { session: session }) {
+	const currentSong = usePlayer((s) => s.currentSong);
 
-  const { data, isLoading, error } = useAlbums(session, 10, "recent", currentSong?.id || '');
+	const { data, isLoading, error } = useAlbums(
+		session,
+		10,
+		"recent",
+		currentSong?.id || "",
+	);
 
-  if (isLoading) return <div>loading</div>;
-  if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
+	if (isLoading) return <div>loading</div>;
+	if (error || !data) return <ErrorHandler error={error || "unknown"} />;
 
-  console.log('album data', data);
+	console.log("album data", data);
 
-  return (
-    <SakuraAlbumListSide>
-      {data.map(album => (
-        <SakuraAlbumSide album={album} key={album.id} />
-      ))}
-    </SakuraAlbumListSide>
-  )
+	return (
+		<SakuraAlbumListSide>
+			{data.map((album) => (
+				<SakuraAlbumSide album={album} key={album.id} />
+			))}
+		</SakuraAlbumListSide>
+	);
 }
 
-export function SidePlaylistList({
-  session
-}: { session: session }) {
-  const { data, isLoading, error } = usePlaylists(session, 10);
+export function SidePlaylistList({ session }: { session: session }) {
+	const { data, isLoading, error } = usePlaylists(session, 10);
 
-  if (isLoading) return <div>loading</div>;
-  if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
+	if (isLoading) return <div>loading</div>;
+	if (error || !data) return <ErrorHandler error={error || "unknown"} />;
 
-  return (
-    <SakuraPlaylistListSide>
-      {data.map((playlist: playlist) => (
-        <SakuraPlaylistSide playlist={playlist} key={playlist.id} />
-      ))}
-    </SakuraPlaylistListSide>
-  )
+	return (
+		<SakuraPlaylistListSide>
+			{data.map((playlist: playlist) => (
+				<SakuraPlaylistSide playlist={playlist} key={playlist.id} />
+			))}
+		</SakuraPlaylistListSide>
+	);
 }
