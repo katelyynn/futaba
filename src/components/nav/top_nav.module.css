@@ -7,12 +7,19 @@
   align-items: center;
 }
 
+.larp {
+	display: block;
+	width: 90px;
+}
+
 .main {
   display: flex;
   align-items: center;
   gap: 10px;
 
   flex: 1;
+
+  pointer-events: none;
 }
 
 .controls {
@@ -23,6 +30,7 @@
 .windowControls {
   flex: 1;
   justify-content: end;
+  pointer-events: none;
 }
 
 .windowControl {
@@ -35,6 +43,7 @@
 
   min-width: 34px;
   height: 34px;
+  pointer-events: auto;
 
   justify-content: center;
 }

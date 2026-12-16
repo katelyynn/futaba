@@ -5,8 +5,8 @@ import type { session } from './client.ts';
 import { getCoverArt } from './cover.ts';
 import { createStreamURL } from './player.ts';
 
-export async function getPlaylists(session: session): Promise<playlist[]> {
-  const res = await request(session, "getPlaylists");
+export async function getPlaylists(session: session, size = 100, type = "recent"): Promise<playlist[]> {
+  const res = await request(session, "getPlaylists", { type, size });
 
   const playlists: playlist[] = [];
   /* @ts-expect-error guh */

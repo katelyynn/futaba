@@ -1,136 +1,171 @@
 import { Transport } from "@/api/playback/transport.ts";
-import type { EventCallback, TransportEventMap } from "@/api/playback/transport.ts";
+import type {
+	EventCallback,
+	TransportEventMap,
+} from "@/api/playback/transport.ts";
 import type { song } from "@/types/song.ts";
 import { note } from "@/api/log.ts";
 
 export class Engine {
-  readonly transport: Transport;
+	readonly transport: Transport;
 
-  preloading: boolean;
-  candidate: string;
+	preloading: boolean;
+	candidate: string;
 
-  private listeners: Map<string, Set<EventCallback>>;
+	private listeners: Map<string, Set<EventCallback>>;
+	private playRequest = 0;
+	private preloadRequest = 0;
 
-  constructor() {
-    this.transport = new Transport();
-    this.listeners = new Map();
+	constructor() {
+		this.transport = new Transport();
+		this.listeners = new Map();
 
-    this.preloading = false;
-    this.candidate = '';
+		this.preloading = false;
+		this.candidate = "";
 
-    this.listen();
-  }
+		this.listen();
+	}
 
-  async preload(song: song) {
-    if (!song || this.preloading) return;
-    note(`Preloading ${song?.id}...`, 'engine');
-    this.preloading = true;
-    this.candidate = song.id;
+	async preload(song: song) {
+		if (!song) return;
 
-    try {
-      const buffer = await this.transport.decode(song);
+		const request = ++this.preloadRequest;
+		note(`Preloading ${song?.id}...`, "engine");
 
-      // ensure this is still the preload candidate
-      if (song.id == this.candidate) {
-        this.transport.schedule(song, buffer);
-      } else {
-        note(`Cancelled preload of ${song?.id} as no longer matches candidate`, 'engine');
-      }
-    } catch (e) {
-      note(`Error preloading ${song?.id}`, 'engine');
-      console.error(e);
-    } finally {
-      this.preloading = false;
-      note(`Preloaded ${song?.id}`, 'engine');
-    }
-  }
+		this.preloading = true;
+		this.candidate = song.id;
 
-  private listen() {
-    const forward = <K extends keyof TransportEventMap>(event: K) => {
-      this.transport.on(event, ((...args: TransportEventMap[K]) => {
-        this.emit(event, ...args);
-      }) as EventCallback);
-    };
+		try {
+			const buffer = await this.transport.decode(song);
 
-    forward("play");
-    forward("pause");
-    forward("duration");
-    forward("time");
-    forward("stop");
-    forward("next");
-    forward("ended");
-  }
+			if (request != this.preloadRequest || song.id != this.candidate) {
+				note(
+					`Cancelled preload of ${song.id} as no longer matches candidate`,
+					"engine",
+				);
+				return;
+			}
 
-  on<K extends keyof TransportEventMap>(
-    event: K,
-    callback: (...args: TransportEventMap[K]) => void
-  ): () => void {
-    if (!this.listeners.has(event)) {
-      this.listeners.set(event, new Set());
-    }
+			this.transport.schedule(song, buffer);
+		} catch (e) {
+			note(`Error preloading ${song.id}`, "engine");
+			console.error(e);
+		} finally {
+			if (request == this.preloadRequest) {
+				this.preloading = false;
+				note(`Preloaded ${song.id}`, "engine");
+			}
+		}
+	}
 
-    this.listeners.get(event)!.add(callback as EventCallback);
+	private listen() {
+		const forward = <K extends keyof TransportEventMap>(event: K) => {
+			this.transport.on(event, ((...args: TransportEventMap[K]) => {
+				this.emit(event, ...args);
+			}) as EventCallback);
+		};
 
-    return () => this.off(event, callback);
-  }
+		forward("play");
+		forward("pause");
+		forward("duration");
+		forward("time");
+		forward("stop");
+		forward("next");
+		forward("ended");
+	}
 
-  off<K extends keyof TransportEventMap>(
-    event: K,
-    callback: (...args: TransportEventMap[K]) => void
-  ): void {
-    this.listeners.get(event)?.delete(callback as EventCallback);
-  }
+	on<K extends keyof TransportEventMap>(
+		event: K,
+		callback: (...args: TransportEventMap[K]) => void,
+	): () => void {
+		if (!this.listeners.has(event)) {
+			this.listeners.set(event, new Set());
+		}
 
-  private emit<K extends keyof TransportEventMap>(
-    event: K,
-    ...args: TransportEventMap[K]
-  ): void {
-    this.listeners.get(event)?.forEach((callback) => callback(...args));
-  }
+		this.listeners.get(event)!.add(callback as EventCallback);
 
-  get volume() {
-    return this.transport.volume;
-  }
+		return () => this.off(event, callback);
+	}
 
-  setVolume(volume: number) {
-    this.transport.setVolume(volume);
-  }
+	off<K extends keyof TransportEventMap>(
+		event: K,
+		callback: (...args: TransportEventMap[K]) => void,
+	): void {
+		this.listeners.get(event)?.delete(callback as EventCallback);
+	}
 
-  get duration() {
-    return this.transport.duration;
-  }
+	private emit<K extends keyof TransportEventMap>(
+		event: K,
+		...args: TransportEventMap[K]
+	): void {
+		this.listeners.get(event)?.forEach((callback) => callback(...args));
+	}
 
-  get time() {
-    return this.transport.time;
-  }
+	get volume() {
+		return this.transport.volume;
+	}
 
-  async play(song: song) {
-    this.transport.stop();
+	setVolume(volume: number) {
+		this.transport.setVolume(volume);
+	}
 
-    this.preloading = false;
-    const buffer = await this.transport.decode(song);
+	get duration() {
+		return this.transport.duration;
+	}
 
-    this.transport.play(buffer, song);
-  }
+	get time() {
+		return this.transport.time;
+	}
 
-  pause() {
-    this.transport.pause();
-  }
+	async play(song: song) {
+		const request = ++this.playRequest;
+		++this.preloadRequest;
 
-  resume() {
-    this.transport.resume();
-  }
+		this.preloading = false;
+		this.candidate = "";
+		this.transport.stop();
 
-  seek(time: number, id?: string) {
-    this.transport.seek(time, id);
-  }
+		try {
+			const buffer = await this.transport.decode(song);
 
-  stop() {
-    this.transport.stop();
-    this.preloading = false;
-  }
+			if (request != this.playRequest) {
+				note(
+					`Cancelled play of ${song.id} as no longer matches candidate`,
+					"engine",
+				);
+				return;
+			}
 
-  scrap() {
-    this.transport.scrap();
-  }
+			this.transport.play(buffer, song);
+		} catch (e) {
+			if (request == this.playRequest) {
+				note(`Error preloading ${song.id}`, "engine");
+				console.error(e);
+			}
+		}
+	}
+
+	pause() {
+		this.transport.pause();
+	}
+
+	resume() {
+		this.transport.resume();
+	}
+
+	seek(time: number, id?: string) {
+		this.transport.seek(time, id);
+	}
+
+	stop() {
+		++this.playRequest;
+		++this.preloadRequest;
+
+		this.transport.stop();
+		this.preloading = false;
+	}
+
+	scrap() {
+		this.transport.scrap();
+	}
 }
