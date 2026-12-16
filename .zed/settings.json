@@ -1,3 +1,37 @@
 {
-  "tab_size": 2
+	"languages": {
+		"JavaScript": {
+			"language_servers": [
+				"eslint",
+				"!typescript-language-server",
+				"!deno",
+				"vtsls",
+			],
+			"code_actions_on_format": {
+				"source.fixAll.eslint": true
+			}
+		},
+		"TypeScript": {
+			"language_servers": [
+				"eslint",
+				"!typescript-language-server",
+				"!deno",
+				"vtsls",
+			],
+			"code_actions_on_format": {
+				"source.fixAll.eslint": true
+			}
+		},
+		"TSX": {
+			"language_servers": [
+				"eslint",
+				"!typescript-language-server",
+				"!deno",
+				"vtsls",
+			],
+			"code_actions_on_format": {
+				"source.fixAll.eslint": true
+			}
+		},
+	},
 }

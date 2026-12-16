@@ -1,0 +1,101 @@
+.nav {
+  pointer-events: auto;
+  width: 300px;
+
+  margin: calc(-1 * var(--pad)) 0;
+
+  position: relative;
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: block;
+    height: var(--pad);
+
+    background: linear-gradient(0deg, transparent, oklch(var(--b6)));
+  }
+
+  &:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: block;
+    height: var(--pad);
+
+    background: linear-gradient(180deg, transparent, oklch(var(--b6)));
+  }
+
+  overflow: hidden;
+}
+
+.navInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad);
+
+  padding: var(--pad) 0;
+
+  overflow-y: auto;
+
+  max-height: 100%;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+
+.collapsibleContent {
+	max-height: 0;
+	overflow: hidden;
+
+	transition-property: max-height;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+}
+.opened {
+	max-height: 600px;
+}
+
+.collapsibleTop {
+	--outset: 3px;
+	--outset-s: 7px;
+
+	margin: calc(-1 * var(--outset)) calc(var(--button-sides) - var(--outset-s)) calc(10px - var(--outset));
+
+	color: oklch(var(--c3));
+	cursor: pointer;
+
+	padding: var(--outset) var(--outset-s);
+
+	transition-property: background;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+
+	border-radius: var(--item-small-radius);
+
+	display: flex;
+	gap: 4px;
+	align-items: center;
+
+	&:hover {
+		background: oklch(var(--b2) / 20%);
+		transition: none;
+	}
+}
+
+.collapsibleArrow {
+	width: 12px;
+	height: 12px;
+	transform: rotateZ(180deg);
+}
+.openedArrow {
+	transform: rotateZ(0deg);
+}
