@@ -84,6 +84,8 @@ table {
 * {
   box-sizing: border-box;
   scrollbar-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 
@@ -122,6 +124,10 @@ body {
     background-repeat: repeat;
     background-size: 128px;
   }
+}
+
+label {
+	cursor: inherit;
 }
 
 b,

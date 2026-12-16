@@ -1,6 +1,6 @@
 import styles from "./side_nav.module.css";
 import { SakuraButton } from '@/components/button/button.tsx';
-import { IconHeart, IconListSearch, IconSmartHome } from '@tabler/icons-react';
+import { IconChevronDown, IconChevronUp, IconHeart, IconListSearch, IconSmartHome } from '@tabler/icons-react';
 import { useSession } from '@/session.tsx';
 import { useAlbums } from '@/hook/album.ts';
 import { ErrorHandler } from '@/errorHandler.tsx';
@@ -11,6 +11,7 @@ import { SakuraPlaylistListSide, SakuraPlaylistSide } from '@/components/playlis
 import type { session } from "@/api/client.ts";
 import type { playlist } from "@/types/playlist.ts";
 import { useLocation } from "react-router-dom";
+import { useState, type PropsWithChildren, type ReactNode } from "react";
 
 export function SideNav() {
   const path = useLocation().pathname;
@@ -34,12 +35,48 @@ export function SideNav() {
             <IconHeart size={16} />
             Loved
           </SakuraButton>
-        </ul>
-        <SideAlbumList session={session} />
-        <SidePlaylistList session={session} />
+				</ul>
+				<CollapsibleSidebarGroup label="Recent">
+					<SideAlbumList session={session} />
+				</CollapsibleSidebarGroup>
+				<CollapsibleSidebarGroup label="Playlists">
+					<SidePlaylistList session={session} />
+        </CollapsibleSidebarGroup>
       </div>
     </nav>
   );
+}
+
+interface CollapsibleSidebarGroupProps {
+  label: string;
+  children: ReactNode;
+}
+
+function CollapsibleSidebarGroup({
+  label,
+  children
+}: CollapsibleSidebarGroupProps) {
+	const [open, setOpen] = useState(true);
+
+  return (
+    <div className={styles.collapsible}>
+      <div className={styles.collapsibleTop} onClick={() => setOpen(!open)}>
+        <label>
+          {label}
+				</label>
+				<IconChevronUp className={[
+					styles.collapsibleArrow,
+					open && styles.openedArrow
+					].join(' ')} />
+			</div>
+			<div className={[
+				styles.collapsibleContent,
+				open && styles.opened
+			].join(' ')}>
+				{children}
+      </div>
+    </div>
+  )
 }
 
 export function SideAlbumList({
@@ -66,7 +103,7 @@ export function SideAlbumList({
 export function SidePlaylistList({
   session
 }: { session: session }) {
-  const { data, isLoading, error } = usePlaylists(session);
+  const { data, isLoading, error } = usePlaylists(session, 10);
 
   if (isLoading) return <div>loading</div>;
   if (error || !data) return <ErrorHandler error={error || 'unknown'} />;

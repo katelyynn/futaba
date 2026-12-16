@@ -5,7 +5,7 @@ import { getAlbum, getAlbumInfo, getAlbums, getAlbumsV2, getAlbumV2 } from '@/ap
 export function useAlbumsV2(session: session | null, start = 0, end = 20, order = 'DESC', sort = 'recently_added') {
   return useQuery({
     queryKey: ["albumsV2", session, start, end, order, sort],
-    queryFn: () => getAlbumsV2(session!, start, end, order, sort)
+		queryFn: () => getAlbumsV2(session!, start, end, order, sort),
   });
 }
 
