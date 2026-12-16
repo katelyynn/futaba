@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
 
 export default defineConfig({
 	server: {
@@ -20,5 +21,11 @@ export default defineConfig({
 	optimizeDeps: {
 		include: ["react/jsx-runtime"],
 	},
-	clearScreen: false
+	clearScreen: false,
+
+	resolve: {
+		alias: {
+			"@": resolve(__dirname, "./src")
+		}
+	}
 });

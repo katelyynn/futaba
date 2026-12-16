@@ -9,6 +9,9 @@ import { SakuraMenu } from '@/components/menu/menu.tsx';
 import { Futaba } from '@/components/logo/logo.tsx';
 import { useNavigate } from "react-router-dom";
 import { useRef } from "react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+
+const appWindow = getCurrentWindow();
 
 export function TopNav() {
   const { session } = useSession();
@@ -18,7 +21,7 @@ export function TopNav() {
   const search = useRef<HTMLInputElement>(null);
 
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} data-tauri-drag-region>
       <div className={styles.main}>
         <div className={styles.controls}>
           <SakuraTooltip content="Back">
@@ -58,13 +61,13 @@ export function TopNav() {
             <IconSettingsFilled size={iconSize} />
           </SakuraButton>
         </SakuraTooltip>
-        <SakuraButton elem="button" identify={`${styles.windowControl} ${styles.minimise}`}>
+        <SakuraButton elem="button" onClick={() => appWindow.minimize()} identify={`${styles.windowControl} ${styles.minimise}`}>
           <IconMinus size={14} />
         </SakuraButton>
-        <SakuraButton elem="button" identify={`${styles.windowControl} ${styles.maximise}`}>
+        <SakuraButton elem="button" onClick={() => appWindow.toggleMaximize()} identify={`${styles.windowControl} ${styles.maximise}`}>
           <IconSquare size={12} />
         </SakuraButton>
-        <SakuraButton elem="button" identify={`${styles.windowControl} ${styles.close}`}>
+        <SakuraButton elem="button" onClick={() => appWindow.close()} identify={`${styles.windowControl} ${styles.close}`}>
           <IconX size={16} />
         </SakuraButton>
       </div>
