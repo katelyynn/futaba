@@ -83,6 +83,7 @@ export async function search(session: session, query: string) {
         name: song.title,
         /* @ts-expect-error guhhh */
         artists: artists,
+        artistId: song.artistId,
         duration: song.duration,
         played: song.played,
         plays: song.plays,
@@ -100,6 +101,7 @@ export async function search(session: session, query: string) {
         path: song.path,
         url: createStreamURL(song.id, session),
         albumId: song.albumId,
+        album: song.album,
         art: songArt
       });
     });

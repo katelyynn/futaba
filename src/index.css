@@ -504,8 +504,8 @@ body,
   }
   &[data-futaba--theme="light"] {
     /* any additional highlights */
-    --b2: 0.82 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue);
-    --b3: 0.94 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue);
+    --b2: 0.82 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
+    --b3: 0.94 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
 
     /* card border */
     --b4: 0.91 0 0;
@@ -514,14 +514,14 @@ body,
     --b5: 1 0 0;
 
     /* root */
-    --b6: 0.97 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue);
+    --b6: 0.97 calc(var(--sat) * 0.01 * var(--sat-bg, 1)) var(--hue);
     --b8: 1 0 0;
     --b7: 0 0 0;
     --b9: 1 0 0;
 
     --separator-base: oklch(var(--b2) / 0.3);
 
-    --card-border-base: oklch(0.87 0 0) !important;
+    --card-border-base: oklch(0.9 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue)) !important;
     --card-border-base-highlight: oklch(0.89 0 0);
 
     --normal-shadow: none;
@@ -713,7 +713,7 @@ body {
 
     --h4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.63) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
     --f4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.8) calc(clamp(min(0), var(--sat), max(2)) * 0.58) var(--hue);
-    --k4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.66) calc(clamp(min(0), var(--sat), max(2)) * 0.42) var(--hue);
+    --k4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.78) calc(clamp(min(0), var(--sat), max(2)) * 0.42) var(--hue);
     --g4: 0.92 calc(clamp(min(0), var(--sat), max(2)) * 0.7) var(--hue);
 
     --h3-s: var(--hue), 50%, 70%;
@@ -758,6 +758,9 @@ body {
 
     --menu-item-accent-hov: oklch(var(--h4) / 15%);
     --menu-item-accent-atv: oklch(var(--h4) / 25%);
+
+    --item-glow: 0 15px 20px oklch(var(--k4) / 25%);
+    --item-big-glow: 0 40px 100px oklch(var(--k4) / 35%);
   }
 }
 
@@ -804,7 +807,7 @@ body {
       --max-tooltip-width: 100vw;
   }
 
-  --item-small-radius: 7px;
+  --item-small-radius: 5px;
   --item-med-radius: 10px;
   --item-big-radius: 12px;
 

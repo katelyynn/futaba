@@ -35,6 +35,7 @@
 
 .artist {
   display: flex;
+  text-decoration: none !important;
 
   & > a:not(:hover) {
     color: oklch(var(--c2));
@@ -43,11 +44,11 @@
 
 .type {
   color: oklch(var(--c3));
-  font-size: 13px;
 }
 
 .buttons {
   display: flex;
+  align-items: center;
   gap: 6px;
   margin-bottom: 20px;
 
@@ -82,4 +83,37 @@
   width: 100%;
   height: unset;
   aspect-ratio: 1 / 1;
+}
+
+.button {
+  font-size: 0 !important;
+  --button-sides: var(--button-verts);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  aspect-ratio: 1 / 1;
+  width: var(--button-height);
+
+  --button-height: 44px;
+  --button-radius: 50px;
+
+  margin-right: 4px;
+
+  &:not(.buttonBig) {
+    --bg: transparent !important;
+    --bg-hov: oklch(var(--b2) / 20%) !important;
+    --bg-atv: oklch(var(--b2) / 40%) !important;
+    --shadow: none !important;
+
+    --button-height: 36px;
+    margin-right: unset;
+
+    &.primary {
+      --bg: oklch(var(--h4) / 10%) !important;
+      --bg-hov: oklch(var(--h4) / 20%) !important;
+      --bg-atv: oklch(var(--h4) / 30%) !important;
+      --col: oklch(var(--l3-c));
+    }
+  }
 }

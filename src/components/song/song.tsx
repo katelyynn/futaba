@@ -5,11 +5,11 @@ import React from 'react';
 import { parseDuration } from '@/tools/duration.ts';
 import { usePlayer } from '@/api/player.ts';
 import { SakuraButton } from '@/components/button/button.tsx';
-import { IconDots, IconHeart, IconHeartFilled, IconMinus, IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlaylistAdd } from '@tabler/icons-react';
+import { IconCarambola, IconDisc, IconDots, IconHeart, IconHeartFilled, IconHourglass, IconHourglassFilled, IconMinus, IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlayerStopFilled, IconPlaylistAdd, IconPlaylistX, IconZzz } from '@tabler/icons-react';
 import { useSession } from '@/session.tsx';
 import { useSettings } from '@/api/settings.ts';
 import { SakuraImage } from '@/components/image/image.tsx';
-import { SakuraContextMenu, SakuraMenu } from '@/components/menu/menu.tsx';
+import { MENU_ICON_HEAD_SIZE, SakuraContextMenu, SakuraMenu, SakuraMenuDivider, SakuraMenuHeader } from '@/components/menu/menu.tsx';
 import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { setLove } from '@/api/love.ts';
 import { SakuraArtists } from "@/components/artists/artists.tsx";
@@ -103,25 +103,60 @@ export function SakuraSong({
 
   const menu = (
     <>
-      <SakuraButton primary={loved} elem="button" identifyOwn="menu" onClick={() => loveSong()}>
-        {loved ? <IconHeartFilled size={16} /> : <IconHeart size={16} />}
-        {loved ? "Unlove song" : "Love song"}
+      <SakuraMenuHeader>
+        <SakuraTooltip content="Play song">
+          <SakuraButton elem="button" identifyOwn="menuHead" onClick={() => {
+            const inQueue = queue.findIndex(s => s.id == song.id) > -1;
+            if (!inQueue) clearQueue();
+            play(song, session!);
+          }}>
+            <IconPlayerPlayFilled size={MENU_ICON_HEAD_SIZE} />
+            Play song
+          </SakuraButton>
+        </SakuraTooltip>
+        {!inQueue ? (
+          <SakuraTooltip content="Add song to queue">
+            <SakuraButton elem="button" identifyOwn="menuHead" onClick={() => addToQueue([song])}>
+              <IconPlaylistAdd size={MENU_ICON_HEAD_SIZE} />
+              Add song to queue
+            </SakuraButton>
+          </SakuraTooltip>
+        ) : (
+          <SakuraTooltip content="Remove song from queue">
+            <SakuraButton elem="button" identifyOwn="menuHead" onClick={() => removeFromQueue(queueIndex!)}>
+              <IconPlaylistX size={MENU_ICON_HEAD_SIZE} />
+              Remove song from queue
+            </SakuraButton>
+          </SakuraTooltip>
+        )}
+        <SakuraTooltip content={loved ? "You love this song" : "Love this song"}>
+          <SakuraButton primary={loved} elem="button" identifyOwn="menuHead" onClick={() => loveSong()}>
+            {loved ? <IconHeartFilled size={MENU_ICON_HEAD_SIZE} /> : <IconHeart size={MENU_ICON_HEAD_SIZE} />}
+            {loved ? "You love this song" : "Love this song"}
+          </SakuraButton>
+        </SakuraTooltip>
+      </SakuraMenuHeader>
+      {inQueue ? (
+        <>
+          <SakuraButton elem="button" onClick={() => alert("not implemented")} identifyOwn="menu">
+            <IconPlayerStopFilled size={14} />
+            End queue after
+          </SakuraButton>
+          <SakuraButton elem="button" onClick={() => alert("not implemented")} identifyOwn="menu">
+            <IconZzz size={14} />
+            Sleep timer
+          </SakuraButton>
+          <SakuraMenuDivider />
+        </>
+      ) : ''}
+      <SakuraButton elem="link" href={`/album/${song.albumId}`} identifyOwn="menu">
+        <IconDisc size={14} />
+        Go to album
       </SakuraButton>
-      <SakuraButton elem="button" identifyOwn="menu" onClick={() => playSong()}>
-        <IconPlayerPlayFilled size={16} />
-        Play
+      <SakuraButton elem="link" href={`/artist/${song.artistId}`} identifyOwn="menu">
+        <IconCarambola size={14} />
+        Go to artist
       </SakuraButton>
-      {!inQueue ? (
-        <SakuraButton elem="button" identifyOwn="menu" onClick={() => addToQueue([song])}>
-          <IconPlaylistAdd size={16} />
-          Add to queue
-        </SakuraButton>
-      ) : (
-        <SakuraButton elem="button" identifyOwn="menu" onClick={() => removeFromQueue(queueIndex!)}>
-          <IconMinus size={16} />
-          Remove from queue
-        </SakuraButton>
-      )}
     </>
   );
 
@@ -140,6 +175,13 @@ export function SakuraSong({
             <SakuraArtists artists={song.artists} />
           </div>
         </div>
+        {song.album ? (
+          <div className={styles.info2}>
+            <Link to={`/album/${song.albumId}`} className={styles.album}>
+              {song.album}
+            </Link>
+          </div>
+        ) : ''}
         {(!inQueue && song.plays) && (
           <SakuraTooltip content="Play count">
             <div className={styles.plays}>
