@@ -13,6 +13,10 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 
 const appWindow = getCurrentWindow();
 
+const darwin = /Macintosh|Mac OS X/.test(
+	navigator.userAgent
+);
+
 export function TopNav() {
   const { session } = useSession();
   const navigate = useNavigate();
@@ -21,7 +25,10 @@ export function TopNav() {
   const search = useRef<HTMLInputElement>(null);
 
   return (
-    <nav className={styles.nav} data-tauri-drag-region>
+		<nav className={styles.nav} data-tauri-drag-region>
+			{darwin && (
+				<div className={styles.larp} />
+			)}
       <div className={styles.main}>
         <div className={styles.controls}>
           <SakuraTooltip content="Back">
@@ -61,15 +68,19 @@ export function TopNav() {
             <IconSettingsFilled size={iconSize} />
           </SakuraButton>
         </SakuraTooltip>
-        <SakuraButton elem="button" onClick={() => appWindow.minimize()} identify={`${styles.windowControl} ${styles.minimise}`}>
-          <IconMinus size={14} />
-        </SakuraButton>
-        <SakuraButton elem="button" onClick={() => appWindow.toggleMaximize()} identify={`${styles.windowControl} ${styles.maximise}`}>
-          <IconSquare size={12} />
-        </SakuraButton>
-        <SakuraButton elem="button" onClick={() => appWindow.close()} identify={`${styles.windowControl} ${styles.close}`}>
-          <IconX size={16} />
-        </SakuraButton>
+				{!darwin && (
+					<>
+						<SakuraButton elem="button" onClick={() => appWindow.minimize()} identify={`${styles.windowControl} ${styles.minimise}`}>
+		          <IconMinus size={14} />
+		        </SakuraButton>
+		        <SakuraButton elem="button" onClick={() => appWindow.toggleMaximize()} identify={`${styles.windowControl} ${styles.maximise}`}>
+		          <IconSquare size={12} />
+		        </SakuraButton>
+		        <SakuraButton elem="button" onClick={() => appWindow.close()} identify={`${styles.windowControl} ${styles.close}`}>
+		          <IconX size={16} />
+		        </SakuraButton>
+					</>
+        )}
       </div>
     </nav>
   );

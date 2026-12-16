@@ -85,6 +85,7 @@ table {
   box-sizing: border-box;
   scrollbar-width: none;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-user-drag: none;
 }
 
