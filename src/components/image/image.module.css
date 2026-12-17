@@ -14,6 +14,7 @@
 		height: 100%;
 		object-fit: cover;
 		font-size: 0 !important;
+		aspect-ratio: 1 / 1;
 
 		user-drag: none;
 		-webkit-user-drag: none;

@@ -39,9 +39,7 @@
 		margin-top: 4px;
 	}
 
-	transition-property: opacity,
-	background-color,
-	scale;
+	transition-property: opacity, background-color, scale;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
@@ -115,7 +113,7 @@
 		scale: 0.98;
 	}
 
-	&> :global(.tabler-icon) {
+	& > :global(.tabler-icon) {
 		opacity: 0.8;
 	}
 
@@ -196,7 +194,7 @@
 }
 
 .artist {
-	&>.artistName {
+	& > .artistName {
 		color: oklch(var(--c2) / 80%);
 	}
 }
@@ -227,7 +225,7 @@
 
 	&:before,
 	&:after {
-		content: '';
+		content: "";
 		display: block;
 		top: 0;
 		bottom: 0;
@@ -268,7 +266,6 @@
 	}
 
 	&:not(:hover) {
-
 		&:before,
 		&:after {
 			opacity: 0 !important;
@@ -334,4 +331,33 @@
 .scrollerIcon {
 	width: 20px !important;
 	height: 20px !important;
+}
+
+.explicit {
+	--w: 12px;
+	width: var(--w);
+	min-width: var(--w);
+	height: var(--w);
+	border-radius: 3px;
+
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+
+	font-size: 10px;
+	line-height: 6px;
+
+	background-color: oklch(var(--c3));
+	color: oklch(var(--b6));
+	font-weight: var(--font-weight-bold);
+
+	position: relative;
+	top: -1px;
+
+	margin-left: 3px;
+}
+.explicitSmall {
+	position: static;
+	margin-left: unset;
+	margin-right: -2px;
 }

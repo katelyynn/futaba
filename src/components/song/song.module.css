@@ -1,9 +1,11 @@
 .song {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	gap: var(--gap);
 	padding: 6px 8px;
 	margin: 0 -8px;
+
+	--gap: 6px;
 
 	--bg: transparent;
 	--bg-hov: var(--tracklist-hover);
@@ -28,6 +30,32 @@
 			opacity: 0;
 		}
 	}
+
+	position: relative;
+
+	--index-size: 18px;
+	--art-size: 36px;
+
+	--index-offset: 0px;
+	--art-offset: 0px;
+
+	&.withIndex {
+		--index-offset: calc(var(--index-size) + var(--gap));
+	}
+
+	&.withArt {
+		--art-offset: calc(var(--art-size) + var(--gap));
+	}
+
+	&:after {
+		content: "";
+		position: absolute;
+		left: calc(8px + var(--index-offset) + var(--art-offset));
+		right: 8px;
+		bottom: -1px;
+		height: 1px;
+		background: var(--separator-base);
+	}
 }
 
 .active {
@@ -42,12 +70,12 @@
 }
 
 .art {
-	--w: 36px;
+	--w: var(--art-size);
 	border-radius: var(--item-small-radius) !important;
 }
 
 .index {
-	width: 18px;
+	width: var(--index-size);
 
 	&.activeIndex {
 		display: flex;
@@ -71,7 +99,6 @@
 }
 
 @keyframes activeIndicator {
-
 	from,
 	to {
 		scale: 0.6;
@@ -100,7 +127,7 @@
 .artist {
 	display: flex;
 
-	&>a:not(:hover) {
+	& > a:not(:hover) {
 		color: oklch(var(--col) / 80%);
 	}
 }
@@ -121,7 +148,8 @@
 .list {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 1px;
+	margin-bottom: 1px;
 }
 
 .actions {
@@ -146,7 +174,7 @@
 	height: var(--w);
 	border-radius: 3px;
 
-	display: flex;
+	display: inline-flex;
 	justify-content: center;
 	align-items: center;
 
@@ -182,7 +210,7 @@
 	flex-direction: column;
 	gap: 10px;
 
-	&+.disc {
+	& + .disc {
 		margin-top: var(--pad);
 	}
 }

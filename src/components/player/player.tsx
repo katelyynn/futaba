@@ -1,11 +1,11 @@
-import { MAX_VOLUME, usePlayer } from "@/api/player.ts";
-import styles from "./player.module.css";
-import type { song } from "@/types/song.ts";
-import { SakuraButton } from "@/components/button/button.tsx";
-import { Link } from "react-router-dom";
-import { SakuraImage } from "@/components/image/image.tsx";
-import React, { useEffect } from "react";
-import { parseDuration } from "@/tools/duration.ts";
+import { MAX_VOLUME, usePlayer } from '@/api/player.ts';
+import styles from './player.module.css';
+import type { song } from '@/types/song.ts';
+import { SakuraButton } from '@/components/button/button.tsx';
+import { Link } from 'react-router-dom';
+import { SakuraImage } from '@/components/image/image.tsx';
+import React, { useEffect } from 'react';
+import { parseDuration } from '@/tools/duration.ts';
 import {
 	IconArrowsShuffle2,
 	IconArticleFilled,
@@ -22,40 +22,54 @@ import {
 	IconRepeatOnce,
 	IconVolume,
 	IconVolume3,
-} from "@tabler/icons-react";
-import { useSettings } from "@/api/settings.ts";
-import { useSession } from "@/session.tsx";
-import { SakuraTooltip } from "@/components/tooltip/tooltip.tsx";
-import { SakuraSlider } from "@/components/slider/slider.tsx";
-import { setLove } from "@/api/love.ts";
-import type { session } from "@/api/client.ts";
-import { SakuraArtists } from "@/components/artists/artists.tsx";
-import { FastForwardFilled, FastRewindFilled, GalleryVerticalFilled, MicrophoneFilled, PauseFilled, PlayFilled } from "@mingcute/react/core-filled";
-import { GalleryVerticalRegular, MicrophoneRegular, RepeatOneRegular, RepeatRegular, Shuffle2Regular, ShuffleRegular } from "@mingcute/react/core-regular";
+} from '@tabler/icons-react';
+import { useSettings } from '@/api/settings.ts';
+import { useSession } from '@/session.tsx';
+import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
+import { SakuraSlider } from '@/components/slider/slider.tsx';
+import { setLove } from '@/api/love.ts';
+import type { session } from '@/api/client.ts';
+import { SakuraArtists } from '@/components/artists/artists.tsx';
+import {
+	FastForwardFilled,
+	FastRewindFilled,
+	GalleryVerticalFilled,
+	MicrophoneFilled,
+	PauseFilled,
+	PlayFilled,
+} from '@mingcute/react/core-filled';
+import {
+	GalleryVerticalRegular,
+	MicrophoneRegular,
+	RepeatOneRegular,
+	RepeatRegular,
+	Shuffle2Regular,
+	ShuffleRegular,
+} from '@mingcute/react/core-regular';
 
 export function Player() {
 	const currentSong: song = usePlayer((s) => s.currentSong) || {
-		art: "",
-		id: "",
-		name: "...",
+		art: '',
+		id: '',
+		name: '...',
 		artists: [
 			{
-				id: "",
-				name: "...",
+				id: '',
+				name: '...',
 			},
 		],
 		duration: 0,
-		created: "",
+		created: '',
 		bitDepth: 0,
 		bitRate: 0,
 		channelCount: 0,
 		explicit: false,
 		genres: [],
 		index: -1,
-		suffix: "",
-		path: "",
-		url: new URL("about:blank"),
-		albumId: "",
+		suffix: '',
+		path: '',
+		url: new URL('about:blank'),
+		albumId: '',
 	};
 	const nowPlaying = usePlayer((s) => s.nowPlaying);
 	const currentTime = usePlayer((s) => s.currentTime);
@@ -119,8 +133,8 @@ export function Player() {
 		setPlayerShuffle(shuffle);
 	}, [setPlayerShuffle, shuffle]);
 
-	const lyricsOpen = asideView == "lyrics" && showAsideView;
-	const queueOpen = asideView == "queue" && showAsideView;
+	const lyricsOpen = asideView == 'lyrics' && showAsideView;
+	const queueOpen = asideView == 'queue' && showAsideView;
 
 	return (
 		<div className={styles.player}>
@@ -132,10 +146,12 @@ export function Player() {
 			<div className={styles.middle}>
 				<div className={styles.top}>
 					<SakuraTooltip
-						content={shuffle ? "Playing shuffled" : "Playing in order"}
+						content={
+							shuffle ? 'Playing shuffled' : 'Playing in order'
+						}
 					>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={`${styles.action} ${shuffle && styles.actionActive}`}
 							onClick={() => {
 								setShuffle(!shuffle);
@@ -144,9 +160,9 @@ export function Player() {
 							<Shuffle2Regular size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
-					<SakuraTooltip content="Previous">
+					<SakuraTooltip content='Previous'>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={`${styles.action}`}
 							onClick={() => {
 								playPrev(session!, scrobble);
@@ -155,9 +171,9 @@ export function Player() {
 							<FastRewindFilled size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
-					<SakuraTooltip content="Play">
+					<SakuraTooltip content='Play'>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={`${styles.action} ${styles.play} ${nowPlaying && styles.actionActive}`}
 							onClick={() => {
 								if (nowPlaying) {
@@ -174,9 +190,9 @@ export function Player() {
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
-					<SakuraTooltip content="Next">
+					<SakuraTooltip content='Next'>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={`${styles.action}`}
 							onClick={() => {
 								playNext(session!, scrobble);
@@ -187,27 +203,27 @@ export function Player() {
 					</SakuraTooltip>
 					<SakuraTooltip
 						content={
-							loop == "once"
-								? "Loop once"
+							loop == 'once'
+								? 'Loop once'
 								: loop == true
-									? "Loop queue"
-									: "Do not loop"
+									? 'Loop queue'
+									: 'Do not loop'
 						}
 					>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={`${styles.action} ${loop && styles.actionActive}`}
 							onClick={() => {
 								if (loop == true) {
-									setLoop("once");
-								} else if (loop == "once") {
+									setLoop('once');
+								} else if (loop == 'once') {
 									setLoop(false);
 								} else {
 									setLoop(true);
 								}
 							}}
 						>
-							{loop == "once" ? (
+							{loop == 'once' ? (
 								<RepeatOneRegular size={16} />
 							) : (
 								<RepeatRegular size={16} />
@@ -232,17 +248,17 @@ export function Player() {
 			</div>
 			<div className={styles.right}>
 				<div className={styles.combined}>
-					<SakuraTooltip content="Lyrics">
+					<SakuraTooltip content='Lyrics'>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={[
 								styles.action,
 								lyricsOpen && styles.actionActive,
-								styles.combinedButton
+								styles.combinedButton,
 							].join(' ')}
 							onClick={() => {
 								if (showAsideView) {
-									if (asideView == "lyrics") {
+									if (asideView == 'lyrics') {
 										setShowAsideView(false);
 										return;
 									}
@@ -250,7 +266,7 @@ export function Player() {
 									setShowAsideView(true);
 								}
 
-								setAsideView("lyrics");
+								setAsideView('lyrics');
 							}}
 						>
 							{lyricsOpen ? (
@@ -260,17 +276,17 @@ export function Player() {
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
-					<SakuraTooltip content="Queue">
+					<SakuraTooltip content='Queue'>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={[
 								styles.action,
 								queueOpen && styles.actionActive,
-								styles.combinedButton
+								styles.combinedButton,
 							].join(' ')}
 							onClick={() => {
 								if (showAsideView) {
-									if (asideView == "queue") {
+									if (asideView == 'queue') {
 										setShowAsideView(false);
 										return;
 									}
@@ -278,7 +294,7 @@ export function Player() {
 									setShowAsideView(true);
 								}
 
-								setAsideView("queue");
+								setAsideView('queue');
 							}}
 						>
 							{queueOpen ? (
@@ -290,9 +306,9 @@ export function Player() {
 					</SakuraTooltip>
 				</div>
 				<div className={styles.volume}>
-					<SakuraTooltip content="Volume">
+					<SakuraTooltip content='Volume'>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={`${styles.action} ${styles.volumeButton} ${volume > 0 && styles.actionActive}`}
 							onClick={() => {
 								if (volume == 0) {
@@ -317,12 +333,12 @@ export function Player() {
 						max={MAX_VOLUME}
 						step={0.01}
 						onChange={(value) => setVolume(value)}
-						showTooltipAs="percent"
+						showTooltipAs='percent'
 					/>
 				</div>
-				<SakuraTooltip content="Fullscreen">
+				<SakuraTooltip content='Fullscreen'>
 					<SakuraButton
-						elem="button"
+						elem='button'
 						identify={`${styles.action}`}
 						onClick={() => {
 							setFullscreen(true);
@@ -356,25 +372,35 @@ export function PlaybackSongPreview({
 		<div className={styles.song}>
 			<SakuraImage url={currentSong.art} identify={styles.art} />
 			<div className={styles.songInfo}>
-				<Link to={`/album/${currentSong.albumId}`} className={styles.name}>
+				<Link
+					to={`/album/${currentSong.albumId}`}
+					className={styles.name}
+				>
 					{currentSong.name}
 				</Link>
 				<span className={styles.artists}>
-					{currentSong.explicit && <span className={styles.explicit}>E</span>}
+					{currentSong.explicit && (
+						<span className={styles.explicit}>E</span>
+					)}
 					<SakuraArtists artists={currentSong.artists} />
 				</span>
 			</div>
 			<div className={styles.songActions}>
-				<SakuraTooltip content={loved ? "Loved" : "Love"}>
+				<SakuraTooltip content={loved ? 'Loved' : 'Love'}>
 					<SakuraButton
-						elem="button"
+						elem='button'
 						identify={`${styles.action} ${loved && styles.dontHide}`}
 						onClick={async () => {
 							const currentState = loved;
 							const newState = !currentState;
 
 							try {
-								await setLove(session!, currentSong.id, currentState, "song");
+								await setLove(
+									session!,
+									currentSong.id,
+									currentState,
+									'song',
+								);
 
 								setLoved(currentSong.id, newState);
 							} catch {
@@ -383,7 +409,10 @@ export function PlaybackSongPreview({
 						}}
 					>
 						{loved ? (
-							<IconHeartFilled className={styles.loved} size={16} />
+							<IconHeartFilled
+								className={styles.loved}
+								size={16}
+							/>
 						) : (
 							<IconHeart size={16} />
 						)}
