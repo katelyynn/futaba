@@ -21,6 +21,7 @@ export function SakuraFullscreenView() {
 				<div className={styles.background}>
 					<img className={styles.image} src={currentSong?.art} />
 				</div>
+				<div className={styles.overlay} />
 				<div className={styles.left} />
 				<Player fullscreen />
 				<div className={styles.right}>

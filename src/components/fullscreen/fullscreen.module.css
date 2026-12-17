@@ -16,7 +16,7 @@
 
 	pointer-events: none;
 
-	background-color: oklch(var(--k4));
+	background-color: color-mix(in oklch, oklch(var(--b6)), oklch(var(--k4)));
 }
 
 .inner {
@@ -92,6 +92,25 @@
 		filter: blur(40px) brightness(1.1) contrast(1.1) saturate(105%);
 		scale: 1.15;
 	}
+}
+
+.overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+
+	--b: oklch(var(--b6));
+
+	background: linear-gradient(
+		180deg,
+		var(--b),
+		transparent 40%,
+		transparent 60%,
+		var(--b)
+	);
+
+	mix-blend-mode: color-burn;
+	opacity: 0.8;
 }
 
 .image {
