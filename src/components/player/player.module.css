@@ -20,7 +20,7 @@
 	margin: unset;
 	flex-direction: column;
 
-	gap: 30px;
+	gap: 10px;
 	flex: 1;
 }
 
@@ -32,6 +32,15 @@
 	flex: 1;
 
 	animation: song 0.5s var(--trans-function-ani);
+}
+
+.content {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.fullscreenContent {
+	width: 100%;
 }
 
 .fullscreenSong {
@@ -56,24 +65,28 @@
 }
 
 .fullscreenInfo {
-	text-align: center;
-	align-items: center;
-
-	font-size: 22px;
-	line-height: 26px;
+	font-size: 18px;
+	line-height: 22px;
 
 	margin-top: 20px;
-	margin-bottom: 20px;
+	margin-bottom: 10px;
+
+	width: 100%;
 }
 
 .name {
 	color: oklch(var(--c2));
 	text-decoration: none !important;
+
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
 }
 
 .fullscreenName {
 	color: oklch(var(--c1));
-	font-weight: var(--font-weight-medium);
+	font-weight: var(--font-weight-bold);
 	margin-bottom: 4px;
 }
 
@@ -83,8 +96,8 @@
 }
 
 .fullscreenArtists {
-	font-size: 18px;
-	line-height: 22px;
+	font-size: 16px;
+	line-height: 20px;
 }
 
 .art {
@@ -104,6 +117,10 @@
 	align-items: center;
 	width: 100%;
 	max-width: clamp(min(100px), 400px, max(80%));
+}
+.fullscreenMiddle {
+	max-width: unset;
+	flex-direction: column-reverse;
 }
 
 .right {
@@ -146,6 +163,24 @@
 		--bg: oklch(var(--h4) / 10%) !important;
 		--bg-hov: oklch(var(--h4) / 15%) !important;
 		--bg-atv: oklch(var(--h4) / 20%) !important;
+		--col: oklch(var(--l3-c)) !important;
+	}
+}
+
+.fullscreenAction {
+	--button-sides: 6px;
+	border-radius: 50px;
+
+	--bg: oklch(var(--b2) / 30%) !important;
+	--bg-hov: oklch(var(--b2) / 40%) !important;
+	--bg-atv: oklch(var(--b2) / 50%) !important;
+	--col: oklch(var(--c2) / 90%) !important;
+	--shadow: none !important;
+
+	&.actionActive {
+		--bg: oklch(var(--h4) / 20%) !important;
+		--bg-hov: oklch(var(--h4) / 30%) !important;
+		--bg-atv: oklch(var(--h4) / 30%) !important;
 		--col: oklch(var(--l3-c)) !important;
 	}
 }

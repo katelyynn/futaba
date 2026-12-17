@@ -13,10 +13,7 @@ interface SakuraImageProps {
 export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 	({ url, type = 'other', identify, reflect, expand = false }, ref) => {
 		const elem = (
-			<div
-				ref={ref}
-				className={`${styles.image} ${identify && identify}`}
-			>
+			<div ref={ref} className={[styles.image, identify].join(' ')}>
 				<img
 					src={`${url}&size=500`}
 					alt='something'

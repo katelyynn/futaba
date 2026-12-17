@@ -142,7 +142,12 @@ export function Player({ fullscreen }: PlayerProps) {
 				key={currentSong.id}
 				fullscreen={fullscreen}
 			/>
-			<div className={styles.middle}>
+			<div
+				className={[
+					styles.middle,
+					fullscreen && styles.fullscreenMiddle,
+				].join(' ')}
+			>
 				<div
 					className={[
 						styles.top,
@@ -424,84 +429,94 @@ export function PlaybackSongPreview({
 			/>
 			<div
 				className={[
-					styles.songInfo,
-					fullscreen && styles.fullscreenInfo,
+					styles.content,
+					fullscreen && styles.fullscreenContent,
 				].join(' ')}
 			>
-				<Link
-					to={`/album/${currentSong.albumId}`}
+				<div
 					className={[
-						styles.name,
-						fullscreen && styles.fullscreenName,
-					].join(' ')}
-					onClick={() => {
-						if (!fullscreen) return;
-
-						setFullscreen(false);
-					}}
-				>
-					{currentSong.name}
-				</Link>
-				<span
-					className={[
-						styles.artists,
-						fullscreen && styles.fullscreenArtists,
+						styles.songInfo,
+						fullscreen && styles.fullscreenInfo,
 					].join(' ')}
 				>
-					{currentSong.explicit && (
-						<span
-							className={[
-								styles.explicit,
-								fullscreen && styles.fullscreenExplicit,
-							].join(' ')}
-						>
-							E
-						</span>
-					)}
-					<SakuraArtists
-						artists={currentSong.artists}
+					<Link
+						to={`/album/${currentSong.albumId}`}
+						className={[
+							styles.name,
+							fullscreen && styles.fullscreenName,
+						].join(' ')}
 						onClick={() => {
 							if (!fullscreen) return;
 
 							setFullscreen(false);
 						}}
-					/>
-				</span>
-			</div>
-			<div className={styles.songActions}>
-				<SakuraTooltip content={loved ? 'Loved' : 'Love'}>
-					<SakuraButton
-						elem='button'
-						identify={`${styles.action} ${loved && styles.dontHide}`}
-						onClick={async () => {
-							const currentState = loved;
-							const newState = !currentState;
-
-							try {
-								await setLove(
-									session!,
-									currentSong.id,
-									currentState,
-									'song',
-								);
-
-								setLoved(currentSong.id, newState);
-							} catch {
-								setLoved(currentSong.id, currentState);
-							}
-						}}
 					>
-						{loved ? (
-							<Icon
-								name={HeartFilled}
-								className={styles.loved}
-								size={16}
-							/>
-						) : (
-							<Icon name={HeartRegular} size={16} />
+						{currentSong.name}
+					</Link>
+					<span
+						className={[
+							styles.artists,
+							fullscreen && styles.fullscreenArtists,
+						].join(' ')}
+					>
+						{currentSong.explicit && (
+							<span
+								className={[
+									styles.explicit,
+									fullscreen && styles.fullscreenExplicit,
+								].join(' ')}
+							>
+								E
+							</span>
 						)}
-					</SakuraButton>
-				</SakuraTooltip>
+						<SakuraArtists
+							artists={currentSong.artists}
+							onClick={() => {
+								if (!fullscreen) return;
+
+								setFullscreen(false);
+							}}
+						/>
+					</span>
+				</div>
+				<div className={styles.songActions}>
+					<SakuraTooltip content={loved ? 'Loved' : 'Love'}>
+						<SakuraButton
+							className={[
+								styles.action,
+								fullscreen && styles.fullscreenAction,
+								loved && styles.dontHide,
+							].join(' ')}
+							onClick={async () => {
+								const currentState = loved;
+								const newState = !currentState;
+
+								try {
+									await setLove(
+										session!,
+										currentSong.id,
+										currentState,
+										'song',
+									);
+
+									setLoved(currentSong.id, newState);
+								} catch {
+									setLoved(currentSong.id, currentState);
+								}
+							}}
+						>
+							{loved ? (
+								<Icon
+									name={HeartFilled}
+									className={styles.loved}
+									size={16}
+								/>
+							) : (
+								<Icon name={HeartRegular} size={16} />
+							)}
+						</SakuraButton>
+					</SakuraTooltip>
+				</div>
 			</div>
 		</div>
 	);
