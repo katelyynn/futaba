@@ -5,7 +5,23 @@
 	padding: var(--pad);
 	margin: calc(-1 * var(--pad));
 
-	background: radial-gradient(circle at center, oklch(var(--k4) / 15%), transparent 60%);
+	background: radial-gradient(
+		circle at center,
+		oklch(var(--k4) / 15%),
+		transparent 60%
+	);
+
+	z-index: 10;
+}
+
+.fullscreen {
+	background: unset;
+	padding: unset;
+	margin: unset;
+	flex-direction: column;
+
+	gap: 30px;
+	flex: 1;
 }
 
 .song {
@@ -16,6 +32,9 @@
 	flex: 1;
 
 	animation: song 0.5s var(--trans-function-ani);
+}
+.fullscreenSong {
+	flex-direction: column;
 }
 
 @keyframes song {
@@ -34,6 +53,16 @@
 	display: flex;
 	flex-direction: column;
 }
+.fullscreenInfo {
+	text-align: center;
+	align-items: center;
+
+	font-size: 22px;
+	line-height: 26px;
+
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
 
 .name {
 	color: oklch(var(--c2));
@@ -47,7 +76,12 @@
 
 .art {
 	--w: 54px !important;
-	box-shadow: 0 0 100px 2px oklch(var(--h4) / 60%), var(--standout-shadow);
+	box-shadow:
+		0 0 100px 2px oklch(var(--h4) / 60%),
+		var(--standout-shadow);
+}
+.fullscreenArt {
+	--w: 512px !important;
 }
 
 .middle {
@@ -74,7 +108,7 @@
 	border-radius: 50px;
 
 	&:after {
-		content: "";
+		content: '';
 		position: absolute;
 		inset: 0;
 		border-radius: inherit;
@@ -118,7 +152,6 @@
 	height: 40px !important;
 }
 
-
 .playerRoot {
 	width: 400px !important;
 	height: 40px !important;
@@ -156,7 +189,6 @@
 	align-items: center;
 	gap: 10px;
 }
-
 
 .play {
 	--button-sides: var(--button-verts) !important;

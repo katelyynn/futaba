@@ -26,23 +26,27 @@
 	flex-shrink: 0;
 
 	&:after {
-		content: "";
+		content: '';
 		position: absolute;
 		inset: 0;
 		border-radius: inherit;
 
 		box-shadow: 0 0 0 1px inset rgba(255, 255, 255, 3%);
+
+		pointer-events: none;
 	}
 }
 
 .reflect {
 	position: absolute;
-	top: 60%;
+	top: 70%;
 	left: 0;
 	right: 0;
 	border-radius: var(--item-med-radius);
 
 	transform: rotateZ(180deg);
+
+	pointer-events: none;
 
 	z-index: -1;
 

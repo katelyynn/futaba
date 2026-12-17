@@ -13,6 +13,8 @@
 	transition-property: margin-right, opacity;
 	transition-duration: 0.3s;
 	transition-timing-function: var(--trans-function);
+
+	z-index: 10;
 }
 
 .hide {

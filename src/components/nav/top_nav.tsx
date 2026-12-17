@@ -1,5 +1,5 @@
-import styles from "./top_nav.module.css";
-import { SakuraButton } from "@/components/button/button.tsx";
+import styles from './top_nav.module.css';
+import { SakuraButton } from '@/components/button/button.tsx';
 import {
 	IconChevronLeft,
 	IconChevronRight,
@@ -12,16 +12,16 @@ import {
 	IconUser,
 	IconUserQuestion,
 	IconX,
-} from "@tabler/icons-react";
-import { SakuraTooltip } from "@/components/tooltip/tooltip.tsx";
-import { useSession } from "@/session.tsx";
-import { startScan } from "@/api/scan.ts";
-import { SakuraInput } from "@/components/input/input.tsx";
-import { SakuraMenu } from "@/components/menu/menu.tsx";
-import { Futaba } from "@/components/logo/logo.tsx";
-import { useNavigate } from "react-router-dom";
-import { useRef } from "react";
-import { getCurrentWindow } from "@tauri-apps/api/window";
+} from '@tabler/icons-react';
+import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
+import { useSession } from '@/session.tsx';
+import { startScan } from '@/api/scan.ts';
+import { SakuraInput } from '@/components/input/input.tsx';
+import { SakuraMenu } from '@/components/menu/menu.tsx';
+import { Futaba } from '@/components/logo/logo.tsx';
+import { useNavigate } from 'react-router-dom';
+import { useRef } from 'react';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import {
 	ArrowLeftRegular,
 	ArrowRightRegular,
@@ -30,15 +30,19 @@ import {
 	MinimizeRegular,
 	RightRegular,
 	SquareRegular,
-} from "@mingcute/react/core-regular";
-import { isTauri } from "@tauri-apps/api/core";
+} from '@mingcute/react/core-regular';
+import { isTauri } from '@tauri-apps/api/core';
 
 const desktop = isTauri();
 const appWindow = desktop ? getCurrentWindow() : null;
 
 const darwin = /Macintosh|Mac OS X/.test(navigator.userAgent);
 
-export function TopNav() {
+interface TopNavProps {
+	minimal?: boolean;
+}
+
+export function TopNav({ minimal }: TopNavProps) {
 	const { session } = useSession();
 	const navigate = useNavigate();
 	const iconSize = 16;
@@ -47,103 +51,115 @@ export function TopNav() {
 
 	return (
 		<nav className={styles.nav} data-tauri-drag-region>
-			<div className={styles.main}>
-				{darwin && desktop && <div className={styles.larp} />}
-				<div className={styles.arrows}>
-					<SakuraTooltip content="Back">
+			{!minimal && (
+				<>
+					<div className={styles.main}>
+						{darwin && desktop && <div className={styles.larp} />}
+						<div className={styles.arrows}>
+							<SakuraTooltip content='Back'>
+								<SakuraButton
+									elem='button'
+									identify={`${styles.windowControl} ${styles.left} ${styles.arrow}`}
+									onClick={() => window.history.back()}
+								>
+									<LeftRegular size={iconSize} />
+								</SakuraButton>
+							</SakuraTooltip>
+							<SakuraTooltip content='Forward'>
+								<SakuraButton
+									elem='button'
+									identify={`${styles.windowControl} ${styles.right} ${styles.arrow}`}
+									onClick={() => window.history.forward()}
+								>
+									<RightRegular size={iconSize} />
+								</SakuraButton>
+							</SakuraTooltip>
+						</div>
+						<Futaba />
+					</div>
+					<div className={styles.searchHolder}>
+						<SakuraInput
+							ref={search}
+							className={styles.search}
+							placeholder='Search'
+							onEnter={(val: string) => {
+								navigate(
+									`/search?query=${encodeURIComponent(val)}`,
+								);
+							}}
+						/>
 						<SakuraButton
-							elem="button"
-							identify={`${styles.windowControl} ${styles.left} ${styles.arrow}`}
-							onClick={() => window.history.back()}
+							elem='button'
+							identify={styles.searchBtn}
+							onClick={() => {
+								if (!search.current) return;
+								navigate(
+									`/search?query=${encodeURIComponent(search.current.value)}`,
+								);
+								search.current.focus();
+							}}
 						>
-							<LeftRegular size={iconSize} />
+							<IconSearch
+								size={14}
+								className={styles.searchIcon}
+							/>
 						</SakuraButton>
-					</SakuraTooltip>
-					<SakuraTooltip content="Forward">
-						<SakuraButton
-							elem="button"
-							identify={`${styles.windowControl} ${styles.right} ${styles.arrow}`}
-							onClick={() => window.history.forward()}
-						>
-							<RightRegular size={iconSize} />
-						</SakuraButton>
-					</SakuraTooltip>
-				</div>
-				<Futaba />
-			</div>
-			<div className={styles.searchHolder}>
-				<SakuraInput
-					ref={search}
-					className={styles.search}
-					placeholder="Search"
-					onEnter={(val: string) => {
-						navigate(`/search?query=${encodeURIComponent(val)}`);
-					}}
-				/>
-				<SakuraButton
-					elem="button"
-					identify={styles.searchBtn}
-					onClick={() => {
-						if (!search.current) return;
-						navigate(
-							`/search?query=${encodeURIComponent(search.current.value)}`,
-						);
-						search.current.focus();
-					}}
-				>
-					<IconSearch size={14} className={styles.searchIcon} />
-				</SakuraButton>
-			</div>
-			<div className={[
-				styles.controls,
-				styles.controlHolder
-			].join(' ')}>
-				<AuthStatus />
-				<SakuraTooltip content="Start scan">
-					<SakuraButton
-						elem="button"
-						identify={`${styles.windowControl}`}
-						onClick={() => startScan(session!)}
-					>
-						<IconFolderSearch size={iconSize} />
-					</SakuraButton>
-				</SakuraTooltip>
-				<SakuraTooltip content="Settings">
-					<SakuraButton
-						elem="link"
-						identify={`${styles.windowControl}`}
-						href="/settings"
-					>
-						<IconSettingsFilled size={iconSize} />
-					</SakuraButton>
-				</SakuraTooltip>
+					</div>
+				</>
+			)}
+			<div className={[styles.controls, styles.controlHolder].join(' ')}>
+				{!minimal && (
+					<>
+						<AuthStatus />
+						<SakuraTooltip content='Start scan'>
+							<SakuraButton
+								elem='button'
+								identify={`${styles.windowControl}`}
+								onClick={() => startScan(session!)}
+							>
+								<IconFolderSearch size={iconSize} />
+							</SakuraButton>
+						</SakuraTooltip>
+						<SakuraTooltip content='Settings'>
+							<SakuraButton
+								elem='link'
+								identify={`${styles.windowControl}`}
+								href='/settings'
+							>
+								<IconSettingsFilled size={iconSize} />
+							</SakuraButton>
+						</SakuraTooltip>
+					</>
+				)}
 				{!darwin && desktop && (
-					<div className={[
-						styles.controls,
-						styles.windowControls
-					].join(' ')}>
+					<div
+						className={[
+							styles.controls,
+							styles.windowControls,
+						].join(' ')}
+					>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							onClick={() => appWindow?.minimize()}
 							identify={`${styles.windowControl} ${styles.minimise} ${styles.control}`}
 						>
 							<MinimizeRegular size={14} />
 						</SakuraButton>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							onClick={() => appWindow?.toggleMaximize()}
 							identify={`${styles.windowControl} ${styles.maximise} ${styles.control}`}
 						>
 							<SquareRegular size={12} />
 						</SakuraButton>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							onClick={() => appWindow?.close()}
 							identify={[
 								styles.windowControl,
 								styles.close,
 								styles.control,
-								'colourful'
+								'colourful',
 							].join(' ')}
 						>
 							<CloseRegular size={14} />
@@ -161,8 +177,8 @@ export function AuthStatus() {
 	if (!session) {
 		return (
 			<SakuraButton
-				elem="link"
-				href="/auth/login"
+				elem='link'
+				href='/auth/login'
 				identify={`${styles.windowControl}`}
 			>
 				<IconUserQuestion size={16} />
@@ -173,13 +189,17 @@ export function AuthStatus() {
 	return (
 		<SakuraMenu
 			content={
-				<SakuraButton elem="link" identifyOwn="menu" href="/auth/logout">
+				<SakuraButton
+					elem='link'
+					identifyOwn='menu'
+					href='/auth/logout'
+				>
 					<IconLogout size={16} />
 					Logout
 				</SakuraButton>
 			}
 		>
-			<SakuraButton elem="button" identify={`${styles.windowControl}`}>
+			<SakuraButton elem='button' identify={`${styles.windowControl}`}>
 				<IconUser size={16} />
 			</SakuraButton>
 		</SakuraMenu>

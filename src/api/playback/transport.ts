@@ -1,5 +1,5 @@
-import type { song } from "@/types/song.ts";
-import { note } from "@/api/log.ts";
+import type { song } from '@/types/song.ts';
+import { note } from '@/api/log.ts';
 
 export type TransportEventMap = {
 	play: [];
@@ -29,7 +29,7 @@ export class Transport {
 	private queue: QueuedBuffer[];
 
 	private paused: number;
-	private playing: boolean;
+	public playing: boolean;
 
 	// used for sending time updates lol
 	private frame: number | null;
@@ -102,7 +102,7 @@ export class Transport {
 
 			const now = performance.now();
 			if (now - lastUpdate >= interval) {
-				this.emit("time", this.time());
+				this.emit('time', this.time());
 				lastUpdate = now;
 			}
 
@@ -125,7 +125,7 @@ export class Transport {
 
 	setVolume(volume: number) {
 		this.gain.gain.value = volume;
-		note(`Volume is now ${volume}`, "engine");
+		note(`Volume is now ${volume}`, 'engine');
 	}
 
 	get duration() {
@@ -135,7 +135,7 @@ export class Transport {
 	}
 
 	async decode(song: song): Promise<AudioBuffer> {
-		note(`Decoding ${song.id}...`, "engine");
+		note(`Decoding ${song.id}...`, 'engine');
 		const res = await fetch(song.url.href);
 		if (!res.ok) {
 			throw new Error(`failed to fetch song: ${res.status}`);
@@ -143,12 +143,15 @@ export class Transport {
 
 		const bytes = await res.arrayBuffer();
 
-		note(`Decoded ${song.id}`, "engine");
+		note(`Decoded ${song.id}`, 'engine');
 		return await this.ctx.decodeAudioData(bytes);
 	}
 
 	schedule(song: song, buffer: AudioBuffer, override = false) {
-		if (this.queue.length == 0 && !override) return;
+		if ((!this.playing || this.queue.length == 0) && !override) {
+			note(`Rejected schedule of ${song.id} as queue is empty`, 'engine');
+			return;
+		}
 
 		this.scrap();
 
@@ -170,18 +173,18 @@ export class Transport {
 			item.start = start;
 			note(
 				`Scheduled ${song?.id} at ${start}, there are ${remaining} seconds remaining`,
-				"engine",
+				'engine',
 			);
 		} else {
 			const start = this.ctx.currentTime;
 
 			source.start(start, this.paused);
 			item.start = start;
-			note(`Scheduled ${song?.id} to play now`, "engine");
+			note(`Scheduled ${song?.id} to play now`, 'engine');
 		}
 
 		this.queue.push(item);
-		note(`Updated queue from schedule`, "engine", [this.queue]);
+		note(`Updated queue from schedule`, 'engine', [this.queue]);
 
 		this.logic(item);
 	}
@@ -189,22 +192,25 @@ export class Transport {
 	private logic(item: QueuedBuffer) {
 		item.source!.onended = () => {
 			if (this.userStopped) return;
-			note(`Song ended, viewing situation`, "engine");
+			note(`Song ended, viewing situation`, 'engine');
 
 			if (this.queue.length > 1) {
 				this.queue.splice(0, 1);
 
-				note(`Advancing to ${this.queue[0].song?.id} for next song`, "engine");
-				this.emit("next", this.queue[0].song);
-				this.emit("lastTime", this.time());
-				this.emit("duration", this.queue[0].buffer?.duration);
+				note(
+					`Advancing to ${this.queue[0].song?.id} for next song`,
+					'engine',
+				);
+				this.emit('next', this.queue[0].song);
+				this.emit('lastTime', this.time());
+				this.emit('duration', this.queue[0].buffer?.duration);
 			} else {
-				note(`Ended queue, nothing to go next`, "engine");
-				this.emit("lastTime", this.time());
+				note(`Ended queue, nothing to go next`, 'engine');
+				this.emit('lastTime', this.time());
 				this.playing = false;
 				this.paused = 0;
 				this.stopTimer();
-				this.emit("ended");
+				this.emit('ended');
 				this.userStopped = true;
 			}
 
@@ -223,13 +229,13 @@ export class Transport {
 				try {
 					item.source.stop();
 				} catch (e) {
-					console.error("Audio: error scrapping", e);
+					console.error('Audio: error scrapping', e);
 				}
 				item.source.disconnect();
 			}
 		});
 
-		note(`Cleaned queue`, "engine", [this.queue]);
+		note(`Cleaned queue`, 'engine', [this.queue]);
 	}
 
 	play(buffer: AudioBuffer, song: song, offset = 0) {
@@ -256,10 +262,10 @@ export class Transport {
 		this.logic(item);
 
 		this.startTimer();
-		this.emit("duration", this.duration);
-		this.emit("play");
-		this.emit("time", offset);
-		note(`Playing ${song?.id}`, "engine");
+		this.emit('duration', this.duration);
+		this.emit('play');
+		this.emit('time', offset);
+		note(`Playing ${song?.id}`, 'engine');
 	}
 
 	pause() {
@@ -272,9 +278,9 @@ export class Transport {
 		this.playing = false;
 		this.stopTimer();
 
-		this.emit("pause");
-		this.emit("time", this.paused);
-		note(`Paused`, "engine");
+		this.emit('pause');
+		this.emit('time', this.paused);
+		note(`Paused`, 'engine');
 	}
 
 	resume() {
@@ -294,8 +300,8 @@ export class Transport {
 		});
 
 		this.startTimer();
-		this.emit("play");
-		note(`Resumed`, "engine");
+		this.emit('play');
+		note(`Resumed`, 'engine');
 	}
 
 	time() {
@@ -308,14 +314,14 @@ export class Transport {
 
 	seek(time: number, id?: string) {
 		const current = this.queue[0]?.song?.id;
-		note(`Seeking to ${time}`, "engine", [this.queue]);
+		note(`Seeking to ${time}`, 'engine', [this.queue]);
 		if (this.queue.length == 0 || !this.playing) return;
 
 		// TODO: this current value is wrong, its not being updated fast enough
 		// to have this check kick in.
 		// im trying to stop seeking to the end of a song overwriting going next
 		if (current && id && current != id) {
-			note(`Denied seek due to id mismatch`, "engine", [{ current, id }]);
+			note(`Denied seek due to id mismatch`, 'engine', [{ current, id }]);
 			return;
 		}
 
@@ -335,7 +341,7 @@ export class Transport {
 		});
 
 		this.startTimer();
-		this.emit("time", time);
+		this.emit('time', time);
 	}
 
 	private exit() {
@@ -361,6 +367,6 @@ export class Transport {
 		this.virtual = 0;
 		this.paused = 0;
 
-		if (emit) this.emit("stop");
+		if (emit) this.emit('stop');
 	}
 }

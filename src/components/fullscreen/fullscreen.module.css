@@ -1,0 +1,70 @@
+.fullscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 10000000;
+
+	padding: var(--pad);
+
+	opacity: 0;
+	scale: 0.8;
+	translate: 0 20px;
+
+	transition-property: opacity, scale, translate;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+
+	pointer-events: none;
+
+	background-color: oklch(var(--b6));
+}
+
+.inner {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	gap: 100px;
+
+	width: 100%;
+	height: 100%;
+
+	padding: 50px;
+}
+
+.left,
+.right {
+	flex: 1;
+	z-index: 10;
+}
+
+.open {
+	opacity: 1;
+	scale: 1;
+	translate: 0 0;
+
+	pointer-events: auto;
+}
+
+.background {
+	position: absolute;
+	inset: 0;
+
+	z-index: 0;
+
+	filter: blur(50px);
+}
+
+.image {
+	width: 100%;
+	height: 100%;
+
+	object-fit: cover;
+}
+
+.exit {
+	position: absolute;
+	z-index: 10;
+
+	top: var(--pad);
+	left: var(--pad);
+}
