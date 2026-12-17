@@ -194,16 +194,21 @@
 	color: oklch(var(--l3-c));
 }
 
+.end {
+	display: flex;
+	flex-direction: column;
+	align-items: end;
+}
+
 .plays {
 	display: flex;
 	align-items: center;
-	gap: 4px;
+	gap: 1px;
+
+	font-size: 12px;
+	line-height: 12px;
 
 	color: oklch(var(--col) / 60%);
-}
-
-.playCount {
-	width: 40px;
 }
 
 .disc {

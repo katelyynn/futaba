@@ -17,10 +17,10 @@ importers:
       '@dnd-kit/utilities':
         specifier: ^3.2.2
         version: 3.2.2(react@19.3.1)
-      '@fontsource-variable/dm-sans':
+      '@fontsource-variable/geist':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/figtree':
+      '@fontsource-variable/hanken-grotesk':
         specifier: ^5.3.1
         version: 5.3.1
       '@mingcute/react':
@@ -133,11 +133,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/dm-sans@5.3.1':
-    resolution: {integrity: sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg==}
+  '@fontsource-variable/geist@5.3.1':
+    resolution: {integrity: sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w==}
 
-  '@fontsource-variable/figtree@5.3.1':
-    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+  '@fontsource-variable/hanken-grotesk@5.3.1':
+    resolution: {integrity: sha512-ySeVPck2WO9F12RQchVM102SIfKWVR7mnP0cMBMO9XN2hKduqluDJkZ3mCVKRcWP9YaZj4ZZ9gKNitzGc9izFA==}
 
   '@mingcute/icons@3.1.0':
     resolution: {integrity: sha512-9fpEAhFIDL2s0jDeO6YHi4pdzdKbXsEd1ltBEstftpcXPeFO2xRXCbywqVbC7dEv+wZoOjP5Zy89pV7khiBMIw==}
@@ -1589,9 +1589,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/dm-sans@5.3.1': {}
+  '@fontsource-variable/geist@5.3.1': {}
 
-  '@fontsource-variable/figtree@5.3.1': {}
+  '@fontsource-variable/hanken-grotesk@5.3.1': {}
 
   '@mingcute/icons@3.1.0': {}
 

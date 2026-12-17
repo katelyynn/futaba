@@ -23,6 +23,8 @@ import Login from '@/pages/auth/Login.tsx';
 import { SakuraFullscreenView } from './components/fullscreen/fullscreen';
 import { useSession } from './session';
 
+import '@fontsource-variable/hanken-grotesk';
+
 function App() {
 	const theme = useSettings((s) => s.theme);
 

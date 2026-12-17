@@ -5,9 +5,11 @@
 	padding: var(--pad);
 	margin: calc(-1 * var(--pad));
 
-	background: radial-gradient(circle at center,
-			oklch(var(--k4) / 15%),
-			transparent 60%);
+	background: radial-gradient(
+		circle at center,
+		oklch(var(--k4) / 15%),
+		transparent 60%
+	);
 
 	z-index: 10;
 }
@@ -100,7 +102,8 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	width: 300px;
+	width: 100%;
+	max-width: clamp(min(100px), 400px, max(80%));
 }
 
 .right {
@@ -165,7 +168,7 @@
 }
 
 .playerRoot {
-	width: 400px !important;
+	width: 100% !important;
 	height: 40px !important;
 	margin: -20px 0 !important;
 }
@@ -175,6 +178,11 @@
 	justify-content: center;
 	align-items: center;
 	gap: 10px;
+	width: 100%;
+}
+
+.playerBar {
+	width: 100%;
 }
 
 .time {
@@ -204,6 +212,7 @@
 
 .fullscreenTop {
 	margin-bottom: 10px;
+	width: 100%;
 }
 
 .play {

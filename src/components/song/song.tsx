@@ -278,16 +278,6 @@ export function SakuraSong({
 				) : (
 					''
 				)}
-				{!inQueue && song.plays && (
-					<SakuraTooltip content="Play count">
-						<div className={styles.plays}>
-							<Icon name={PlayCircleFilled} size={14} />
-							<span className={styles.playCount}>
-								{song.plays.toLocaleString()}
-							</span>
-						</div>
-					</SakuraTooltip>
-				)}
 				<div className={styles.actions}>
 					<SakuraMenu content={menu}>
 						<SakuraButton
@@ -316,9 +306,21 @@ export function SakuraSong({
 					</SakuraTooltip>
 				</div>
 				{!inQueue && (
-					<p className={styles.duration}>
-						{parseDuration(song.duration)}
-					</p>
+					<div className={styles.end}>
+						<p className={styles.duration}>
+							{parseDuration(song.duration)}
+						</p>
+						{song.plays && (
+							<SakuraTooltip content="Play count">
+								<div className={styles.plays}>
+									<Icon name={PlayCircleFilled} size={10} />
+									<span className={styles.playCount}>
+										{song.plays.toLocaleString()}
+									</span>
+								</div>
+							</SakuraTooltip>
+						)}
+					</div>
 				)}
 			</div>
 		</SakuraContextMenu>

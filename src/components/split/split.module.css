@@ -18,7 +18,7 @@
 
 	&.right {
 		width: 100%;
-		max-width: clamp(min(100px), 370px, max(30vw));
+		max-width: clamp(min(100px), 370px, max(27vw));
 	}
 }
 

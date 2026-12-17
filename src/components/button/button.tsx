@@ -7,12 +7,13 @@ export const BUTTON_ICON_SIZE = 14;
 type SakuraButtonProps = {
 	elem?: 'button' | 'link' | 'a',
 	href?: string,
+	type?: 'button' | 'submit';
 	primary?: boolean,
 	identify?: string,
 	identifyOwn?: string,
 	className?: string;
 	children: React.ReactNode
-} & Omit<ComponentPropsWithoutRef<"button">, 'className'> & Omit<ComponentPropsWithoutRef<"a">, 'className'>
+} & Omit<ComponentPropsWithoutRef<"button">, 'className' | 'type'> & Omit<ComponentPropsWithoutRef<"a">, 'className' | 'type'>
 
 export const SakuraButton = forwardRef<
 	HTMLButtonElement | HTMLAnchorElement,
@@ -20,6 +21,7 @@ export const SakuraButton = forwardRef<
 >(function SakuraButton({
 	elem = 'button',
 	href,
+	type = 'button',
 	primary,
 	identify,
 	identifyOwn,
@@ -31,7 +33,7 @@ export const SakuraButton = forwardRef<
 
 	if (elem == 'button') {
 		return (
-			<button className={classes} ref={ref as React.Ref<HTMLButtonElement>} {...props}>
+			<button type={type} className={classes} ref={ref as React.Ref<HTMLButtonElement>} {...props}>
 				{children}
 			</button>
 		)

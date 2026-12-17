@@ -19,18 +19,18 @@ export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 			>
 				<img
 					src={`${url}&size=500`}
-					alt="something"
-					loading="lazy"
-					crossOrigin="anonymous"
+					alt='something'
+					loading='lazy'
+					crossOrigin='anonymous'
 				/>
 				{reflect && (
 					<div className={styles.reflect}>
 						<img
 							className={styles.reflection}
 							src={`${url}&size=500`}
-							alt="something"
-							loading="lazy"
-							crossOrigin="anonymous"
+							alt='something'
+							loading='lazy'
+							crossOrigin='anonymous'
 						/>
 					</div>
 				)}
@@ -41,7 +41,7 @@ export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 			return (
 				<SakuraDialog
 					title={'avatar'}
-					content={<img src={url} alt="something" />}
+					content={<img src={url} alt='something' />}
 				>
 					{elem}
 				</SakuraDialog>

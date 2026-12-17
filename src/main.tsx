@@ -4,8 +4,6 @@ import './index.css'
 import App from './App.tsx'
 import Provider from "@/provide.tsx";
 
-import '@fontsource-variable/figtree';
-
 const darwin = /Macintosh|Mac OS X/.test(
 	navigator.userAgent
 );
