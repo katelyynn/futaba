@@ -27,15 +27,24 @@ function App() {
 
 	const currentSong = usePlayer((s) => s.currentSong);
 	const colourFromNowPlaying = useSettings((s) => s.colourFromNowPlaying);
+	const fullscreen = useSettings((s) => s.fullscreen);
 
 	const hue = useSettings((s) => s.hue);
 	const sat = useSettings((s) => s.sat);
 	const lit = useSettings((s) => s.lit);
 
 	useEffect(() => {
-		if (!currentSong || !currentSong?.art) return;
+		if (!currentSong || !currentSong?.art) {
+			const host = document.body;
 
-		if (!colourFromNowPlaying) {
+			host.style.removeProperty('--hue-album');
+			host.style.removeProperty('--sat-album');
+			host.style.removeProperty('--lit-album');
+
+			return;
+		}
+
+		if (!colourFromNowPlaying && !fullscreen) {
 			const host = document.body;
 
 			host.style.removeProperty('--hue-album');
@@ -81,7 +90,7 @@ function App() {
 		return () => {
 			cancelled = true;
 		};
-	}, [currentSong, colourFromNowPlaying]);
+	}, [currentSong, colourFromNowPlaying, fullscreen]);
 
 	useEffect(() => {
 		const host = document.body;

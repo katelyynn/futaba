@@ -788,7 +788,8 @@ body {
 
 	--f4: calc(var(--lit) * 0.42) calc(clamp(min(0), var(--sat), max(2)) * 0.4)
 		var(--hue);
-	--k4: var(--f4);
+	--k4: calc(var(--lit) * 0.38) calc(clamp(min(0), var(--sat), max(2)) * 0.6)
+		var(--hue);
 	--g4: calc(var(--lit) * 0.15) calc(clamp(min(0), var(--sat), max(2)) * 0.6)
 		var(--hue);
 

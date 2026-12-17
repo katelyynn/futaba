@@ -26,12 +26,15 @@ import {
 	ArrowLeftRegular,
 	ArrowRightRegular,
 	CloseRegular,
+	FullscreenExitRegular,
 	LeftRegular,
 	MinimizeRegular,
 	RightRegular,
 	SquareRegular,
 } from '@mingcute/react/core-regular';
 import { isTauri } from '@tauri-apps/api/core';
+import { Icon } from '@/components/icon/icon.tsx';
+import { useSettings } from '@/api/settings';
 
 const desktop = isTauri();
 const appWindow = desktop ? getCurrentWindow() : null;
@@ -48,13 +51,14 @@ export function TopNav({ minimal }: TopNavProps) {
 	const iconSize = 16;
 
 	const search = useRef<HTMLInputElement>(null);
+	const setFullscreen = useSettings((s) => s.setFullscreen);
 
 	return (
 		<nav className={styles.nav} data-tauri-drag-region>
-			{!minimal && (
-				<>
-					<div className={styles.main}>
-						{darwin && desktop && <div className={styles.larp} />}
+			<div className={styles.main}>
+				{darwin && desktop && <div className={styles.larp} />}
+				{!minimal ? (
+					<>
 						<div className={styles.arrows}>
 							<SakuraTooltip content='Back'>
 								<SakuraButton
@@ -76,36 +80,47 @@ export function TopNav({ minimal }: TopNavProps) {
 							</SakuraTooltip>
 						</div>
 						<Futaba />
-					</div>
-					<div className={styles.searchHolder}>
-						<SakuraInput
-							ref={search}
-							className={styles.search}
-							placeholder='Search'
-							onEnter={(val: string) => {
-								navigate(
-									`/search?query=${encodeURIComponent(val)}`,
-								);
-							}}
-						/>
+					</>
+				) : (
+					<SakuraTooltip content='Exit fullscreen'>
 						<SakuraButton
 							elem='button'
-							identify={styles.searchBtn}
+							identify={styles.windowControl}
 							onClick={() => {
-								if (!search.current) return;
-								navigate(
-									`/search?query=${encodeURIComponent(search.current.value)}`,
-								);
-								search.current.focus();
+								setFullscreen(false);
 							}}
 						>
-							<IconSearch
-								size={14}
-								className={styles.searchIcon}
-							/>
+							<Icon name={FullscreenExitRegular} size={16} />
 						</SakuraButton>
-					</div>
-				</>
+					</SakuraTooltip>
+				)}
+			</div>
+			{!minimal && (
+				<div className={styles.searchHolder}>
+					<SakuraInput
+						ref={search}
+						className={styles.search}
+						placeholder='Search'
+						onEnter={(val: string) => {
+							navigate(
+								`/search?query=${encodeURIComponent(val)}`,
+							);
+						}}
+					/>
+					<SakuraButton
+						elem='button'
+						identify={styles.searchBtn}
+						onClick={() => {
+							if (!search.current) return;
+							navigate(
+								`/search?query=${encodeURIComponent(search.current.value)}`,
+							);
+							search.current.focus();
+						}}
+					>
+						<IconSearch size={14} className={styles.searchIcon} />
+					</SakuraButton>
+				</div>
 			)}
 			<div className={[styles.controls, styles.controlHolder].join(' ')}>
 				{!minimal && (

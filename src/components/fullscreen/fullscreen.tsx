@@ -10,7 +10,6 @@ import { SakuraAside } from '../aside/aside';
 
 export function SakuraFullscreenView() {
 	const fullscreen = useSettings((s) => s.fullscreen);
-	const setFullscreen = useSettings((s) => s.setFullscreen);
 	const currentSong = usePlayer((s) => s.currentSong);
 
 	return (
@@ -18,17 +17,6 @@ export function SakuraFullscreenView() {
 			className={[styles.fullscreen, fullscreen && styles.open].join(' ')}
 		>
 			<TopNav minimal />
-			<SakuraTooltip content='Fullscreen'>
-				<SakuraButton
-					elem='button'
-					identify={styles.exit}
-					onClick={() => {
-						setFullscreen(false);
-					}}
-				>
-					<IconMinimize size={16} />
-				</SakuraButton>
-			</SakuraTooltip>
 			<div className={styles.inner}>
 				<div className={styles.background}>
 					<img className={styles.image} src={currentSong?.art} />
