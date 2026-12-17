@@ -21,6 +21,7 @@ import Search from '@/pages/search/Search.tsx';
 import Provider from '@/provide.tsx';
 import Login from '@/pages/auth/Login.tsx';
 import { SakuraFullscreenView } from './components/fullscreen/fullscreen';
+import { useSession } from './session';
 
 function App() {
 	const theme = useSettings((s) => s.theme);
@@ -104,6 +105,8 @@ function App() {
 		host.setAttribute('data-futaba--theme', theme);
 	}, [theme]);
 
+	const { session } = useSession();
+
 	return (
 		<BrowserRouter>
 			<TopNav />
@@ -112,7 +115,11 @@ function App() {
 					<SideNav />
 					<main>
 						<Routes>
-							<Route path='/' element={<Home />} />
+							{session ? (
+								<Route path='/' element={<Home />} />
+							) : (
+								<Route path='/' element={<Login />} />
+							)}
 							<Route path='/albums' element={<Albums />} />
 							<Route path='/album/:id' element={<Album />} />
 							<Route path='/artists' element={<Artists />} />
@@ -130,11 +137,15 @@ function App() {
 							<Route path='/auth/login' element={<Login />} />
 						</Routes>
 					</main>
-					<SakuraAside />
+					{session && <SakuraAside />}
 				</div>
 			</Draggable>
-			<Player />
-			<SakuraFullscreenView />
+			{session && (
+				<>
+					<Player />
+					<SakuraFullscreenView />
+				</>
+			)}
 		</BrowserRouter>
 	);
 }

@@ -25,15 +25,21 @@ export function Icon({
 	size,
 	...props
 }: IconProps) {
+	let style = {
+		color: ''
+	} as CSSProperties;
+
+	if (size) {
+		style = {
+			...style,
+			'--icon-size': `${size}px`
+		} as CSSProperties;
+	}
+
 	return (
 		<IconComponent
 			className={[styles.icon, className].join(' ')}
-			style={
-				{
-					'--icon-size': `${size}px`,
-					color: '',
-				} as CSSProperties
-			}
+			style={style}
 			{...props}
 		/>
 	);
