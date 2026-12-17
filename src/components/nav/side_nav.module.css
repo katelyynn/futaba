@@ -6,6 +6,8 @@
 
 	position: relative;
 
+	--button-sides: 10px;
+
 	&:before {
 		content: "";
 		position: absolute;
@@ -98,4 +100,15 @@
 }
 .openedArrow {
 	transform: rotateZ(0deg);
+}
+
+.icon {
+	scale: 1;
+
+	transition-property: scale;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+}
+.selectedIcon {
+	scale: 1.1;
 }

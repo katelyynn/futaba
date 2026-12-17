@@ -1,139 +1,144 @@
 .button {
-  --bg: oklch(var(--b3));
-  --bg-hov: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 90%);
-  --bg-atv: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 80%);
-  --col: oklch(var(--c2));
-  --shadow: var(--normal-shadow), var(--interact-shadow);
+	--bg: oklch(var(--b3));
+	--bg-hov: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 90%);
+	--bg-atv: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 80%);
+	--col: oklch(var(--c2));
+	--shadow: var(--normal-shadow), var(--interact-shadow);
 
-  appearance: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background-color: var(--bg);
-  color: var(--col) !important;
-  text-decoration: none !important;
-  padding: var(--button-verts) var(--button-sides);
-  border-radius: var(--button-radius);
-  box-shadow: var(--shadow);
+	appearance: none;
+	border: none;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background-color: var(--bg);
+	color: var(--col) !important;
+	text-decoration: none !important;
+	padding: var(--button-verts) var(--button-sides);
+	border-radius: var(--button-radius);
+	box-shadow: var(--shadow);
 
-  font-family: var(--font);
-  font-size: var(--font-size);
-  line-height: var(--line-height);
+	font-family: var(--font);
+	font-size: var(--font-size);
+	line-height: var(--line-height);
 
-  transition-property: background-color, scale, opacity;
-  transition-duration: var(--trans);
-  transition-timing-function: var(--trans-function);
+	transition-property: background-color, scale, opacity;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
 
-  &:hover {
-    background-color: var(--bg-hov);
+	&:hover {
+		background-color: var(--bg-hov);
 
-    transition-property: scale;
-    transition-duration: var(--trans);
-    transition-timing-function: var(--trans-function);
-  }
+		transition-property: scale;
+		transition-duration: var(--trans);
+		transition-timing-function: var(--trans-function);
+	}
 
-  &:active {
-    background-color: var(--bg-atv);
-    scale: 0.98;
-  }
+	&:active {
+		background-color: var(--bg-atv);
+		scale: 0.98;
+	}
 
-  & > :global(.tabler-icon) {
-    opacity: 0.8;
-  }
+	& > :global(.tabler-icon) {
+		opacity: 0.8;
+	}
 
-  -webkit-app-region: no-drag;
-  cursor: pointer;
+	-webkit-app-region: no-drag;
+	cursor: pointer;
 }
 
 .primary {
-  --bg: oklch(var(--h3));
-  --bg-hov: color-mix(in oklch, oklch(var(--h4)), oklch(var(--h3)) 80%);
-  --bg-atv: color-mix(in oklch, oklch(var(--h4)), oklch(var(--h3)) 60%);
-  --col: oklch(var(--b7));
-  --shadow: var(--primary-shadow), 0 3px 12px oklch(var(--h4) / 32%), var(--interactable-outer);
-  font-weight: var(--font-weight-medium);
+	--bg: oklch(var(--h3));
+	--bg-hov: color-mix(in oklch, oklch(var(--h4)), oklch(var(--h3)) 80%);
+	--bg-atv: color-mix(in oklch, oklch(var(--h4)), oklch(var(--h3)) 60%);
+	--col: oklch(var(--b7));
+	--shadow:
+		var(--primary-shadow), 0 3px 12px oklch(var(--h4) / 32%),
+		var(--interactable-outer);
+	font-weight: var(--font-weight-medium);
 }
 
 .tab {
-  --button-verts: 8px;
-  --button-sides: 12px;
-  gap: 6px;
+	--button-verts: 7px;
+	--button-sides: 10px;
+	gap: 6px;
 
-  --bg: transparent;
-  --bg-hov: oklch(var(--b2) / 40%);
-  --bg-atv: oklch(var(--b2) / 60%);
-  --col: oklch(var(--c2));
-  --shadow: none;
+	--bg: transparent;
+	--bg-hov: oklch(var(--b2) / 40%);
+	--bg-atv: oklch(var(--b2) / 60%);
+	--col: oklch(var(--c2));
+	--shadow: none;
 
-  &.primary {
-    --bg: oklch(var(--h4) / 20%);
-    --bg-hov: oklch(var(--h4) / 25%);
-    --bg-atv: oklch(var(--h4) / 30%);
-    --col: oklch(var(--l3-c));
-  }
+	display: flex;
+	align-items: center;
+
+	&.primary {
+		--bg: oklch(var(--h4) / 20%);
+		--bg-hov: oklch(var(--h4) / 25%);
+		--bg-atv: oklch(var(--h4) / 30%);
+		--col: oklch(var(--l3-c));
+	}
 }
 
 .tab2 {
-  --button-verts: 6px;
-  --button-sides: 12px;
-  gap: 6px;
+	--button-verts: 6px;
+	--button-sides: 12px;
+	gap: 6px;
 
-  --bg: transparent;
-  --bg-hov: oklch(var(--b2) / 40%);
-  --bg-atv: oklch(var(--b2) / 60%);
-  --col: oklch(var(--c2));
-  --shadow: none;
+	--bg: transparent;
+	--bg-hov: oklch(var(--b2) / 40%);
+	--bg-atv: oklch(var(--b2) / 60%);
+	--col: oklch(var(--c2));
+	--shadow: none;
 
-  &.primary {
-    --bg: oklch(var(--h4) / 20%);
-    --bg-hov: oklch(var(--h4) / 25%);
-    --bg-atv: oklch(var(--h4) / 30%);
-    --col: oklch(var(--l3-c));
-  }
+	&.primary {
+		--bg: oklch(var(--h4) / 20%);
+		--bg-hov: oklch(var(--h4) / 25%);
+		--bg-atv: oklch(var(--h4) / 30%);
+		--col: oklch(var(--l3-c));
+	}
 }
 
 .menu {
-  --bg: transparent;
-  --bg-hov: var(--menu-item-hov);
-  --bg-atv: var(--menu-item-atv);
-  --shadow: none !important;
-  gap: 6px;
+	--bg: transparent;
+	--bg-hov: var(--menu-item-hov);
+	--bg-atv: var(--menu-item-atv);
+	--shadow: none !important;
+	gap: 6px;
 
-  width: 100%;
-  min-width: 150px;
+	width: 100%;
+	min-width: 150px;
 
-  &.primary {
-    --bg: oklch(var(--h4) / 20%);
-    --bg-hov: oklch(var(--h4) / 30%);
-    --bg-atv: oklch(var(--h4) / 40%);
-    --col: oklch(var(--l3-c));
-  }
+	&.primary {
+		--bg: oklch(var(--h4) / 20%);
+		--bg-hov: oklch(var(--h4) / 30%);
+		--bg-atv: oklch(var(--h4) / 40%);
+		--col: oklch(var(--l3-c));
+	}
 }
 
 .menuHead {
-  --bg: transparent;
-  --bg-hov: var(--menu-item-hov);
-  --bg-atv: var(--menu-item-atv);
-  --shadow: none !important;
-  padding: unset !important;
-  gap: 0;
+	--bg: transparent;
+	--bg-hov: var(--menu-item-hov);
+	--bg-atv: var(--menu-item-atv);
+	--shadow: none !important;
+	padding: unset !important;
+	gap: 0;
 
-  min-width: var(--button-height);
-  height: var(--button-height);
-  font-size: 0;
-  flex: 1;
+	min-width: var(--button-height);
+	height: var(--button-height);
+	font-size: 0;
+	flex: 1;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 
-  --button-height: 30px;
+	--button-height: 30px;
 
-  &.primary {
-    --bg: oklch(var(--h4) / 20%);
-    --bg-hov: oklch(var(--h4) / 30%);
-    --bg-atv: oklch(var(--h4) / 40%);
-    --col: oklch(var(--l3-c));
-  }
+	&.primary {
+		--bg: oklch(var(--h4) / 20%);
+		--bg-hov: oklch(var(--h4) / 30%);
+		--bg-atv: oklch(var(--h4) / 40%);
+		--col: oklch(var(--l3-c));
+	}
 }

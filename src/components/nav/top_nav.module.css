@@ -25,7 +25,17 @@
 .arrows {
 	display: flex;
 	border-radius: 50px;
-	box-shadow: inset 0 0 0 1px var(--separator-base);
+	position: relative;
+	overflow: hidden;
+
+	&:after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+
+		box-shadow: inset 0 0 0 1px var(--separator-base);
+	}
 }
 
 .controls {
@@ -41,32 +51,37 @@
 
 .windowControl {
 	--bg: transparent !important;
-	--bg-hov: oklch(var(--b4) / 60%) !important;
-	--bg-atv: oklch(var(--b4) / 80%) !important;
+	--bg-hov: oklch(var(--b2) / 40%) !important;
+	--bg-atv: oklch(var(--b2) / 60%) !important;
 	--shadow: none !important;
-	--button-sides: var(--button-verts) !important;
-	--button-verts: 9px !important;
 
-	min-width: 34px;
-	height: 34px;
+	padding: unset;
+	border-radius: 50px;
+
+	min-width: 30px;
+	height: 30px;
 	pointer-events: auto;
 
 	justify-content: center;
+
+	position: relative;
+
+	&:after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+
+		box-shadow: inset 0 0 0 1px var(--separator-base);
+	}
 }
 .arrow {
-	border-radius: 50px;
-	padding: unset;
+	border-radius: unset;
+	min-width: 26px;
 
-	min-width: 28px;
-	height: 32px;
-}
-.left {
-	border-top-right-radius: unset;
-	border-bottom-right-radius: unset;
-}
-.right {
-	border-top-left-radius: unset;
-	border-bottom-left-radius: unset;
+	&:after {
+		display: none;
+	}
 }
 
 .searchHolder {

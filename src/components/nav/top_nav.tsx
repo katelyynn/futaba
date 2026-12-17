@@ -152,7 +152,6 @@ export function AuthStatus() {
 				identify={`${styles.windowControl}`}
 			>
 				<IconUserQuestion size={16} />
-				Not logged in
 			</SakuraButton>
 		);
 	}
@@ -168,7 +167,6 @@ export function AuthStatus() {
 		>
 			<SakuraButton elem="button" identify={`${styles.windowControl}`}>
 				<IconUser size={16} />
-				{session.username}
 			</SakuraButton>
 		</SakuraMenu>
 	);

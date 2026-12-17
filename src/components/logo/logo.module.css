@@ -1,8 +1,9 @@
 .logo {
-  font-family: var(--font-head);
-  font-size: 20px;
-  line-height: 24px;
-  font-style: italic;
-  font-weight: 400;
-  color: oklch(var(--l3-c));
+	font-family: var(--font-head);
+	font-size: 20px;
+	line-height: 24px;
+	font-weight: 400;
+	color: oklch(var(--l3-c));
+
+	display: none;
 }

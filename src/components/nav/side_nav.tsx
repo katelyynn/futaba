@@ -57,9 +57,12 @@ export function SideNav() {
 						primary={path == "/"}
 					>
 						{path == "/" ? (
-							<Home4Filled size={16} />
+							<Home4Filled
+								className={[styles.icon, styles.selectedIcon].join(" ")}
+								size={16}
+							/>
 						) : (
-							<Home4Regular size={16} />
+							<Home4Regular className={[styles.icon].join(" ")} size={16} />
 						)}
 						Home
 					</SakuraButton>
@@ -70,9 +73,12 @@ export function SideNav() {
 						primary={isBrowse}
 					>
 						{isBrowse ? (
-							<Album2Filled size={16} />
+							<Album2Filled
+								className={[styles.icon, styles.selectedIcon].join(" ")}
+								size={16}
+							/>
 						) : (
-							<Album2Regular size={16} />
+							<Album2Regular className={[styles.icon].join(" ")} size={16} />
 						)}
 						Browse
 					</SakuraButton>
@@ -83,9 +89,12 @@ export function SideNav() {
 						primary={path.startsWith("/loved")}
 					>
 						{path.startsWith("/loved") ? (
-							<HeartFilled size={16} />
+							<HeartFilled
+								className={[styles.icon, styles.selectedIcon].join(" ")}
+								size={16}
+							/>
 						) : (
-							<HeartRegular size={16} />
+							<HeartRegular className={[styles.icon].join(" ")} size={16} />
 						)}
 						Loved
 					</SakuraButton>

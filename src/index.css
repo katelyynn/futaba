@@ -173,6 +173,8 @@ table {
 :root {
 	scroll-behavior: smooth;
 	/*scroll-padding-top: calc(52px + 15px);*/
+
+	overscroll-behavior: none;
 }
 
 body {
