@@ -17,6 +17,11 @@
 	z-index: 10;
 }
 
+.fullscreen {
+	background-color: oklch(var(--b6) / 25%);
+	box-shadow: unset;
+}
+
 .hide {
 	margin-right: calc(-1 * (var(--aside-width) + var(--pad)));
 	opacity: 0;
@@ -24,8 +29,9 @@
 
 .header {
 	display: flex;
+	justify-content: center;
 	align-items: center;
-	gap: 10px;
+	gap: 6px;
 	margin-bottom: var(--pad);
 }
 
@@ -33,9 +39,9 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 6px;
+	padding: 4px;
 	border-radius: var(--item-small-radius);
-	background: oklch(var(--h4) / 10%);
+	background: oklch(var(--h4) / 20%);
 	color: oklch(var(--l3-c));
 }
 

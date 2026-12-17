@@ -51,6 +51,7 @@ export function Player({ fullscreen }: PlayerProps) {
 				name: '...',
 			},
 		],
+		artistId: '',
 		duration: 0,
 		created: '',
 		bitDepth: 0,
@@ -142,7 +143,10 @@ export function Player({ fullscreen }: PlayerProps) {
 				fullscreen={fullscreen}
 			/>
 			<div className={styles.middle}>
-				<div className={styles.top}>
+				<div className={[
+					styles.top,
+					styles.fullscreenTop
+				].join(' ')}>
 					<SakuraTooltip
 						content={
 							shuffle ? 'Playing shuffled' : 'Playing in order'
@@ -229,11 +233,17 @@ export function Player({ fullscreen }: PlayerProps) {
 						</SakuraButton>
 					</SakuraTooltip>
 				</div>
-				<div className={styles.bottom}>
+				<div className={[
+					styles.bottom,
+					fullscreen && styles.fullscreenBottom
+				].join(' ')}>
 					<p className={styles.time}>{parseDuration(currentTime)}</p>
 					<div className={styles.playerBar}>
 						<SakuraSlider
-							className={styles.playerRoot}
+							className={[
+								styles.playerRoot,
+								styles.fullscreenPlayerBar
+							].join(' ')}
 							value={currentTime}
 							min={0}
 							max={duration || 0}
@@ -384,6 +394,7 @@ export function PlaybackSongPreview({
 
 	const lovedMap = usePlayer((s) => s.loved);
 	const setLoved = usePlayer((s) => s.setLoved);
+	const setFullscreen = useSettings((s) => s.setFullscreen);
 
 	const loved = lovedMap[currentSong.id] ?? !!currentSong.starred;
 
@@ -407,15 +418,33 @@ export function PlaybackSongPreview({
 			>
 				<Link
 					to={`/album/${currentSong.albumId}`}
-					className={styles.name}
+					className={[
+						styles.name,
+						styles.fullscreenName
+					].join(' ')}
+					onClick={() => {
+						if (!fullscreen) return;
+
+						setFullscreen(false);
+					}}
 				>
 					{currentSong.name}
 				</Link>
-				<span className={styles.artists}>
+				<span className={[
+					styles.artists,
+					styles.fullscreenArtists
+				].join(' ')}>
 					{currentSong.explicit && (
-						<span className={styles.explicit}>E</span>
+						<span className={[
+							styles.explicit,
+							styles.fullscreenExplicit
+						].join(' ')}>E</span>
 					)}
-					<SakuraArtists artists={currentSong.artists} />
+					<SakuraArtists artists={currentSong.artists} onClick={() => {
+						if (!fullscreen) return;
+
+						setFullscreen(false);
+					}} />
 				</span>
 			</div>
 			<div className={styles.songActions}>

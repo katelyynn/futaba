@@ -25,7 +25,7 @@ export function SakuraFullscreenView() {
 				<div className={styles.left} />
 				<Player fullscreen />
 				<div className={styles.right}>
-					<SakuraAside />
+					<SakuraAside fullscreen />
 				</div>
 			</div>
 		</div>

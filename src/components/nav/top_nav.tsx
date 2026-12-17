@@ -26,14 +26,19 @@ import {
 	ArrowLeftRegular,
 	ArrowRightRegular,
 	CloseRegular,
+	ExitRegular,
 	FolderSearch2Regular,
+	FolderSearchRegular,
 	FullscreenExitRegular,
+	KeyingRegular,
 	LeftRegular,
 	MinimizeRegular,
 	More1Regular,
 	RightRegular,
+	SearchRegular,
 	Settings3Regular,
 	SquareRegular,
+	User4Regular,
 } from '@mingcute/react/core-regular';
 import { isTauri } from '@tauri-apps/api/core';
 import { Icon } from '@/components/icon/icon.tsx';
@@ -69,7 +74,7 @@ export function TopNav({ minimal }: TopNavProps) {
 									identify={`${styles.windowControl} ${styles.left} ${styles.arrow}`}
 									onClick={() => window.history.back()}
 								>
-									<LeftRegular size={iconSize} />
+									<Icon name={LeftRegular} size={iconSize} />
 								</SakuraButton>
 							</SakuraTooltip>
 							<SakuraTooltip content='Forward'>
@@ -78,7 +83,7 @@ export function TopNav({ minimal }: TopNavProps) {
 									identify={`${styles.windowControl} ${styles.right} ${styles.arrow}`}
 									onClick={() => window.history.forward()}
 								>
-									<RightRegular size={iconSize} />
+									<Icon name={RightRegular} size={iconSize} />
 								</SakuraButton>
 							</SakuraTooltip>
 						</div>
@@ -121,7 +126,7 @@ export function TopNav({ minimal }: TopNavProps) {
 							search.current.focus();
 						}}
 					>
-						<IconSearch size={14} className={styles.searchIcon} />
+						<Icon name={SearchRegular} size={14} className={styles.searchIcon} />
 					</SakuraButton>
 				</div>
 			)}
@@ -136,7 +141,7 @@ export function TopNav({ minimal }: TopNavProps) {
 										identifyOwn='menu'
 										onClick={() => startScan(session!)}
 									>
-										<FolderSearch2Regular size={16} />
+										<FolderSearchRegular size={16} />
 										Start scan
 									</SakuraButton>
 									<SakuraButton
@@ -206,7 +211,7 @@ export function AuthStatus() {
 				href='/auth/login'
 				identify={`${styles.windowControl}`}
 			>
-				<IconUserQuestion size={16} />
+				<Icon name={KeyingRegular} size={16} />
 			</SakuraButton>
 		);
 	}
@@ -219,13 +224,13 @@ export function AuthStatus() {
 					identifyOwn='menu'
 					href='/auth/logout'
 				>
-					<IconLogout size={16} />
+					<Icon name={ExitRegular} size={16} />
 					Logout
 				</SakuraButton>
 			}
 		>
 			<SakuraButton elem='button' identify={`${styles.windowControl}`}>
-				<IconUser size={16} />
+				<Icon name={User4Regular} size={16} />
 			</SakuraButton>
 		</SakuraMenu>
 	);
