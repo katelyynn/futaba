@@ -1,4 +1,7 @@
 .queue {
-  min-height: 150px;
-  overflow-y: auto;
+	min-height: 150px;
+	overflow-y: auto;
+
+	padding: 0 10px;
+	margin: 0 -10px;
 }

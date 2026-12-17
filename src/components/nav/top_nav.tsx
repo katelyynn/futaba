@@ -25,8 +25,11 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
 	ArrowLeftRegular,
 	ArrowRightRegular,
+	CloseRegular,
 	LeftRegular,
+	MinimizeRegular,
 	RightRegular,
+	SquareRegular,
 } from "@mingcute/react/core-regular";
 import { isTauri } from "@tauri-apps/api/core";
 
@@ -91,7 +94,10 @@ export function TopNav() {
 					<IconSearch size={14} className={styles.searchIcon} />
 				</SakuraButton>
 			</div>
-			<div className={`${styles.controls} ${styles.windowControls}`}>
+			<div className={[
+				styles.controls,
+				styles.controlHolder
+			].join(' ')}>
 				<AuthStatus />
 				<SakuraTooltip content="Start scan">
 					<SakuraButton
@@ -111,30 +117,38 @@ export function TopNav() {
 						<IconSettingsFilled size={iconSize} />
 					</SakuraButton>
 				</SakuraTooltip>
-				{!darwin && !desktop && (
-					<>
+				{!darwin && desktop && (
+					<div className={[
+						styles.controls,
+						styles.windowControls
+					].join(' ')}>
 						<SakuraButton
 							elem="button"
 							onClick={() => appWindow?.minimize()}
-							identify={`${styles.windowControl} ${styles.minimise}`}
+							identify={`${styles.windowControl} ${styles.minimise} ${styles.control}`}
 						>
-							<IconMinus size={14} />
+							<MinimizeRegular size={14} />
 						</SakuraButton>
 						<SakuraButton
 							elem="button"
 							onClick={() => appWindow?.toggleMaximize()}
-							identify={`${styles.windowControl} ${styles.maximise}`}
+							identify={`${styles.windowControl} ${styles.maximise} ${styles.control}`}
 						>
-							<IconSquare size={12} />
+							<SquareRegular size={12} />
 						</SakuraButton>
 						<SakuraButton
 							elem="button"
 							onClick={() => appWindow?.close()}
-							identify={`${styles.windowControl} ${styles.close}`}
+							identify={[
+								styles.windowControl,
+								styles.close,
+								styles.control,
+								'colourful'
+							].join(' ')}
 						>
-							<IconX size={16} />
+							<CloseRegular size={14} />
 						</SakuraButton>
-					</>
+					</div>
 				)}
 			</div>
 		</nav>

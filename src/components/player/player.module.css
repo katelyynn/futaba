@@ -1,166 +1,197 @@
 .player {
-  display: flex;
-  align-items: center;
+	display: flex;
+	align-items: center;
 
-  padding: var(--pad);
-  margin: calc(-1 * var(--pad));
+	padding: var(--pad);
+	margin: calc(-1 * var(--pad));
 
-  background: radial-gradient(circle at center, oklch(var(--k4) / 15%), transparent 60%);
+	background: radial-gradient(circle at center, oklch(var(--k4) / 15%), transparent 60%);
 }
 
 .song {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
 
-  flex: 1;
+	flex: 1;
 
-  animation: song 0.5s var(--trans-function-ani);
+	animation: song 0.5s var(--trans-function-ani);
 }
 
 @keyframes song {
-  from {
-    translate: 0 4px;
-    opacity: 0;
-  }
-  to {
-    translate: 0 0;
-    opacity: 1;
-  }
+	from {
+		translate: 0 4px;
+		opacity: 0;
+	}
+
+	to {
+		translate: 0 0;
+		opacity: 1;
+	}
 }
 
 .songInfo {
-  display: flex;
-  flex-direction: column;
+	display: flex;
+	flex-direction: column;
 }
 
 .name {
-  color: oklch(var(--c2));
-  text-decoration: none !important;
+	color: oklch(var(--c2));
+	text-decoration: none !important;
 }
 
 .artists {
-  display: flex;
-  gap: 4px;
+	display: flex;
+	gap: 4px;
 }
 
 .art {
-  --w: 60px !important;
-  box-shadow: 0 0 100px 2px oklch(var(--h4) / 60%), var(--standout-shadow);
+	--w: 54px !important;
+	box-shadow: 0 0 100px 2px oklch(var(--h4) / 60%), var(--standout-shadow);
 }
 
 .middle {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 300px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 300px;
 }
 
 .right {
-  flex: 1;
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  gap: 4px;
+	flex: 1;
+	display: flex;
+	justify-content: end;
+	align-items: center;
+	gap: 4px;
+}
+
+.combined {
+	display: flex;
+	gap: 0;
+
+	position: relative;
+	overflow: hidden;
+	border-radius: 50px;
+
+	&:after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+
+		box-shadow: inset 0 0 0 1px var(--separator-base);
+	}
 }
 
 .action {
-  --button-verts: var(--button-sides);
-  --button-sides: 7px;
+	--button-verts: var(--button-sides);
+	--button-sides: 7px;
 
-  --bg: transparent !important;
-  --bg-hov: oklch(var(--b4) / 60%) !important;
-  --bg-atv: oklch(var(--b4) / 80%) !important;
-  --shadow: none !important;
+	--bg: transparent !important;
+	--bg-hov: oklch(var(--b4) / 60%) !important;
+	--bg-atv: oklch(var(--b4) / 80%) !important;
+	--shadow: none !important;
 
-  &.actionActive {
-    --bg: oklch(var(--h4) / 10%) !important;
-    --bg-hov: oklch(var(--h4) / 15%) !important;
-    --bg-atv: oklch(var(--h4) / 20%) !important;
-    --col: oklch(var(--l3-c)) !important;
-  }
+	&.actionActive {
+		--bg: oklch(var(--h4) / 10%) !important;
+		--bg-hov: oklch(var(--h4) / 15%) !important;
+		--bg-atv: oklch(var(--h4) / 20%) !important;
+		--col: oklch(var(--l3-c)) !important;
+	}
+}
+
+.combinedButton {
+	border-radius: unset;
+
+	&:first-child {
+		padding-left: calc(var(--button-sides) + 3px);
+	}
+
+	&:last-child {
+		padding-right: calc(var(--button-sides) + 3px);
+	}
 }
 
 .volumeRoot {
-  width: 140px !important;
-  height: 40px !important;
+	width: 140px !important;
+	height: 40px !important;
 }
 
 
 .playerRoot {
-  width: 400px !important;
-  height: 40px !important;
-  margin: -20px 0 !important;
+	width: 400px !important;
+	height: 40px !important;
+	margin: -20px 0 !important;
 }
 
 .bottom {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
 }
 
 .time {
-  font-size: 13px;
-  color: oklch(var(--c3));
+	font-size: 13px;
+	color: oklch(var(--c3));
 
-  width: 40px;
-  text-align: center;
+	width: 40px;
+	text-align: center;
 }
 
 .volume {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0 10px;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0 10px;
 }
 
 .top {
-  position: relative;
-  z-index: 10;
+	position: relative;
+	z-index: 10;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
 }
 
 
 .play {
-  --button-sides: var(--button-verts) !important;
-  --button-verts: 11px !important;
+	--button-sides: var(--button-verts) !important;
+	--button-verts: 11px !important;
 
-  /*--bg: oklch(var(--c2));
+	/*--bg: oklch(var(--c2));
   --bg-hov: oklch(var(--c2) / 90%);
   --bg-atv: oklch(var(--c2) / 80%);
   --col: oklch(var(--b6));
   --shadow: none;*/
-  border-radius: 50px !important;
+	border-radius: 50px !important;
 }
 
 .explicit {
-  --w: 14px;
-  width: var(--w);
-  min-width: var(--w);
-  height: var(--w);
-  border-radius: 3px;
+	--w: 14px;
+	width: var(--w);
+	min-width: var(--w);
+	height: var(--w);
+	border-radius: 3px;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 
-  font-size: 10px;
-  line-height: 6px;
+	font-size: 10px;
+	line-height: 6px;
 
-  background-color: oklch(var(--c3));
-  color: oklch(var(--b6));
-  font-weight: var(--font-weight-bold);
+	background-color: oklch(var(--c3));
+	color: oklch(var(--b6));
+	font-weight: var(--font-weight-bold);
 
-  position: relative;
-  top: 2px;
+	position: relative;
+	top: 2px;
 }
 
 .loved {
-  color: oklch(var(--l3-c));
+	color: oklch(var(--l3-c));
 }

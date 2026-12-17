@@ -61,16 +61,16 @@
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 }
+
 .opened {
 	max-height: 600px;
 }
 
 .collapsibleTop {
-	--outset: 3px;
-	--outset-s: 7px;
+	--outset: 2px;
+	--outset-s: 5px;
 
-	margin: calc(-1 * var(--outset)) calc(var(--button-sides) - var(--outset-s))
-		calc(10px - var(--outset));
+	margin: calc(-1 * var(--outset)) calc(var(--button-sides) - var(--outset-s)) calc(4px - var(--outset));
 
 	color: oklch(var(--c3));
 	cursor: pointer;
@@ -81,7 +81,8 @@
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
-	border-radius: var(--item-small-radius);
+	border-radius: var(--radius-s);
+	width: fit-content;
 
 	display: flex;
 	gap: 4px;
@@ -98,6 +99,7 @@
 	height: 12px;
 	transform: rotateZ(180deg);
 }
+
 .openedArrow {
 	transform: rotateZ(0deg);
 }
@@ -109,6 +111,7 @@
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 }
+
 .selectedIcon {
 	scale: 1.1;
 }

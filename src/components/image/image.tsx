@@ -1,39 +1,55 @@
 import { forwardRef } from 'react';
-import styles from "./image.module.css";
+import styles from './image.module.css';
 import { SakuraDialog } from '@/components/dialog/dialog.tsx';
 
 interface SakuraImageProps {
-  url?: string,
-  type?: 'artist' | 'album' | 'track' | 'user' | 'other' | 'playlist',
-  identify?: string,
-  expand?: boolean
+	url?: string;
+	type?: 'artist' | 'album' | 'track' | 'user' | 'other' | 'playlist';
+	identify?: string;
+	reflect?: boolean;
+	expand?: boolean;
 }
 
 export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
-  ({
-    url,
-    type = 'other',
-    identify,
-    expand = false
-  }, ref) => {
-    if (expand) {
-      return (
-        <SakuraDialog title={'avatar'} content={(
-          <img src={url} alt="something" />
-        )}>
-          <div ref={ref} className={`${styles.image} ${identify && identify}`}>
-            <img src={`${url}&size=500`} alt="something" loading="lazy" crossOrigin="anonymous" />
-          </div>
-        </SakuraDialog>
-      )
-    }
+	({ url, type = 'other', identify, reflect, expand = false }, ref) => {
+		const elem = (
+			<div
+				ref={ref}
+				className={`${styles.image} ${identify && identify}`}
+			>
+				<img
+					src={`${url}&size=500`}
+					alt="something"
+					loading="lazy"
+					crossOrigin="anonymous"
+				/>
+				{reflect && (
+					<div className={styles.reflect}>
+						<img
+							className={styles.reflection}
+							src={`${url}&size=500`}
+							alt="something"
+							loading="lazy"
+							crossOrigin="anonymous"
+						/>
+					</div>
+				)}
+			</div>
+		);
 
-    return (
-      <div ref={ref} className={`${styles.image} ${identify && identify}`}>
-        <img src={`${url}&size=500`} alt="something" loading="lazy" crossOrigin="anonymous" />
-      </div>
-    );
-  }
-)
+		if (expand) {
+			return (
+				<SakuraDialog
+					title={'avatar'}
+					content={<img src={url} alt="something" />}
+				>
+					{elem}
+				</SakuraDialog>
+			);
+		}
 
-SakuraImage.displayName = "SakuraImage";
+		return elem;
+	},
+);
+
+SakuraImage.displayName = 'SakuraImage';

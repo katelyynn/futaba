@@ -30,6 +30,8 @@ import { SakuraSlider } from "@/components/slider/slider.tsx";
 import { setLove } from "@/api/love.ts";
 import type { session } from "@/api/client.ts";
 import { SakuraArtists } from "@/components/artists/artists.tsx";
+import { FastForwardFilled, FastRewindFilled, GalleryVerticalFilled, MicrophoneFilled, PauseFilled, PlayFilled } from "@mingcute/react/core-filled";
+import { GalleryVerticalRegular, MicrophoneRegular, RepeatOneRegular, RepeatRegular, Shuffle2Regular, ShuffleRegular } from "@mingcute/react/core-regular";
 
 export function Player() {
 	const currentSong: song = usePlayer((s) => s.currentSong) || {
@@ -117,6 +119,9 @@ export function Player() {
 		setPlayerShuffle(shuffle);
 	}, [setPlayerShuffle, shuffle]);
 
+	const lyricsOpen = asideView == "lyrics" && showAsideView;
+	const queueOpen = asideView == "queue" && showAsideView;
+
 	return (
 		<div className={styles.player}>
 			<PlaybackSongPreview
@@ -136,7 +141,7 @@ export function Player() {
 								setShuffle(!shuffle);
 							}}
 						>
-							<IconArrowsShuffle2 size={16} />
+							<Shuffle2Regular size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
 					<SakuraTooltip content="Previous">
@@ -147,7 +152,7 @@ export function Player() {
 								playPrev(session!, scrobble);
 							}}
 						>
-							<IconPlayerTrackPrevFilled size={16} />
+							<FastRewindFilled size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
 					<SakuraTooltip content="Play">
@@ -163,9 +168,9 @@ export function Player() {
 							}}
 						>
 							{nowPlaying ? (
-								<IconPlayerPauseFilled size={16} />
+								<PauseFilled size={16} />
 							) : (
-								<IconPlayerPlayFilled size={16} />
+								<PlayFilled size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
@@ -177,7 +182,7 @@ export function Player() {
 								playNext(session!, scrobble);
 							}}
 						>
-							<IconPlayerTrackNextFilled size={16} />
+							<FastForwardFilled size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
 					<SakuraTooltip
@@ -203,9 +208,9 @@ export function Player() {
 							}}
 						>
 							{loop == "once" ? (
-								<IconRepeatOnce size={16} />
+								<RepeatOneRegular size={16} />
 							) : (
-								<IconRepeat size={16} />
+								<RepeatRegular size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
@@ -226,46 +231,64 @@ export function Player() {
 				</div>
 			</div>
 			<div className={styles.right}>
-				<SakuraTooltip content="Lyrics">
-					<SakuraButton
-						elem="button"
-						identify={`${styles.action} ${asideView == "lyrics" && showAsideView && styles.actionActive}`}
-						onClick={() => {
-							if (showAsideView) {
-								if (asideView == "lyrics") {
-									setShowAsideView(false);
-									return;
+				<div className={styles.combined}>
+					<SakuraTooltip content="Lyrics">
+						<SakuraButton
+							elem="button"
+							identify={[
+								styles.action,
+								lyricsOpen && styles.actionActive,
+								styles.combinedButton
+							].join(' ')}
+							onClick={() => {
+								if (showAsideView) {
+									if (asideView == "lyrics") {
+										setShowAsideView(false);
+										return;
+									}
+								} else {
+									setShowAsideView(true);
 								}
-							} else {
-								setShowAsideView(true);
-							}
 
-							setAsideView("lyrics");
-						}}
-					>
-						<IconMicrophone2 size={16} />
-					</SakuraButton>
-				</SakuraTooltip>
-				<SakuraTooltip content="Queue">
-					<SakuraButton
-						elem="button"
-						identify={`${styles.action} ${asideView == "queue" && showAsideView && styles.actionActive}`}
-						onClick={() => {
-							if (showAsideView) {
-								if (asideView == "queue") {
-									setShowAsideView(false);
-									return;
+								setAsideView("lyrics");
+							}}
+						>
+							{lyricsOpen ? (
+								<MicrophoneFilled size={16} />
+							) : (
+								<MicrophoneRegular size={16} />
+							)}
+						</SakuraButton>
+					</SakuraTooltip>
+					<SakuraTooltip content="Queue">
+						<SakuraButton
+							elem="button"
+							identify={[
+								styles.action,
+								queueOpen && styles.actionActive,
+								styles.combinedButton
+							].join(' ')}
+							onClick={() => {
+								if (showAsideView) {
+									if (asideView == "queue") {
+										setShowAsideView(false);
+										return;
+									}
+								} else {
+									setShowAsideView(true);
 								}
-							} else {
-								setShowAsideView(true);
-							}
 
-							setAsideView("queue");
-						}}
-					>
-						<IconArticleFilled size={16} />
-					</SakuraButton>
-				</SakuraTooltip>
+								setAsideView("queue");
+							}}
+						>
+							{queueOpen ? (
+								<GalleryVerticalFilled size={16} />
+							) : (
+								<GalleryVerticalRegular size={16} />
+							)}
+						</SakuraButton>
+					</SakuraTooltip>
+				</div>
 				<div className={styles.volume}>
 					<SakuraTooltip content="Volume">
 						<SakuraButton
