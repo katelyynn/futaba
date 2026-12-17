@@ -1,9 +1,4 @@
 {
-	"prettier": {
-		"singleQuote": true,
-		"jsxSingleQuote": true,
-		"useTabs": true,
-	},
 	"languages": {
 		"JavaScript": {
 			"language_servers": [
