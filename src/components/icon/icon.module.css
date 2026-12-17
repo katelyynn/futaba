@@ -1,0 +1,32 @@
+.icon {
+	width: var(--icon-size, var(--default-icon-size));
+	height: var(--icon-size, var(--default-icon-size));
+}
+
+path {
+	fill: currentColor;
+}
+
+.spinner {
+	animation: spinner 1.2s linear infinite;
+}
+
+@keyframes spinner {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.check,
+.x {
+	--icon-size: 12px;
+}
+
+.plus,
+.minus {
+	--icon-size: 14px;
+}

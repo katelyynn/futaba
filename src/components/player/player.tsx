@@ -6,23 +6,6 @@ import { Link } from 'react-router-dom';
 import { SakuraImage } from '@/components/image/image.tsx';
 import React, { useEffect } from 'react';
 import { parseDuration } from '@/tools/duration.ts';
-import {
-	IconArrowsShuffle2,
-	IconArticleFilled,
-	IconHeart,
-	IconHeartFilled,
-	IconMaximize,
-	IconMicrophone2,
-	IconPlayerPauseFilled,
-	IconPlayerPlayFilled,
-	IconPlayerTrackNextFilled,
-	IconPlayerTrackPrevFilled,
-	IconRepeat,
-	IconRepeatOff,
-	IconRepeatOnce,
-	IconVolume,
-	IconVolume3,
-} from '@tabler/icons-react';
 import { useSettings } from '@/api/settings.ts';
 import { useSession } from '@/session.tsx';
 import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
@@ -34,18 +17,24 @@ import {
 	FastForwardFilled,
 	FastRewindFilled,
 	GalleryVerticalFilled,
+	HeartFilled,
 	MicrophoneFilled,
 	PauseFilled,
 	PlayFilled,
 } from '@mingcute/react/core-filled';
 import {
+	FullscreenRegular,
 	GalleryVerticalRegular,
+	HeartRegular,
 	MicrophoneRegular,
 	RepeatOneRegular,
 	RepeatRegular,
 	Shuffle2Regular,
-	ShuffleRegular,
+	VolumeLowRegular,
+	VolumeMuteRegular,
+	VolumeRegular,
 } from '@mingcute/react/core-regular';
+import { Icon } from '@/components/icon/icon.tsx';
 
 export function Player() {
 	const currentSong: song = usePlayer((s) => s.currentSong) || {
@@ -157,7 +146,7 @@ export function Player() {
 								setShuffle(!shuffle);
 							}}
 						>
-							<Shuffle2Regular size={16} />
+							<Icon name={Shuffle2Regular} size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
 					<SakuraTooltip content='Previous'>
@@ -168,7 +157,7 @@ export function Player() {
 								playPrev(session!, scrobble);
 							}}
 						>
-							<FastRewindFilled size={16} />
+							<Icon name={FastRewindFilled} size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
 					<SakuraTooltip content='Play'>
@@ -184,9 +173,9 @@ export function Player() {
 							}}
 						>
 							{nowPlaying ? (
-								<PauseFilled size={16} />
+								<Icon name={PauseFilled} size={16} />
 							) : (
-								<PlayFilled size={16} />
+								<Icon name={PlayFilled} size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
@@ -198,7 +187,7 @@ export function Player() {
 								playNext(session!, scrobble);
 							}}
 						>
-							<FastForwardFilled size={16} />
+							<Icon name={FastForwardFilled} size={16} />
 						</SakuraButton>
 					</SakuraTooltip>
 					<SakuraTooltip
@@ -224,9 +213,9 @@ export function Player() {
 							}}
 						>
 							{loop == 'once' ? (
-								<RepeatOneRegular size={16} />
+								<Icon name={RepeatOneRegular} size={16} />
 							) : (
-								<RepeatRegular size={16} />
+								<Icon name={RepeatRegular} size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
@@ -270,9 +259,9 @@ export function Player() {
 							}}
 						>
 							{lyricsOpen ? (
-								<MicrophoneFilled size={16} />
+								<Icon name={MicrophoneFilled} size={16} />
 							) : (
-								<MicrophoneRegular size={16} />
+								<Icon name={MicrophoneRegular} size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
@@ -298,9 +287,9 @@ export function Player() {
 							}}
 						>
 							{queueOpen ? (
-								<GalleryVerticalFilled size={16} />
+								<Icon name={GalleryVerticalFilled} size={16} />
 							) : (
-								<GalleryVerticalRegular size={16} />
+								<Icon name={GalleryVerticalRegular} size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
@@ -320,9 +309,11 @@ export function Player() {
 							}}
 						>
 							{volume == 0 ? (
-								<IconVolume3 size={16} />
+								<Icon name={VolumeMuteRegular} size={16} />
+							) : volume >= 0.22 ? (
+								<Icon name={VolumeRegular} size={16} />
 							) : (
-								<IconVolume size={16} />
+								<Icon name={VolumeLowRegular} size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
@@ -344,7 +335,7 @@ export function Player() {
 							setFullscreen(true);
 						}}
 					>
-						<IconMaximize size={16} />
+						<Icon name={FullscreenRegular} size={16} />
 					</SakuraButton>
 				</SakuraTooltip>
 			</div>
@@ -409,12 +400,13 @@ export function PlaybackSongPreview({
 						}}
 					>
 						{loved ? (
-							<IconHeartFilled
+							<Icon
+								name={HeartFilled}
 								className={styles.loved}
 								size={16}
 							/>
 						) : (
-							<IconHeart size={16} />
+							<Icon name={HeartRegular} size={16} />
 						)}
 					</SakuraButton>
 				</SakuraTooltip>

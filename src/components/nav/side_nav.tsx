@@ -1,12 +1,5 @@
 import styles from './side_nav.module.css';
 import { SakuraButton } from '@/components/button/button.tsx';
-import {
-	IconChevronDown,
-	IconChevronUp,
-	IconHeart,
-	IconListSearch,
-	IconSmartHome,
-} from '@tabler/icons-react';
 import { useSession } from '@/session.tsx';
 import { useAlbums } from '@/hook/album.ts';
 import { ErrorHandler } from '@/errorHandler.tsx';
@@ -28,6 +21,7 @@ import {
 	Album2Regular,
 	HeartRegular,
 	Home4Regular,
+	UpRegular,
 } from '@mingcute/react/core-regular';
 import {
 	Album2Filled,
@@ -146,7 +140,7 @@ function CollapsibleSidebarGroup({
 				onClick={() => setOpen(!open)}
 			>
 				<label>{label}</label>
-				<IconChevronUp
+				<UpRegular
 					className={[
 						styles.collapsibleArrow,
 						open && styles.openedArrow,

@@ -8,16 +8,6 @@ import { usePlayer } from '@/api/player.ts';
 import { Link, useLocation } from 'react-router-dom';
 import type { song } from '@/types/song.ts';
 import {
-	IconCalendarWeekFilled,
-	IconChevronLeft,
-	IconChevronRight,
-	IconHeadphonesFilled,
-	IconHeartFilled,
-	IconMusic,
-	IconPlayerPauseFilled,
-	IconPlayerPlayFilled,
-} from '@tabler/icons-react';
-import {
 	META_ICON_SIZE,
 	SakuraMeta,
 	SakuraMetaList,
@@ -27,7 +17,19 @@ import { convertColour } from '@/tools/colour.ts';
 import { SakuraButton } from '@/components/button/button.tsx';
 import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { SakuraArtists } from '@/components/artists/artists.tsx';
-import { LeftRegular, RightRegular } from '@mingcute/react/core-regular';
+import {
+	CalendarRegular,
+	LeftRegular,
+	RightRegular,
+} from '@mingcute/react/core-regular';
+import {
+	HeartFilled,
+	Music2Filled,
+	PauseFilled,
+	PlayCircleFilled,
+	PlayFilled,
+} from '@mingcute/react/core-filled';
+import { Icon } from '@/components/icon/icon.tsx';
 
 interface SakuraAlbumProps {
 	album: album;
@@ -129,7 +131,7 @@ export function SakuraAlbum({
 		>
 			<SakuraImage
 				url={album.art}
-				type="album"
+				type='album'
 				identify={`${styles.art} colourful`}
 				ref={artworkRef}
 			/>
@@ -137,21 +139,25 @@ export function SakuraAlbum({
 				{(album.type || album.played || album.starred) && (
 					<SakuraMetaList>
 						{album.starred && (
-							<SakuraMeta name="Loved">
-								<IconHeartFilled
+							<SakuraMeta name='Loved'>
+								<Icon
+									name={HeartFilled}
 									className={styles.loved}
 									size={META_ICON_SIZE}
 								/>
 							</SakuraMeta>
 						)}
 						{album.type && (
-							<SakuraMeta name="Release type">
+							<SakuraMeta name='Release type'>
 								{releaseType(album.type)}
 							</SakuraMeta>
 						)}
 						{album.played && (
-							<SakuraMeta name="Last listened">
-								<IconHeadphonesFilled size={META_ICON_SIZE} />
+							<SakuraMeta name='Last listened'>
+								<Icon
+									name={PlayCircleFilled}
+									size={META_ICON_SIZE}
+								/>
 								{DateTime.fromISO(album.played).toRelative({
 									style: 'short',
 								})}
@@ -172,8 +178,8 @@ export function SakuraAlbum({
 					/>
 				)}
 				<SakuraMetaList>
-					<SakuraMeta name="Release date">
-						<IconCalendarWeekFilled size={META_ICON_SIZE} />
+					<SakuraMeta name='Release date'>
+						<Icon name={CalendarRegular} size={META_ICON_SIZE} />
 						{(sort == 'recently_added' || sort == 'importedAt') &&
 						album.imported
 							? DateTime.fromISO(album.imported).toRelative()
@@ -185,8 +191,8 @@ export function SakuraAlbum({
 					</SakuraMeta>
 					{!album.date &&
 					!(sort == 'recently_added' || sort == 'importedAt') ? (
-						<SakuraMeta name="Song count">
-							<IconMusic size={META_ICON_SIZE} />
+						<SakuraMeta name='Song count'>
+							<Icon name={Music2Filled} size={META_ICON_SIZE} />
 							{album.songs} song{album.songs > 1 && 's'}
 						</SakuraMeta>
 					) : (
@@ -262,11 +268,11 @@ export function SakuraAlbumListScroller({
 			<div className={styles.scroller} ref={ref}>
 				{children}
 			</div>
-			<SakuraTooltip content="Left">
+			<SakuraTooltip content='Left'>
 				<SakuraButton
 					identify={`${styles.scrollerButton} ${styles.scrollerButtonLeft}`}
 					disabled={!canLeft}
-					elem="button"
+					elem='button'
 					onClick={() => {
 						const el = ref.current;
 						if (!el) return;
@@ -282,11 +288,11 @@ export function SakuraAlbumListScroller({
 					Left
 				</SakuraButton>
 			</SakuraTooltip>
-			<SakuraTooltip content="Right">
+			<SakuraTooltip content='Right'>
 				<SakuraButton
 					identify={`${styles.scrollerButton} ${styles.scrollerButtonRight}`}
 					disabled={!canRight}
-					elem="button"
+					elem='button'
 					onClick={() => {
 						const el = ref.current;
 						if (!el) return;
@@ -322,7 +328,7 @@ export function SakuraAlbumSide({
 			to={`/album/${album.id}`}
 			className={`${styles.albumSide} ${path.startsWith(`/album/${album.id}`) && styles.primary}`}
 		>
-			<SakuraImage url={album.art} type="album" identify={styles.art} />
+			<SakuraImage url={album.art} type='album' identify={styles.art} />
 			<div className={[styles.info, styles.infoSide].join(' ')}>
 				<strong className={styles.name}>{album.name}</strong>
 				<SakuraMetaList>
@@ -337,16 +343,20 @@ export function SakuraAlbumSide({
 						</span>
 					)}
 					{album.starred && (
-						<SakuraMeta name="Loved">
-							<IconHeartFilled
+						<SakuraMeta name='Loved'>
+							<Icon
+								name={HeartFilled}
 								className={styles.loved}
 								size={META_ICON_SIZE}
 							/>
 						</SakuraMeta>
 					)}
 					{album.played && (
-						<SakuraMeta name="Last listened">
-							<IconHeadphonesFilled size={META_ICON_SIZE} />
+						<SakuraMeta name='Last listened'>
+							<Icon
+								name={PlayCircleFilled}
+								size={META_ICON_SIZE}
+							/>
 							{DateTime.fromISO(album.played).toRelative({
 								style: 'short',
 							})}
@@ -356,12 +366,14 @@ export function SakuraAlbumSide({
 			</div>
 			{currentSong && currentSong.albumId == album.id ? (
 				nowPlaying ? (
-					<IconPlayerPauseFilled
+					<Icon
+						name={PauseFilled}
 						size={16}
 						className={`${styles.activeIndicator} ${styles.activeIndicatorPlaying}`}
 					/>
 				) : (
-					<IconPlayerPlayFilled
+					<Icon
+						name={PlayFilled}
 						size={16}
 						className={styles.activeIndicator}
 					/>
