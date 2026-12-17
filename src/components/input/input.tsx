@@ -29,7 +29,7 @@ export const SakuraInput = forwardRef<
 
 	return (
 		<div className={styles.container}>
-			<input type={newType} className={`${styles.input} ${className && className}`} ref={ref as React.Ref<HTMLInputElement>} onKeyDown={(e) => {
+			<input type={newType} autoComplete='off' autoCapitalize='off' className={`${styles.input} ${className && className}`} ref={ref as React.Ref<HTMLInputElement>} onKeyDown={(e) => {
 				if (e.key == "Enter") {
 					if (onEnter) onEnter(e.currentTarget.value);
 				}

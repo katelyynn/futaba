@@ -26,10 +26,13 @@ import {
 	ArrowLeftRegular,
 	ArrowRightRegular,
 	CloseRegular,
+	FolderSearch2Regular,
 	FullscreenExitRegular,
 	LeftRegular,
 	MinimizeRegular,
+	More1Regular,
 	RightRegular,
+	Settings3Regular,
 	SquareRegular,
 } from '@mingcute/react/core-regular';
 import { isTauri } from '@tauri-apps/api/core';
@@ -126,24 +129,31 @@ export function TopNav({ minimal }: TopNavProps) {
 				{!minimal && (
 					<>
 						<AuthStatus />
-						<SakuraTooltip content='Start scan'>
-							<SakuraButton
-								elem='button'
-								identify={`${styles.windowControl}`}
-								onClick={() => startScan(session!)}
-							>
-								<IconFolderSearch size={iconSize} />
+						<SakuraMenu
+							content={
+								<>
+									<SakuraButton
+										identifyOwn='menu'
+										onClick={() => startScan(session!)}
+									>
+										<FolderSearch2Regular size={16} />
+										Start scan
+									</SakuraButton>
+									<SakuraButton
+										elem='link'
+										identifyOwn='menu'
+										href='/settings'
+									>
+										<Settings3Regular size={16} />
+										Settings
+									</SakuraButton>
+								</>
+							}
+						>
+							<SakuraButton identify={`${styles.windowControl}`}>
+								<More1Regular size={iconSize} />
 							</SakuraButton>
-						</SakuraTooltip>
-						<SakuraTooltip content='Settings'>
-							<SakuraButton
-								elem='link'
-								identify={`${styles.windowControl}`}
-								href='/settings'
-							>
-								<IconSettingsFilled size={iconSize} />
-							</SakuraButton>
-						</SakuraTooltip>
+						</SakuraMenu>
 					</>
 				)}
 				{!darwin && desktop && (

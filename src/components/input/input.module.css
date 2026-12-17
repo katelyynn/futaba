@@ -2,8 +2,9 @@
 	display: flex;
 	align-items: center;
 
+	background-color: var(--textarea);
 	box-shadow: var(--input-shadow);
-	border-radius: var(--button-radius);
+	border-radius: var(--input-radius);
 
 	&:focus-within {
 		box-shadow: var(--focused-input-shadow);
@@ -32,15 +33,6 @@
 	&::placeholder {
 		color: oklch(var(--c3));
 		opacity: unset !important;
-	}
-
-	&:hover {
-		background-color: var(--bg-hov);
-		transition: none;
-	}
-
-	&:active {
-		background-color: var(--bg-atv);
 	}
 }
 

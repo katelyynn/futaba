@@ -8,6 +8,7 @@ import { authenticateV2 } from '@/api/client.ts';
 import { useSession } from '@/session.tsx';
 import { type SubmitEventHandler, useState } from 'react';
 import { RightRegular } from '@mingcute/react/core-regular';
+import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
 	const { setSession } = useSession();
@@ -16,6 +17,8 @@ export default function Login() {
 	const [username, setUsername] = useState("");
 	const [password, setPassword] = useState("");
 	const [error, setError] = useState<string | null>(null);
+
+	const navigate = useNavigate();
 
 	const handleLogin: SubmitEventHandler<HTMLFormElement> = async (e) => {
 		e.preventDefault();
@@ -30,6 +33,8 @@ export default function Login() {
 				...session,
 				jwt: result.token
 			});
+
+			navigate('/');
 		} catch (e) {
 			setError(e instanceof Error ? e.message : "login failed");
 		}

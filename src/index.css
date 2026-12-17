@@ -297,27 +297,15 @@ body {
 	--default-sat: 1.87;
 	--default-lit: 0.9;
 
-	--hue: var(
-		--hue-over,
-		var(
-			--hue-album,
-			var(--hue-user, var(--hue-seasonal, var(--default-hue)))
-		)
-	);
-	--sat-raw: var(
-		--sat-over,
-		var(
-			--sat-album,
-			var(--sat-user, var(--sat-seasonal, var(--default-sat)))
-		)
-	);
-	--lit-raw: var(
-		--lit-over,
-		var(
-			--lit-album,
-			var(--lit-user, var(--lit-seasonal, var(--default-lit)))
-		)
-	);
+	--hue: var(--hue-over,
+			var(--hue-album,
+				var(--hue-user, var(--hue-seasonal, var(--default-hue)))));
+	--sat-raw: var(--sat-over,
+			var(--sat-album,
+				var(--sat-user, var(--sat-seasonal, var(--default-sat)))));
+	--lit-raw: var(--lit-over,
+			var(--lit-album,
+				var(--lit-user, var(--lit-seasonal, var(--default-lit)))));
 
 	--sat-multiply: 0.18;
 	--lit-multiply: 1.25;
@@ -359,6 +347,7 @@ body {
 	--button-verts: 5px;
 	--button-height: 28px;
 	--button-radius: 9px;
+	--input-radius: 8px;
 	--icon-half: 9px;
 	--icon-gap: 4px;
 
@@ -401,27 +390,15 @@ body {
 /* backgrounds */
 body,
 .theme-preview {
-	--hue: var(
-		--hue-over,
-		var(
-			--hue-album,
-			var(--hue-user, var(--hue-seasonal, var(--default-hue)))
-		)
-	);
-	--sat-raw: var(
-		--sat-over,
-		var(
-			--sat-album,
-			var(--sat-user, var(--sat-seasonal, var(--default-sat)))
-		)
-	);
-	--lit-raw: var(
-		--lit-over,
-		var(
-			--lit-album,
-			var(--lit-user, var(--lit-seasonal, var(--default-lit)))
-		)
-	);
+	--hue: var(--hue-over,
+			var(--hue-album,
+				var(--hue-user, var(--hue-seasonal, var(--default-hue)))));
+	--sat-raw: var(--sat-over,
+			var(--sat-album,
+				var(--sat-user, var(--sat-seasonal, var(--default-sat)))));
+	--lit-raw: var(--lit-over,
+			var(--lit-album,
+				var(--lit-user, var(--lit-seasonal, var(--default-lit)))));
 
 	--sat: calc(var(--sat-raw) * var(--sat-multiply));
 	--lit: calc(var(--lit-raw) * var(--lit-multiply));
@@ -449,7 +426,7 @@ body,
 	--separator: var(--separator-base);
 	--separator-base: oklch(var(--b3) / 0.9);
 
-	--textarea: oklch(var(--b6) / 20%);
+	--textarea: oklch(var(--b3) / 30%);
 	--textarea-hov: oklch(var(--b6) / 40%);
 
 	--banner-overlay: transparent;
@@ -458,8 +435,7 @@ body,
 	--normal-shadow: none;
 
 	--input-shadow:
-		inset 0 0 0 1px oklch(var(--b3) / 70%),
-		inset 0 1px 2px 1px oklch(var(--b6) / 80%);
+		0 0 transparent;
 	--focused-input-shadow:
 		inset 0 0 0 1px oklch(var(--h3) / 0.4), var(--input-shadow);
 
@@ -469,27 +445,20 @@ body,
 	--inset-shadow: inset 0 4px 10px oklch(var(--b6) / 50%);
 
 	--sidebar-bg: color-mix(in oklch, oklch(var(--b6)) 22%, oklch(var(--b5)));
-	--sidebar-border: color-mix(
-		in oklch,
-		oklch(var(--b5)),
-		oklch(var(--b2)) 20%
-	);
+	--sidebar-border: color-mix(in oklch,
+			oklch(var(--b5)),
+			oklch(var(--b2)) 20%);
 	--sidebar-shadow: 4px 0 5px 1px oklch(var(--b6) / 80%);
 
 	--toolbar-bg: oklch(var(--b6) / 30%);
 	--toolbar-border: oklch(var(--b4) / 75%);
 	--subtle-border: 1px solid oklch(var(--b4) / 55%);
 
-	--card-blur-bg: oklch(
-		0.3 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue) /
-			var(--solarium-opacity, 70%)
-	);
+	--card-blur-bg: oklch(0.3 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 70%));
 	--card-blur-bg-alt: oklch(var(--b5) / var(--solarium-opacity, 35%));
 
-	--nav-filter-shadow: drop-shadow(0 0 4px oklch(var(--b6)))
-		drop-shadow(0 0 10px oklch(var(--b6) / 90%));
-	--header-filter-shadow: drop-shadow(0 1px 3px oklch(var(--b6) / 80%))
-		drop-shadow(0 3px 10px oklch(var(--b6) / 60%));
+	--nav-filter-shadow: drop-shadow(0 0 4px oklch(var(--b6))) drop-shadow(0 0 10px oklch(var(--b6) / 90%));
+	--header-filter-shadow: drop-shadow(0 1px 3px oklch(var(--b6) / 80%)) drop-shadow(0 3px 10px oklch(var(--b6) / 60%));
 
 	--menu-item-hov: oklch(var(--b4) / 40%);
 	--menu-item-atv: oklch(var(--b4) / 60%);
@@ -515,8 +484,7 @@ body,
 	--card-overlay-opacity: 0.16;
 	--card-overlay-mix-mode: lighten;
 
-	--card-shadow: 0 8px 35px
-		oklch(0.01 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue) / 0.3);
+	--card-shadow: 0 8px 35px oklch(0.01 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue) / 0.3);
 
 	--modal-bg: oklch(var(--b6) / 0.6);
 
@@ -555,16 +523,11 @@ body,
 
 		--setting-hover: oklch(var(--b4) / 30%);
 
-		--sidebar-border: color-mix(
-			in oklch,
-			oklch(var(--b5)),
-			oklch(var(--b2)) 25%
-		);
+		--sidebar-border: color-mix(in oklch,
+				oklch(var(--b5)),
+				oklch(var(--b2)) 25%);
 
-		--card-blur-bg: oklch(
-			0.21 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue) /
-				var(--solarium-opacity, 50%)
-		);
+		--card-blur-bg: oklch(0.21 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 50%));
 		--card-blur-bg-alt: oklch(var(--b5) / var(--solarium-opacity, 35%));
 
 		--normal-shadow: none;
@@ -603,26 +566,19 @@ body,
 			inset 0 0 0 1px oklch(var(--h3) / 0.4), var(--input-shadow);
 		--group-shadow: inset 0 0 0 1px oklch(var(--b2) / 72%);
 
-		--sidebar-bg: color-mix(
-			in oklch,
-			oklch(var(--b4)) 22%,
-			oklch(var(--b5))
-		);
-		--sidebar-border: color-mix(
-			in oklch,
-			oklch(var(--b5)),
-			oklch(var(--b2)) 60%
-		);
+		--sidebar-bg: color-mix(in oklch,
+				oklch(var(--b4)) 22%,
+				oklch(var(--b5)));
+		--sidebar-border: color-mix(in oklch,
+				oklch(var(--b5)),
+				oklch(var(--b2)) 60%);
 		--toolbar-bg: oklch(var(--b4) / 20%);
 		--toolbar-border: oklch(var(--b2) / 45%);
 		--subtle-border: 1px solid oklch(var(--b2) / 35%);
 
 		--normal-shadow: none;
 
-		--card-blur-bg: oklch(
-			0.12 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue) /
-				var(--solarium-opacity, 10%)
-		);
+		--card-blur-bg: oklch(0.12 calc(var(--sat) * 0.05 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 10%));
 		--card-blur-bg-alt: oklch(var(--b5) / var(--solarium-opacity, 20%));
 
 		--setting-hover: oklch(var(--b2) / 20%);
@@ -646,8 +602,7 @@ body,
 		--modal-button-hov: oklch(var(--b2) / 40%);
 		--modal-button-atv: oklch(var(--b2) / 60%);
 
-		--button-outline: inset 0 0 1px 0
-			oklch(0.6 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue));
+		--button-outline: inset 0 0 1px 0 oklch(0.6 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue));
 
 		--shout-tree: oklch(var(--b2) / 55%);
 	}
@@ -671,9 +626,7 @@ body,
 
 		--separator-base: oklch(var(--b2) / 0.3);
 
-		--card-border-base: oklch(
-			0.9 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue)
-		) !important;
+		--card-border-base: oklch(0.9 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue)) !important;
 		--card-border-base-highlight: oklch(0.89 0 0);
 
 		--normal-shadow: none;
@@ -684,24 +637,17 @@ body,
 			inset 0 0 0 1px oklch(var(--l3-c) / 30%), var(--input-shadow);
 		--group-shadow: inset 0 0 0 1px oklch(var(--b4) / 0.8);
 
-		--sidebar-bg: color-mix(
-			in oklch,
-			oklch(var(--b6)) 70%,
-			oklch(var(--b5))
-		);
-		--sidebar-border: color-mix(
-			in oklch,
-			oklch(var(--b5)),
-			oklch(var(--b4)) 55%
-		);
+		--sidebar-bg: color-mix(in oklch,
+				oklch(var(--b6)) 70%,
+				oklch(var(--b5)));
+		--sidebar-border: color-mix(in oklch,
+				oklch(var(--b5)),
+				oklch(var(--b4)) 55%);
 		--toolbar-bg: oklch(var(--b5) / 50%);
 		--toolbar-border: oklch(var(--b4) / 85%);
 		--subtle-border: 1px solid oklch(var(--b4) / 65%);
 
-		--card-blur-bg: oklch(
-			0.98 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue) /
-				var(--solarium-opacity, 70%)
-		);
+		--card-blur-bg: oklch(0.98 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue) / var(--solarium-opacity, 70%));
 		--card-blur-bg-alt: oklch(var(--b5) / var(--solarium-opacity, 22%));
 
 		--menu-item-hov: oklch(var(--b4) / 60%);
@@ -717,7 +663,7 @@ body,
 
 		--lastfm-logo-filter: none;
 
-		--textarea: oklch(var(--b6) / 10%);
+		--textarea: oklch(var(--b3) / 30%);
 		--textarea-hov: oklch(var(--b6) / 30%);
 
 		--view-buttons: oklch(var(--b6) / 25%);
@@ -736,27 +682,15 @@ body,
 /* text */
 .colourful,
 body {
-	--hue: var(
-		--hue-over,
-		var(
-			--hue-album,
-			var(--hue-user, var(--hue-seasonal, var(--default-hue)))
-		)
-	);
-	--sat-raw: var(
-		--sat-over,
-		var(
-			--sat-album,
-			var(--sat-user, var(--sat-seasonal, var(--default-sat)))
-		)
-	);
-	--lit-raw: var(
-		--lit-over,
-		var(
-			--lit-album,
-			var(--lit-user, var(--lit-seasonal, var(--default-lit)))
-		)
-	);
+	--hue: var(--hue-over,
+			var(--hue-album,
+				var(--hue-user, var(--hue-seasonal, var(--default-hue)))));
+	--sat-raw: var(--sat-over,
+			var(--sat-album,
+				var(--sat-user, var(--sat-seasonal, var(--default-sat)))));
+	--lit-raw: var(--lit-over,
+			var(--lit-album,
+				var(--lit-user, var(--lit-seasonal, var(--default-lit)))));
 
 	--sat: calc(var(--sat-raw) * var(--sat-multiply));
 	--lit: calc(var(--lit-raw) * var(--lit-multiply));
@@ -770,11 +704,9 @@ body {
 	--l3: calc(var(--lit) * 0.7) calc(var(--sat) * 0.6) var(--hue);
 	--l4: calc(var(--lit) * 0.5) calc(var(--sat) * 0.7) var(--hue);
 
-	--l2-c: calc(var(--lit) * 0.83)
-		calc(clamp(min(0), var(--sat), max(2)) * 0.4) var(--hue);
+	--l2-c: calc(var(--lit) * 0.83) calc(clamp(min(0), var(--sat), max(2)) * 0.4) var(--hue);
 	--l3-c: var(--l3-c-lit) var(--l3-c-sat) var(--hue);
-	--l4-c: calc(clamp(min(0.5), var(--lit), max(2)) * 0.5)
-		calc(clamp(min(0), var(--sat), max(2)) * 0.55) var(--hue);
+	--l4-c: calc(clamp(min(0.5), var(--lit), max(2)) * 0.5) calc(clamp(min(0), var(--sat), max(2)) * 0.55) var(--hue);
 
 	--l3-c-sat: calc(clamp(min(0), var(--sat), max(2)) * 0.5);
 	--l3-c-lit: calc(clamp(min(0.5), var(--lit), max(2)) * 0.7);
@@ -786,17 +718,12 @@ body {
 	--h3-lit: calc(var(--lit) * 0.7);
 	--h4: var(--l4-c);
 
-	--f4: calc(var(--lit) * 0.42) calc(clamp(min(0), var(--sat), max(2)) * 0.4)
-		var(--hue);
-	--k4: calc(var(--lit) * 0.38) calc(clamp(min(0), var(--sat), max(2)) * 0.6)
-		var(--hue);
-	--g4: calc(var(--lit) * 0.15) calc(clamp(min(0), var(--sat), max(2)) * 0.6)
-		var(--hue);
+	--f4: calc(var(--lit) * 0.42) calc(clamp(min(0), var(--sat), max(2)) * 0.4) var(--hue);
+	--k4: calc(var(--lit) * 0.38) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
+	--g4: calc(var(--lit) * 0.15) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
 
-	--s3: calc(clamp(min(0.5), var(--lit), max(1.2)) * 0.6)
-		calc(clamp(min(0), var(--sat), max(2)) * 0.55) var(--hue);
-	--s4: calc(clamp(min(0.5), var(--lit), max(1.2)) * 0.5)
-		calc(clamp(min(0), var(--sat), max(2)) * 0.55) var(--hue);
+	--s3: calc(clamp(min(0.5), var(--lit), max(1.2)) * 0.6) calc(clamp(min(0), var(--sat), max(2)) * 0.55) var(--hue);
+	--s4: calc(clamp(min(0.5), var(--lit), max(1.2)) * 0.5) calc(clamp(min(0), var(--sat), max(2)) * 0.55) var(--hue);
 
 	--p3: var(--s3);
 
@@ -805,10 +732,8 @@ body {
 	--l3-c-theme-switch: var(--l3-c);
 	--h3-theme-switch: var(--h3);
 
-	--grid-colour-shadow: var(
-		--grid-colour-shadow-override,
-		0 24px 20px oklch(var(--h4) / 10%)
-	);
+	--grid-colour-shadow: var(--grid-colour-shadow-override,
+			0 24px 20px oklch(var(--h4) / 10%));
 
 	--item-glow: 0 15px 30px oklch(var(--k4) / 35%);
 	--item-big-glow: 0 40px 100px oklch(var(--k4) / 55%);
@@ -820,11 +745,9 @@ body {
 	--primary-shadow: inset 0 0 0 transparent;
 	--bar-shadow: inset 0 1px 0 0 oklch(var(--h3) / 25%);
 
-	--shout-vote-indicator: linear-gradient(
-		90deg,
-		transparent 20%,
-		oklch(var(--h4) / 5%)
-	);
+	--shout-vote-indicator: linear-gradient(90deg,
+			transparent 20%,
+			oklch(var(--h4) / 5%));
 
 	--glow: oklch(var(--h3) / 40%);
 
@@ -852,26 +775,18 @@ body {
 		--l3: calc(var(--lit) * 0.75) calc(var(--sat) * 0.5) var(--hue);
 		--l4: calc(var(--lit) * 0.45) calc(var(--sat) * 0.6) var(--hue);
 
-		--h4: calc(var(--lit) * 0.55)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.65) var(--hue);
+		--h4: calc(var(--lit) * 0.55) calc(clamp(min(0), var(--sat), max(2)) * 0.65) var(--hue);
 
-		--f4: calc(var(--lit) * 0.4)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.32) var(--hue);
-		--k4: calc(var(--lit) * 0.45)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.32) var(--hue);
-		--g4: calc(var(--lit) * 0.1)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
+		--f4: calc(var(--lit) * 0.4) calc(clamp(min(0), var(--sat), max(2)) * 0.32) var(--hue);
+		--k4: calc(var(--lit) * 0.45) calc(clamp(min(0), var(--sat), max(2)) * 0.32) var(--hue);
+		--g4: calc(var(--lit) * 0.1) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
 
-		--shout-vote-indicator: linear-gradient(
-			90deg,
-			transparent 20%,
-			oklch(var(--h4) / 8%)
-		);
+		--shout-vote-indicator: linear-gradient(90deg,
+				transparent 20%,
+				oklch(var(--h4) / 8%));
 
-		--grid-colour-shadow: var(
-			--grid-colour-shadow-override,
-			0 24px 20px oklch(var(--h4) / 16%)
-		);
+		--grid-colour-shadow: var(--grid-colour-shadow-override,
+				0 24px 20px oklch(var(--h4) / 16%));
 
 		--item-glow: 0 15px 30px oklch(var(--k4) / 30%);
 		--item-big-glow: 0 40px 100px oklch(var(--k4) / 50%);
@@ -888,11 +803,9 @@ body {
 		--l3: calc(var(--lit) * 0.4) calc(var(--sat) * 0.5) var(--hue);
 		--l4: calc(var(--lit) * 0.22) calc(var(--sat) * 0.6) var(--hue);
 
-		--l2-c: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.8)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.7) var(--hue);
+		--l2-c: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.8) calc(clamp(min(0), var(--sat), max(2)) * 0.7) var(--hue);
 		--l3-c: var(--l3-c-lit) var(--l3-c-sat) var(--hue);
-		--l4-c: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.3)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
+		--l4-c: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.3) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
 
 		--l3-c-sat: calc(clamp(min(0), var(--sat), max(2)) * 0.5);
 		--l3-c-lit: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.36);
@@ -901,12 +814,9 @@ body {
 		--h3-sat: calc(clamp(min(0), var(--sat), max(2)) * 0.42);
 		--h3-lit: calc(clamp(min(0.85), var(--lit), max(1.1)) * 0.78);
 
-		--h4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.63)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
-		--f4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.8)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.58) var(--hue);
-		--k4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.78)
-			calc(clamp(min(0), var(--sat), max(2)) * 0.42) var(--hue);
+		--h4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.63) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
+		--f4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.8) calc(clamp(min(0), var(--sat), max(2)) * 0.58) var(--hue);
+		--k4: calc(clamp(min(0.7), var(--lit), max(1.1)) * 0.78) calc(clamp(min(0), var(--sat), max(2)) * 0.42) var(--hue);
 		--g4: 0.92 calc(clamp(min(0), var(--sat), max(2)) * 0.7) var(--hue);
 
 		--h3-s: var(--hue), 50%, 70%;
@@ -923,20 +833,16 @@ body {
 		--badge: oklch(var(--f4) / 55%);
 		--badge-hov: oklch(var(--f4) / 65%);
 
-		--grid-colour-shadow: var(
-			--grid-colour-shadow-override,
-			0 27px 15px oklch(var(--h4) / 18%)
-		);
+		--grid-colour-shadow: var(--grid-colour-shadow-override,
+				0 27px 15px oklch(var(--h4) / 18%));
 
 		--opposite-text: var(--c1);
 
 		--bar-shadow: inset 0 -1px 0 0 oklch(var(--h4) / 40%);
 
-		--shout-vote-indicator: linear-gradient(
-			90deg,
-			transparent 20%,
-			oklch(var(--h4) / 15%)
-		);
+		--shout-vote-indicator: linear-gradient(90deg,
+				transparent 20%,
+				oklch(var(--h4) / 15%));
 
 		--glow: oklch(var(--h3) / 60%);
 
@@ -968,18 +874,14 @@ body {
 
 	--cards-main-width: 902px;
 	--cards-sidebar-width: 400px;
-	--content-width: calc(
-		var(--cards-main-width) + 1px + var(--cards-sidebar-width)
-	);
+	--content-width: calc(var(--cards-main-width) + 1px + var(--cards-sidebar-width));
 	--cards-width: calc(1px + var(--content-width) + 1px);
 
 	--tabbed-width: calc(var(--content-width) - (var(--card-padding) * 2));
 
 	--max-tooltip-width: 400px;
 
-	--grid-default-height: calc(
-		(var(--cards-main-width) - (var(--card-padding) * 2)) / 4px
-	);
+	--grid-default-height: calc((var(--cards-main-width) - (var(--card-padding) * 2)) / 4px);
 
 	--overview-bio-size: 440px;
 	--header-avatar-size: 170px;
@@ -1037,8 +939,8 @@ body {
 	--interactable-active-outer: oklch(var(--c1) / 0.03) 0 2px 25px 0;
 
 	--interact-shadow: var(--interactable-outer);
-	--active-shadow:
-		var(--interactable-outer), var(--interactable-active-outer);
+	--active-shadow: var(--interactable-outer),
+	var(--interactable-active-outer);
 
 	--chartlist-fill: var(--hue-gradient, oklch(var(--h3)));
 
@@ -1067,7 +969,9 @@ body {
 
 	--shout-actions-opacity: 0.45;
 
-	--rain: 0, 0%, 100%;
+	--rain: 0,
+	0%,
+	100%;
 
 	--bright: brightness(190%);
 	--dark: brightness(60%) contrast(120%);
@@ -1075,8 +979,7 @@ body {
 	--solarium: var(--card-blur) url(#solarium);
 	--solarium-bright: var(--card-blur) var(--bright) url(#solarium);
 	--solarium-dark: var(--card-blur) var(--dark) url(#solarium);
-	--card-blur: blur(6px) saturate(var(--blur-saturate))
-		brightness(var(--blur-brightness)) contrast(1);
+	--card-blur: blur(6px) saturate(var(--blur-saturate)) brightness(var(--blur-brightness)) contrast(1);
 
 	--solarium-compensate: brightness(70%);
 
@@ -1094,8 +997,7 @@ body {
 		--solarium-dark: var(--card-blur) var(--dark);
 	}
 
-	@supports (not (-webkit-text-size-adjust: none)) and
-		(font: -apple-system-body) {
+	@supports (not (-webkit-text-size-adjust: none)) and (font: -apple-system-body) {
 		--solarium: var(--card-blur);
 		--solarium-bright: var(--card-blur) var(--bright);
 		--solarium-dark: var(--card-blur) var(--dark);
