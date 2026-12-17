@@ -420,7 +420,7 @@ export function PlaybackSongPreview({
 					to={`/album/${currentSong.albumId}`}
 					className={[
 						styles.name,
-						styles.fullscreenName
+						fullscreen && styles.fullscreenName
 					].join(' ')}
 					onClick={() => {
 						if (!fullscreen) return;
@@ -432,12 +432,12 @@ export function PlaybackSongPreview({
 				</Link>
 				<span className={[
 					styles.artists,
-					styles.fullscreenArtists
+					fullscreen && styles.fullscreenArtists
 				].join(' ')}>
 					{currentSong.explicit && (
 						<span className={[
 							styles.explicit,
-							styles.fullscreenExplicit
+							fullscreen && styles.fullscreenExplicit
 						].join(' ')}>E</span>
 					)}
 					<SakuraArtists artists={currentSong.artists} onClick={() => {

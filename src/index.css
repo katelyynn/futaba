@@ -279,7 +279,7 @@ main {
 
 body {
 	--font:
-		var(--custom_font, ''), Familjen Grotesk, Hanken Grotesk, Funnel Sans,
+		var(--custom_font, ''), Figtree, Familjen Grotesk, Hanken Grotesk, Funnel Sans,
 		Inter, Ubuntu Sans, Spline Sans, Roboto, Apple Color Emoji,
 		var(--font_emoji_name, ''), Segoe UI Symbol, Apple Symbols, Noto Sans,
 		Noto Sans JP, Noto Sans KR, Noto Sans TC, Lucida Grande, Verdana,
@@ -719,7 +719,7 @@ body {
 	--h4: var(--l4-c);
 
 	--f4: calc(var(--lit) * 0.42) calc(clamp(min(0), var(--sat), max(2)) * 0.4) var(--hue);
-	--k4: calc(var(--lit) * 0.38) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
+	--k4: calc(clamp(min(0.3), var(--lit), max(1)) * 0.2) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
 	--g4: calc(var(--lit) * 0.15) calc(clamp(min(0), var(--sat), max(2)) * 0.6) var(--hue);
 
 	--s3: calc(clamp(min(0.5), var(--lit), max(1.2)) * 0.6) calc(clamp(min(0), var(--sat), max(2)) * 0.55) var(--hue);

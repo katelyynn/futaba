@@ -99,6 +99,7 @@
 }
 
 @keyframes activeIndicator {
+
 	from,
 	to {
 		scale: 0.6;
@@ -121,13 +122,13 @@
 	color: oklch(var(--col) / 60%);
 
 	display: flex;
-	gap: 4px;
+	gap: 3px;
 }
 
 .artist {
 	display: flex;
 
-	& > a:not(:hover) {
+	&>a:not(:hover) {
 		color: oklch(var(--col) / 80%);
 	}
 }
@@ -202,7 +203,7 @@
 }
 
 .playCount {
-	width: 100px;
+	width: 40px;
 }
 
 .disc {
@@ -210,7 +211,7 @@
 	flex-direction: column;
 	gap: 10px;
 
-	& + .disc {
+	&+.disc {
 		margin-top: var(--pad);
 	}
 }

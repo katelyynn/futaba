@@ -34,6 +34,9 @@ import {
 import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { setLove } from '@/api/love.ts';
 import { SakuraArtists } from '@/components/artists/artists.tsx';
+import { HeartFilled, PlayCircleFilled } from '@mingcute/react/core-filled';
+import { Icon } from '@/components/icon/icon.tsx';
+import { HeartRegular, More1Regular } from '@mingcute/react/core-regular';
 
 export function SakuraSongList({ children }: { children: React.ReactNode }) {
 	return <div className={styles.list}>{children}</div>;
@@ -278,7 +281,7 @@ export function SakuraSong({
 				{!inQueue && song.plays && (
 					<SakuraTooltip content="Play count">
 						<div className={styles.plays}>
-							<IconPlayerPlayFilled size={14} />
+							<Icon name={PlayCircleFilled} size={14} />
 							<span className={styles.playCount}>
 								{song.plays.toLocaleString()}
 							</span>
@@ -291,7 +294,7 @@ export function SakuraSong({
 							elem="button"
 							identify={`${styles.action} ${styles.menuButton}`}
 						>
-							<IconDots size={16} />
+							<Icon name={More1Regular} size={16} />
 						</SakuraButton>
 					</SakuraMenu>
 					<SakuraTooltip content={loved ? 'Loved' : 'Love'}>
@@ -301,12 +304,13 @@ export function SakuraSong({
 							onClick={() => loveSong()}
 						>
 							{loved ? (
-								<IconHeartFilled
+								<Icon
+									name={HeartFilled}
 									className={styles.loved}
 									size={16}
 								/>
 							) : (
-								<IconHeart size={16} />
+								<Icon name={HeartRegular} size={16} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>

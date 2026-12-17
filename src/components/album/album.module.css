@@ -39,7 +39,9 @@
 		margin-top: 4px;
 	}
 
-	transition-property: opacity, background-color, scale;
+	transition-property: opacity,
+	background-color,
+	scale;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
@@ -113,7 +115,7 @@
 		scale: 0.98;
 	}
 
-	& > :global(.tabler-icon) {
+	&> :global(.tabler-icon) {
 		opacity: 0.8;
 	}
 
@@ -187,16 +189,9 @@
 
 .artists {
 	color: oklch(var(--c2) / 60%);
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 1;
-	overflow: hidden;
-}
 
-.artist {
-	& > .artistName {
-		color: oklch(var(--c2) / 80%);
-	}
+	display: flex;
+	gap: 3px;
 }
 
 .comma {
@@ -266,6 +261,7 @@
 	}
 
 	&:not(:hover) {
+
 		&:before,
 		&:after {
 			opacity: 0 !important;
@@ -340,7 +336,7 @@
 	height: var(--w);
 	border-radius: 3px;
 
-	display: inline-flex;
+	display: flex;
 	justify-content: center;
 	align-items: center;
 
@@ -352,10 +348,9 @@
 	font-weight: var(--font-weight-bold);
 
 	position: relative;
-	top: -1px;
-
-	margin-left: 3px;
+	top: 3px;
 }
+
 .explicitSmall {
 	position: static;
 	margin-left: unset;

@@ -4,6 +4,8 @@ import './index.css'
 import App from './App.tsx'
 import Provider from "@/provide.tsx";
 
+import '@fontsource-variable/figtree';
+
 const darwin = /Macintosh|Mac OS X/.test(
 	navigator.userAgent
 );
@@ -11,9 +13,9 @@ const darwin = /Macintosh|Mac OS X/.test(
 document.documentElement.classList.toggle('darwin', darwin);
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Provider>
-      <App />
-    </Provider>
-  </StrictMode>,
+	<StrictMode>
+		<Provider>
+			<App />
+		</Provider>
+	</StrictMode>,
 )

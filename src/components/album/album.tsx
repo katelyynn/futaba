@@ -167,30 +167,32 @@ export function SakuraAlbum({
 				)}
 				<strong className={`${styles.name} colourful`} ref={nameRef}>
 					{album.name}
-					{album.explicit && (
-						<span className={styles.explicit}>E</span>
-					)}
 				</strong>
 				{showArtist && (
-					<SakuraArtists
-						artists={album.artists}
-						artistClass={styles.artistName}
-					/>
+					<span className={styles.artists}>
+						{album.explicit && (
+							<span className={styles.explicit}>E</span>
+						)}
+						<SakuraArtists
+							artists={album.artists}
+							artistClass={styles.artistName}
+						/>
+					</span>
 				)}
 				<SakuraMetaList>
 					<SakuraMeta name='Release date'>
 						<Icon name={CalendarRegular} size={META_ICON_SIZE} />
 						{(sort == 'recently_added' || sort == 'importedAt') &&
-						album.imported
+							album.imported
 							? DateTime.fromISO(album.imported).toRelative()
 							: album.date
 								? DateTime.fromISO(album.date).toLocaleString(
-										DateTime.DATE_MED,
-									)
+									DateTime.DATE_MED,
+								)
 								: album.year || '????'}
 					</SakuraMeta>
 					{!album.date &&
-					!(sort == 'recently_added' || sort == 'importedAt') ? (
+						!(sort == 'recently_added' || sort == 'importedAt') ? (
 						<SakuraMeta name='Song count'>
 							<Icon name={Music2Filled} size={META_ICON_SIZE} />
 							{album.songs} song{album.songs > 1 && 's'}
