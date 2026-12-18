@@ -11,7 +11,31 @@
 		transparent 60%
 	);
 
-	z-index: 10;
+	z-index: 100;
+
+	pointer-events: var(--pointer, auto);
+
+	&:not(.fullscreen) {
+		padding: var(--top) var(--side);
+		gap: 20px;
+		margin: unset;
+		background: oklch(var(--b5) / 90%);
+		backdrop-filter: blur(10px) saturate(170%);
+		box-shadow:
+			inset 0 0 0 1px var(--card-border-base),
+			var(--menu-shadow);
+
+		border-radius: 50px;
+
+		width: 100%;
+		min-width: 500px;
+		max-width: 900px;
+
+		--top: 10px;
+		--side: 20px;
+
+		--inner: 38px;
+	}
 }
 
 .fullscreen {
@@ -27,17 +51,19 @@
 .song {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-
-	flex: 1;
+	gap: 6px;
 
 	animation: song 0.5s var(--trans-function-ani);
+
+	margin-bottom: 6px;
+	width: 100%;
 }
 
 .content {
 	display: flex;
 	align-items: center;
 	gap: 10px;
+	flex: 1;
 }
 .fullscreenContent {
 	width: 100%;
@@ -59,9 +85,16 @@
 	}
 }
 
+.top,
+.middle,
+.right {
+	height: var(--inner);
+}
+
 .songInfo {
 	display: flex;
 	flex-direction: column;
+	flex: 1;
 }
 
 .fullscreenInfo {
@@ -93,6 +126,8 @@
 .artists {
 	display: flex;
 	gap: 4px;
+	font-size: 13px;
+	line-height: 15px;
 }
 
 .fullscreenArtists {
@@ -101,34 +136,41 @@
 }
 
 .art {
-	--w: 54px !important;
+	--w: 32px !important;
+	border-radius: var(--radius-s);
+}
+
+.fullscreenArt {
+	--w: clamp(min(10vh), 480px, max(50vh)) !important;
 	box-shadow:
 		0 0 100px 2px oklch(var(--h4) / 60%),
 		var(--standout-shadow);
 }
 
-.fullscreenArt {
-	--w: clamp(min(10vh), 480px, max(50vh)) !important;
-}
-
 .middle {
 	display: flex;
+	justify-content: center;
 	flex-direction: column;
 	align-items: center;
-	width: 100%;
-	max-width: clamp(min(100px), 400px, max(80%));
+	flex: 1;
+
+	gap: 6px;
+	height: calc(var(--inner) + (var(--top) * 2));
+	margin: calc(-1 * var(--top)) 0;
+
+	position: relative;
 }
 .fullscreenMiddle {
 	max-width: unset;
 	flex-direction: column-reverse;
+	margin: unset;
 }
 
 .right {
-	flex: 1;
 	display: flex;
 	justify-content: end;
 	align-items: center;
-	gap: 4px;
+	gap: 6px;
 }
 
 .combined {
@@ -198,14 +240,16 @@
 }
 
 .volumeRoot {
-	width: 140px !important;
-	height: 40px !important;
+	width: 100% !important;
+	height: 20px !important;
+
+	margin: 0 !important;
 }
 
 .playerRoot {
 	width: 100% !important;
-	height: 40px !important;
-	margin: -20px 0 !important;
+	height: fit-content !important;
+	margin: 0 !important;
 }
 
 .bottom {
@@ -214,6 +258,11 @@
 	align-items: center;
 	gap: 10px;
 	width: 100%;
+
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	right: 0;
 }
 
 .playerBar {
@@ -221,18 +270,20 @@
 }
 
 .time {
-	font-size: 13px;
+	font-size: 11px;
+	line-height: 11px;
 	color: oklch(var(--c3));
 
 	width: 40px;
 	text-align: center;
+
+	display: none;
 }
 
 .volume {
 	display: flex;
 	align-items: center;
 	gap: 4px;
-	margin: 0 10px;
 }
 
 .top {
@@ -240,9 +291,15 @@
 	z-index: 10;
 
 	display: flex;
-	justify-content: center;
+	justify-content: start;
 	align-items: center;
-	gap: 10px;
+
+	gap: 2px;
+}
+
+.top,
+.right {
+	width: 230px;
 }
 
 .fullscreenTop {

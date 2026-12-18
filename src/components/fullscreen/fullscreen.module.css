@@ -16,7 +16,13 @@
 
 	pointer-events: none;
 
-	background-color: color-mix(in oklch, oklch(var(--b6)) 70%, oklch(var(--k4)));
+	background-color: color-mix(
+		in oklch,
+		oklch(var(--b6)) 70%,
+		oklch(var(--k4))
+	);
+
+	--pointer: none;
 }
 
 .inner {
@@ -53,6 +59,7 @@
 	filter: grayscale(0);
 
 	pointer-events: auto;
+	--pointer: auto;
 }
 
 .background {
@@ -71,7 +78,6 @@
 }
 
 @keyframes background {
-
 	from,
 	to {
 		opacity: 0.5;
@@ -109,11 +115,13 @@
 
 	--b: oklch(var(--b6));
 
-	background: linear-gradient(180deg,
-			var(--b),
-			transparent 40%,
-			transparent 60%,
-			var(--b));
+	background: linear-gradient(
+		180deg,
+		var(--b),
+		transparent 40%,
+		transparent 60%,
+		var(--b)
+	);
 
 	opacity: 0.7;
 }

@@ -115,39 +115,47 @@ function App() {
 			<Draggable>
 				<div className='middle'>
 					<SideNav />
-					<main>
-						<Routes>
-							{session ? (
-								<Route path='/' element={<Home />} />
-							) : (
-								<Route path='/' element={<Login />} />
-							)}
-							<Route path='/albums' element={<Albums />} />
-							<Route path='/album/:id' element={<Album />} />
-							<Route path='/artists' element={<Artists />} />
-							<Route path='/artist/:id' element={<Artist />} />
-							<Route path='/settings/' element={<Appearance />} />
-							<Route
-								path='/settings/playback'
-								element={<Playback />}
-							/>
-							<Route
-								path='/playlist/:id'
-								element={<Playlist />}
-							/>
-							<Route path='/search' element={<Search />} />
-							<Route path='/auth/login' element={<Login />} />
-						</Routes>
-					</main>
+					<div className='outer'>
+						<main>
+							<Routes>
+								{session ? (
+									<Route path='/' element={<Home />} />
+								) : (
+									<Route path='/' element={<Login />} />
+								)}
+								<Route path='/albums' element={<Albums />} />
+								<Route path='/album/:id' element={<Album />} />
+								<Route path='/artists' element={<Artists />} />
+								<Route
+									path='/artist/:id'
+									element={<Artist />}
+								/>
+								<Route
+									path='/settings/'
+									element={<Appearance />}
+								/>
+								<Route
+									path='/settings/playback'
+									element={<Playback />}
+								/>
+								<Route
+									path='/playlist/:id'
+									element={<Playlist />}
+								/>
+								<Route path='/search' element={<Search />} />
+								<Route path='/auth/login' element={<Login />} />
+							</Routes>
+						</main>
+						{session && (
+							<div className='player'>
+								<Player />
+							</div>
+						)}
+					</div>
 					{session && <SakuraAside />}
 				</div>
 			</Draggable>
-			{session && (
-				<>
-					<Player />
-					<SakuraFullscreenView />
-				</>
-			)}
+			{session && <SakuraFullscreenView />}
 		</BrowserRouter>
 	);
 }

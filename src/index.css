@@ -244,6 +244,27 @@ strong {
 	overflow: hidden;
 }
 
+.outer {
+	display: flex;
+	flex: 1;
+	overflow: hidden;
+
+	position: relative;
+}
+
+.player {
+	position: absolute;
+	bottom: var(--pad);
+	left: var(--pad);
+	right: var(--pad);
+
+	display: flex;
+	justify-content: center;
+
+	z-index: 1000;
+	pointer-events: none;
+}
+
 main {
 	padding: var(--card-padding);
 	background-color: oklch(var(--b5));
@@ -251,7 +272,6 @@ main {
 		inset 0 0 0 1px var(--card-border-base),
 		var(--card-shadow);
 	border-radius: var(--card-radius);
-	flex: 1;
 
 	overflow-x: hidden;
 	overflow-y: auto;
@@ -259,6 +279,7 @@ main {
 
 	pointer-events: auto;
 	position: relative;
+	flex: 1;
 }
 
 .middle {
