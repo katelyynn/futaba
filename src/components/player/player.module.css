@@ -31,10 +31,10 @@
 		min-width: 500px;
 		max-width: 900px;
 
-		--top: 10px;
-		--side: 20px;
+		--top: var(--player-top);
+		--side: var(--player-side);
 
-		--inner: 38px;
+		--inner: var(--player-inner);
 	}
 }
 

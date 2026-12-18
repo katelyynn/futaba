@@ -266,7 +266,11 @@ strong {
 }
 
 main {
-	padding: var(--card-padding);
+	padding: var(--card-padding) var(--card-padding)
+		calc(
+			var(--card-padding) + var(--player-inner) +
+				((var(--pad) + var(--player-top)) * 2)
+		);
 	background-color: oklch(var(--b5));
 	box-shadow:
 		inset 0 0 0 1px var(--card-border-base),
@@ -419,6 +423,10 @@ body {
 		--hide-light-pointer: none;
 		--hide-light-opacity: 0.4;
 	}
+
+	--player-top: 10px;
+	--player-side: 20px;
+	--player-inner: 38px;
 }
 
 body {
