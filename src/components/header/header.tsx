@@ -2,7 +2,7 @@ import styles from './header.module.css';
 import { SakuraImage } from '@/components/image/image.tsx';
 import { Link } from 'react-router-dom';
 import { releaseType } from '@/tools/type.ts';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { FastAverageColor } from 'fast-average-color';
 import { convertColour } from '@/tools/colour.ts';
 
@@ -36,12 +36,17 @@ export function SakuraBackground({ art }: SakuraBackgroundProps) {
 	);
 }
 
+export function SakuraPageHeader({ children }: PropsWithChildren) {
+	return <div className={styles.pageHeader}>{children}</div>;
+}
+
 interface SakuraHeaderProps {
 	art: string;
 	name: string;
 	artists?: { id: string; name: string; missing: boolean }[];
 	type: 'artist' | 'album' | 'playlist';
 	albumType?: string;
+	horizontal?: boolean;
 }
 
 export function SakuraHeader({
@@ -50,6 +55,7 @@ export function SakuraHeader({
 	artists,
 	type,
 	albumType,
+	horizontal,
 }: SakuraHeaderProps) {
 	let text = 'Artist';
 	if (type == 'album') {
@@ -113,11 +119,20 @@ export function SakuraHeader({
 
 	return (
 		<>
-			<header className={styles.header}>
+			<header
+				className={[
+					styles.header,
+					horizontal && styles.horizontal,
+				].join(' ')}
+			>
 				<SakuraImage
 					url={art}
 					type={type}
-					identify={`${styles.art} colourful`}
+					identify={[
+						styles.art,
+						horizontal && styles.horizontalArt,
+						'colourful',
+					].join(' ')}
 					expand
 					reflect
 					ref={artworkRef}

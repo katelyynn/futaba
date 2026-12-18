@@ -52,7 +52,7 @@
 
 	filter: blur(4px) saturate(150%) contrast(100%) brightness(90%);
 	opacity: 0.3;
-	mix-blend-mode: color-burn;
+	/*mix-blend-mode: color-burn;*/
 
 	--mask: radial-gradient(circle at bottom center, white, transparent 60%);
 	mask-image: var(--mask);

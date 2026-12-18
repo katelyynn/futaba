@@ -74,6 +74,22 @@ export default function Album() {
 	return (
 		<>
 			<SakuraBackground art={dataV2.art} />
+			<SakuraHeader
+				art={dataV2.art}
+				name={dataV2.name}
+				artists={dataV2.artists}
+				type='album'
+				albumType={dataV2.type}
+				horizontal
+			/>
+			<SakuraActions
+				id={data.id}
+				songs={data.songsList}
+				count={data.songCount}
+				type='album'
+				loved={loved}
+				setLoved={setLoved}
+			/>
 			<SakuraPage split>
 				<SakuraSplit side='left'>
 					<SakuraGroupList>
@@ -124,21 +140,6 @@ export default function Album() {
 				</SakuraSplit>
 				<SakuraSeparator orientation='vertical' />
 				<SakuraSplit side='right'>
-					<SakuraHeader
-						art={dataV2.art}
-						name={dataV2.name}
-						artists={dataV2.artists}
-						type='album'
-						albumType={dataV2.type}
-					/>
-					<SakuraActions
-						id={data.id}
-						songs={data.songsList}
-						count={data.songCount}
-						type='album'
-						loved={loved}
-						setLoved={setLoved}
-					/>
 					<SakuraMetaList space>
 						<SakuraMeta name='Release date' small={false}>
 							<IconCalendarWeekFilled size={META_ICON_SIZE_BIG} />
