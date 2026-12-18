@@ -154,21 +154,18 @@ export function Player({ fullscreen }: PlayerProps) {
 						fullscreen && styles.fullscreenTop,
 					].join(' ')}
 				>
-					<SakuraTooltip
-						content={
+					<SakuraButton
+						elem='button'
+						identify={`${styles.action} ${shuffle && styles.actionActive}`}
+						tooltip={
 							shuffle ? 'Playing shuffled' : 'Playing in order'
 						}
+						onClick={() => {
+							setShuffle(!shuffle);
+						}}
 					>
-						<SakuraButton
-							elem='button'
-							identify={`${styles.action} ${shuffle && styles.actionActive}`}
-							onClick={() => {
-								setShuffle(!shuffle);
-							}}
-						>
-							<Icon name={Shuffle2Regular} size={16} />
-						</SakuraButton>
-					</SakuraTooltip>
+						<Icon name={Shuffle2Regular} size={16} />
+					</SakuraButton>
 					<SakuraTooltip content='Previous'>
 						<SakuraButton
 							elem='button'

@@ -16,19 +16,28 @@ import {
 import type { session } from '@/api/client.ts';
 import type { playlist } from '@/types/playlist.ts';
 import { useLocation } from 'react-router-dom';
-import { useState, type PropsWithChildren, type ReactNode } from 'react';
+import {
+	useState,
+	type PropsWithChildren,
+	type ReactElement,
+	type ReactNode,
+} from 'react';
 import {
 	Album2Regular,
 	HeartRegular,
+	HistoryRegular,
 	Home4Regular,
+	Pin2Regular,
 	UpRegular,
 } from '@mingcute/react/core-regular';
 import {
 	Album2Filled,
 	HeartFilled,
 	Home4Filled,
+	Playlist2Filled,
 } from '@mingcute/react/core-filled';
 import { useSettings } from '@/api/settings';
+import { Icon } from '@/components/icon/icon.tsx';
 
 export function SideNav() {
 	const path = useLocation().pathname;
@@ -124,13 +133,19 @@ export function SideNav() {
 				</ul>
 				<CollapsibleSidebarGroup
 					collapsed={collapsed}
+					icon={<Icon name={Pin2Regular} />}
 					label='Pinned'
 				></CollapsibleSidebarGroup>
-				<CollapsibleSidebarGroup collapsed={collapsed} label='Recent'>
+				<CollapsibleSidebarGroup
+					collapsed={collapsed}
+					icon={<Icon name={HistoryRegular} />}
+					label='Recent'
+				>
 					<SideAlbumList session={session} collapsed={collapsed} />
 				</CollapsibleSidebarGroup>
 				<CollapsibleSidebarGroup
 					collapsed={collapsed}
+					icon={<Icon name={Playlist2Filled} />}
 					label='Playlists'
 				>
 					<SidePlaylistList session={session} collapsed={collapsed} />
@@ -142,12 +157,14 @@ export function SideNav() {
 
 interface CollapsibleSidebarGroupProps {
 	label: string;
+	icon?: ReactElement;
 	collapsed?: boolean;
 	children?: ReactNode;
 }
 
 function CollapsibleSidebarGroup({
 	label,
+	icon,
 	collapsed,
 	children,
 }: CollapsibleSidebarGroupProps) {
@@ -162,6 +179,7 @@ function CollapsibleSidebarGroup({
 				].join(' ')}
 				onClick={() => setOpen(!open)}
 			>
+				{icon}
 				<label>{label}</label>
 				<UpRegular
 					className={[
