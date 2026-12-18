@@ -67,7 +67,10 @@ export function TopNav({ minimal }: TopNavProps) {
 	const setCollapsed = useSettings((s) => s.setCollapseNav);
 
 	return (
-		<nav className={styles.nav} data-tauri-drag-region>
+		<nav
+			className={[styles.nav, minimal && styles.minimal].join(' ')}
+			data-tauri-drag-region
+		>
 			<div className={styles.main}>
 				{darwin && desktop && <div className={styles.larp} />}
 				{!minimal ? (
@@ -122,17 +125,23 @@ export function TopNav({ minimal }: TopNavProps) {
 						<Futaba />
 					</>
 				) : (
-					<SakuraTooltip content='Exit fullscreen'>
-						<SakuraButton
-							elem='button'
-							identify={styles.windowControl}
-							onClick={() => {
-								setFullscreen(false);
-							}}
-						>
-							<Icon name={FullscreenExitRegular} size={16} />
-						</SakuraButton>
-					</SakuraTooltip>
+					<div className={styles.arrows}>
+						<SakuraTooltip content='Exit fullscreen'>
+							<SakuraButton
+								elem='button'
+								identify={[
+									styles.windowControl,
+									styles.arrow,
+									styles.normal,
+								].join(' ')}
+								onClick={() => {
+									setFullscreen(false);
+								}}
+							>
+								<Icon name={FullscreenExitRegular} size={16} />
+							</SakuraButton>
+						</SakuraTooltip>
+					</div>
 				)}
 			</div>
 			{!minimal && (
