@@ -416,12 +416,16 @@ body {
 	--snow: snow;
 	--snow-glow: var(--snow);
 
+	--blur-opacity: 85%;
+
 	&[data-futaba--theme='light'] {
 		--snow: #fff;
 		--snow-glow: #cecece;
 
 		--hide-light-pointer: none;
 		--hide-light-opacity: 0.4;
+
+		--blur-opacity: 90%;
 	}
 
 	--player-top: 10px;

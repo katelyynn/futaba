@@ -20,6 +20,8 @@
 .fullscreen {
 	background-color: oklch(var(--b6) / 25%);
 	box-shadow: unset;
+
+	pointer-events: var(--pointer, none);
 }
 
 .hide {

@@ -19,8 +19,8 @@
 		padding: var(--top) var(--side);
 		gap: 20px;
 		margin: unset;
-		background: oklch(var(--b5) / 90%);
-		backdrop-filter: blur(10px) saturate(170%);
+		background: oklch(var(--b5) / var(--blur-opacity));
+		backdrop-filter: blur(10px) saturate(130%);
 		box-shadow:
 			inset 0 0 0 1px var(--card-border-base),
 			var(--menu-shadow);
