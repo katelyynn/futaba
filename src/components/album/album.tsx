@@ -133,6 +133,7 @@ export function SakuraAlbum({
 				url={album.art}
 				type='album'
 				identify={`${styles.art} colourful`}
+				explicit={album.explicit}
 				ref={artworkRef}
 			/>
 			<div className={styles.info}>
@@ -170,9 +171,6 @@ export function SakuraAlbum({
 				</strong>
 				{showArtist && (
 					<span className={styles.artists}>
-						{album.explicit && (
-							<span className={styles.explicit}>E</span>
-						)}
 						<SakuraArtists
 							artists={album.artists}
 							artistClass={styles.artistName}
@@ -183,16 +181,16 @@ export function SakuraAlbum({
 					<SakuraMeta name='Release date'>
 						<Icon name={CalendarRegular} size={META_ICON_SIZE} />
 						{(sort == 'recently_added' || sort == 'importedAt') &&
-							album.imported
+						album.imported
 							? DateTime.fromISO(album.imported).toRelative()
 							: album.date
 								? DateTime.fromISO(album.date).toLocaleString(
-									DateTime.DATE_MED,
-								)
+										DateTime.DATE_MED,
+									)
 								: album.year || '????'}
 					</SakuraMeta>
 					{!album.date &&
-						!(sort == 'recently_added' || sort == 'importedAt') ? (
+					!(sort == 'recently_added' || sort == 'importedAt') ? (
 						<SakuraMeta name='Song count'>
 							<Icon name={Music2Filled} size={META_ICON_SIZE} />
 							{album.songs} song{album.songs > 1 && 's'}
@@ -330,20 +328,16 @@ export function SakuraAlbumSide({
 			to={`/album/${album.id}`}
 			className={`${styles.albumSide} ${path.startsWith(`/album/${album.id}`) && styles.primary}`}
 		>
-			<SakuraImage url={album.art} type='album' identify={styles.art} />
+			<SakuraImage
+				url={album.art}
+				type='album'
+				identify={styles.art}
+				explicit={album.explicit}
+				small
+			/>
 			<div className={[styles.info, styles.infoSide].join(' ')}>
 				<strong className={styles.name}>{album.name}</strong>
 				<SakuraMetaList>
-					{album.explicit && (
-						<span
-							className={[
-								styles.explicit,
-								styles.explicitSmall,
-							].join(' ')}
-						>
-							E
-						</span>
-					)}
 					{album.starred && (
 						<SakuraMeta name='Loved'>
 							<Icon

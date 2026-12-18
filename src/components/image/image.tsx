@@ -8,10 +8,23 @@ interface SakuraImageProps {
 	identify?: string;
 	reflect?: boolean;
 	expand?: boolean;
+	explicit?: boolean;
+	small?: boolean;
 }
 
 export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
-	({ url, type = 'other', identify, reflect, expand = false }, ref) => {
+	(
+		{
+			url,
+			type = 'other',
+			identify,
+			reflect,
+			expand = false,
+			explicit,
+			small,
+		},
+		ref,
+	) => {
 		const elem = (
 			<div ref={ref} className={[styles.image, identify].join(' ')}>
 				<img
@@ -20,6 +33,16 @@ export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 					loading='lazy'
 					crossOrigin='anonymous'
 				/>
+				{explicit && (
+					<span
+						className={[
+							styles.explicit,
+							small && styles.explicitSmall,
+						].join(' ')}
+					>
+						E
+					</span>
+				)}
 				{reflect && (
 					<div className={styles.reflect}>
 						<img

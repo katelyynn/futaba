@@ -71,3 +71,37 @@
 
 	border-radius: inherit;
 }
+
+.explicit {
+	--w: 12px;
+	width: var(--w);
+	min-width: var(--w);
+	height: var(--w);
+	border-radius: 3px;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	font-size: 10px;
+	line-height: 6px;
+
+	background-color: oklch(0.9 0 1 / 60%);
+	color: oklch(0 0 0 / 60%);
+	font-weight: var(--font-weight-bold);
+
+	backdrop-filter: blur(3px) saturate(150%);
+
+	--inset: 6px;
+
+	position: absolute;
+	bottom: var(--inset);
+	right: var(--inset);
+}
+.explicitSmall {
+	--w: 8px;
+	font-size: 8px;
+	--inset: 2px;
+
+	border-radius: 1px;
+}

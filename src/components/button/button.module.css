@@ -38,7 +38,7 @@
 		scale: 0.98;
 	}
 
-	&> :global(.tabler-icon) {
+	& > :global(.tabler-icon) {
 		opacity: 0.8;
 	}
 
@@ -80,8 +80,9 @@
 }
 
 .tab2 {
-	--button-verts: 6px;
-	--button-sides: 12px;
+	--button-verts: var(--menu-item-verts);
+	--button-sides: var(--menu-item-sides);
+	--radius: var(--menu-item-radius);
 	gap: 6px;
 
 	--bg: transparent;

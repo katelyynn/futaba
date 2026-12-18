@@ -18,7 +18,7 @@
 	font-size: 24px;
 	line-height: 28px;
 	color: oklch(var(--c1));
-	font-weight: var(--font-weight-bold);
+	font-weight: var(--font-weight-medium);
 }
 
 .artists {
@@ -37,7 +37,7 @@
 	display: flex;
 	text-decoration: none !important;
 
-	&>a:not(:hover) {
+	& > a:not(:hover) {
 		color: oklch(var(--c2));
 	}
 }

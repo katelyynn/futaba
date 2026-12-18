@@ -34,9 +34,21 @@ import {
 import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { setLove } from '@/api/love.ts';
 import { SakuraArtists } from '@/components/artists/artists.tsx';
-import { HeartFilled, PlayCircleFilled } from '@mingcute/react/core-filled';
+import {
+	HeartFilled,
+	PauseFilled,
+	PlayCircleFilled,
+	PlayFilled,
+} from '@mingcute/react/core-filled';
 import { Icon } from '@/components/icon/icon.tsx';
-import { HeartRegular, More1Regular } from '@mingcute/react/core-regular';
+import {
+	AlbumRegular,
+	HeartRegular,
+	ListMinusRegular,
+	ListPlusRegular,
+	More1Regular,
+	Star2Regular,
+} from '@mingcute/react/core-regular';
 
 export function SakuraSongList({ children }: { children: React.ReactNode }) {
 	return <div className={styles.list}>{children}</div>;
@@ -123,10 +135,10 @@ export function SakuraSong({
 	const menu = (
 		<>
 			<SakuraMenuHeader>
-				<SakuraTooltip content="Play song">
+				<SakuraTooltip content='Play song'>
 					<SakuraButton
-						elem="button"
-						identifyOwn="menuHead"
+						elem='button'
+						identifyOwn='menuHead'
 						onClick={() => {
 							const inQueue =
 								queue.findIndex((s) => s.id == song.id) > -1;
@@ -134,29 +146,35 @@ export function SakuraSong({
 							play(song, session!);
 						}}
 					>
-						<IconPlayerPlayFilled size={MENU_ICON_HEAD_SIZE} />
+						<Icon name={PlayFilled} size={MENU_ICON_HEAD_SIZE} />
 						Play song
 					</SakuraButton>
 				</SakuraTooltip>
 				{!inQueue ? (
-					<SakuraTooltip content="Add song to queue">
+					<SakuraTooltip content='Add song to queue'>
 						<SakuraButton
-							elem="button"
-							identifyOwn="menuHead"
+							elem='button'
+							identifyOwn='menuHead'
 							onClick={() => addToQueue([song])}
 						>
-							<IconPlaylistAdd size={MENU_ICON_HEAD_SIZE} />
+							<Icon
+								name={ListPlusRegular}
+								size={MENU_ICON_HEAD_SIZE}
+							/>
 							Add song to queue
 						</SakuraButton>
 					</SakuraTooltip>
 				) : (
-					<SakuraTooltip content="Remove song from queue">
+					<SakuraTooltip content='Remove song from queue'>
 						<SakuraButton
-							elem="button"
-							identifyOwn="menuHead"
+							elem='button'
+							identifyOwn='menuHead'
 							onClick={() => removeFromQueue(queueIndex!)}
 						>
-							<IconPlaylistX size={MENU_ICON_HEAD_SIZE} />
+							<Icon
+								name={ListMinusRegular}
+								size={MENU_ICON_HEAD_SIZE}
+							/>
 							Remove song from queue
 						</SakuraButton>
 					</SakuraTooltip>
@@ -166,14 +184,20 @@ export function SakuraSong({
 				>
 					<SakuraButton
 						primary={loved}
-						elem="button"
-						identifyOwn="menuHead"
+						elem='button'
+						identifyOwn='menuHead'
 						onClick={() => loveSong()}
 					>
 						{loved ? (
-							<IconHeartFilled size={MENU_ICON_HEAD_SIZE} />
+							<Icon
+								name={HeartFilled}
+								size={MENU_ICON_HEAD_SIZE}
+							/>
 						) : (
-							<IconHeart size={MENU_ICON_HEAD_SIZE} />
+							<Icon
+								name={HeartRegular}
+								size={MENU_ICON_HEAD_SIZE}
+							/>
 						)}
 						{loved ? 'You love this song' : 'Love this song'}
 					</SakuraButton>
@@ -182,17 +206,17 @@ export function SakuraSong({
 			{inQueue ? (
 				<>
 					<SakuraButton
-						elem="button"
+						elem='button'
 						onClick={() => alert('not implemented')}
-						identifyOwn="menu"
+						identifyOwn='menu'
 					>
 						<IconPlayerStopFilled size={14} />
 						End queue after
 					</SakuraButton>
 					<SakuraButton
-						elem="button"
+						elem='button'
 						onClick={() => alert('not implemented')}
-						identifyOwn="menu"
+						identifyOwn='menu'
 					>
 						<IconZzz size={14} />
 						Sleep timer
@@ -203,19 +227,19 @@ export function SakuraSong({
 				''
 			)}
 			<SakuraButton
-				elem="link"
+				elem='link'
 				href={`/album/${song.albumId}`}
-				identifyOwn="menu"
+				identifyOwn='menu'
 			>
-				<IconDisc size={14} />
+				<Icon name={AlbumRegular} size={14} />
 				Go to album
 			</SakuraButton>
 			<SakuraButton
-				elem="link"
+				elem='link'
 				href={`/artist/${song.artistId}`}
-				identifyOwn="menu"
+				identifyOwn='menu'
 			>
-				<IconCarambola size={14} />
+				<Icon name={Star2Regular} size={14} />
 				Go to artist
 			</SakuraButton>
 		</>
@@ -237,14 +261,26 @@ export function SakuraSong({
 						className={`${styles.index} ${isPlaying && styles.activeIndex}`}
 					>
 						{!isPlaying ? (
-							song.index
+							<>
+								<span className={styles.indexInner}>
+									{song.index}
+								</span>
+								<SakuraButton
+									className={styles.playSong}
+									onClick={playSong}
+								>
+									<Icon name={PlayFilled} />
+								</SakuraButton>
+							</>
 						) : nowPlaying ? (
-							<IconPlayerPauseFilled
+							<Icon
+								name={PauseFilled}
 								size={16}
 								className={`${styles.activeIndicator} ${styles.activeIndicatorPlaying}`}
 							/>
 						) : (
-							<IconPlayerPlayFilled
+							<Icon
+								name={PlayFilled}
 								size={16}
 								className={styles.activeIndicator}
 							/>
@@ -279,17 +315,9 @@ export function SakuraSong({
 					''
 				)}
 				<div className={styles.actions}>
-					<SakuraMenu content={menu}>
-						<SakuraButton
-							elem="button"
-							identify={`${styles.action} ${styles.menuButton}`}
-						>
-							<Icon name={More1Regular} size={16} />
-						</SakuraButton>
-					</SakuraMenu>
 					<SakuraTooltip content={loved ? 'Loved' : 'Love'}>
 						<SakuraButton
-							elem="button"
+							elem='button'
 							identify={`${styles.action} ${loved && styles.dontHide}`}
 							onClick={() => loveSong()}
 						>
@@ -297,13 +325,21 @@ export function SakuraSong({
 								<Icon
 									name={HeartFilled}
 									className={styles.loved}
-									size={16}
+									size={14}
 								/>
 							) : (
-								<Icon name={HeartRegular} size={16} />
+								<Icon name={HeartRegular} size={14} />
 							)}
 						</SakuraButton>
 					</SakuraTooltip>
+					<SakuraMenu content={menu}>
+						<SakuraButton
+							elem='button'
+							identify={`${styles.action} ${styles.menuButton}`}
+						>
+							<Icon name={More1Regular} size={16} />
+						</SakuraButton>
+					</SakuraMenu>
 				</div>
 				{!inQueue && (
 					<div className={styles.end}>
@@ -311,7 +347,7 @@ export function SakuraSong({
 							{parseDuration(song.duration)}
 						</p>
 						{song.plays && (
-							<SakuraTooltip content="Play count">
+							<SakuraTooltip content='Play count'>
 								<div className={styles.plays}>
 									<Icon name={PlayCircleFilled} size={10} />
 									<span className={styles.playCount}>

@@ -1,142 +1,142 @@
 .button {
-  --bg: oklch(var(--b3));
-  --bg-hov: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 90%);
-  --bg-atv: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 80%);
-  --col: oklch(var(--c2));
-  --shadow: var(--normal-shadow), var(--interact-shadow);
+	--bg: oklch(var(--b3));
+	--bg-hov: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 90%);
+	--bg-atv: color-mix(in oklch, oklch(var(--b6)), oklch(var(--b3)) 80%);
+	--col: oklch(var(--c2));
+	--shadow: var(--normal-shadow), var(--interact-shadow);
 
-  appearance: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background-color: var(--bg);
-  color: var(--col) !important;
-  text-decoration: none !important;
-  padding: var(--button-verts) var(--button-sides);
-  border-radius: var(--button-radius);
-  box-shadow: var(--shadow);
+	appearance: none;
+	border: none;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background-color: var(--bg);
+	color: var(--col) !important;
+	text-decoration: none !important;
+	padding: var(--button-verts) var(--button-sides);
+	border-radius: var(--button-radius);
+	box-shadow: var(--shadow);
 
-  font-family: var(--font);
-  font-size: var(--font-size);
-  line-height: var(--line-height);
+	font-family: var(--font);
+	font-size: var(--font-size);
+	line-height: var(--line-height);
 
-  transition-property: background-color, scale;
-  transition-duration: var(--trans);
-  transition-timing-function: var(--trans-function);
+	transition-property: background-color, scale;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
 
-  &:hover {
-    background-color: var(--bg-hov);
+	&:hover {
+		background-color: var(--bg-hov);
 
-    transition-property: scale;
-    transition-duration: var(--trans);
-    transition-timing-function: var(--trans-function);
-  }
+		transition-property: scale;
+		transition-duration: var(--trans);
+		transition-timing-function: var(--trans-function);
+	}
 
-  &:active {
-    background-color: var(--bg-atv);
-    scale: 0.98;
-  }
+	&:active {
+		background-color: var(--bg-atv);
+		scale: 0.98;
+	}
 
-  & > :global(.tabler-icon) {
-    opacity: 0.8;
-  }
+	& > :global(.tabler-icon) {
+		opacity: 0.8;
+	}
 
-  -webkit-app-region: no-drag;
-  cursor: pointer;
-  outline: none !important;
+	-webkit-app-region: no-drag;
+	cursor: pointer;
+	outline: none !important;
 }
 
 .icon {
-  display: flex;
-  align-items: center;
+	display: flex;
+	align-items: center;
 }
 
 .menu {
-  background-color: oklch(var(--b8) / 80%);
-  backdrop-filter: var(--solarium);
-  padding: 4px !important;
-  border-radius: calc(var(--item-med-radius) + 4px) !important;
-  box-shadow: var(--menu-shadow);
-  border: 1px solid var(--card-border-base);
+	background-color: oklch(var(--b8) / 80%);
+	backdrop-filter: var(--solarium);
+	padding: 4px !important;
+	border-radius: calc(var(--item-med-radius) + 4px) !important;
+	box-shadow: var(--menu-shadow);
+	border: 1px solid var(--card-border-base);
 
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
 
-  animation: menu var(--trans) var(--trans-function);
+	animation: menu var(--trans) var(--trans-function);
 }
 
 @keyframes menu {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
 }
 
 .item {
-  --bg: transparent;
-  --bg-hov: oklch(var(--b2) / 20%);
-  --bg-atv: oklch(var(--b2) / 30%);
-  --shadow: none !important;
+	--bg: transparent;
+	--bg-hov: oklch(var(--b2) / 20%);
+	--bg-atv: oklch(var(--b2) / 30%);
+	--shadow: none !important;
 
-  width: 100%;
-  min-width: 150px;
+	width: 100%;
+	min-width: 150px;
 
-  appearance: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background-color: var(--bg);
-  color: var(--col) !important;
-  text-decoration: none !important;
-  padding: var(--button-verts) var(--button-sides);
-  border-radius: var(--button-radius);
-  box-shadow: var(--shadow);
+	appearance: none;
+	border: none;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background-color: var(--bg);
+	color: var(--col) !important;
+	text-decoration: none !important;
+	padding: var(--button-verts) var(--button-sides);
+	border-radius: var(--button-radius);
+	box-shadow: var(--shadow);
 
-  font-family: var(--font);
-  font-size: var(--font-size);
-  line-height: var(--line-height);
+	font-family: var(--font);
+	font-size: var(--font-size);
+	line-height: var(--line-height);
 
-  transition-property: background-color, scale;
-  transition-duration: var(--trans);
-  transition-timing-function: var(--trans-function);
+	transition-property: background-color, scale;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
 
-  &:hover {
-    background-color: var(--bg-hov);
+	&:hover {
+		background-color: var(--bg-hov);
 
-    transition-property: scale;
-    transition-duration: var(--trans);
-    transition-timing-function: var(--trans-function);
-  }
+		transition-property: scale;
+		transition-duration: var(--trans);
+		transition-timing-function: var(--trans-function);
+	}
 
-  &:active {
-    background-color: var(--bg-atv);
-    scale: 0.98;
-  }
+	&:active {
+		background-color: var(--bg-atv);
+		scale: 0.98;
+	}
 
-  -webkit-app-region: no-drag;
-  cursor: pointer;
-  outline: none !important;
+	-webkit-app-region: no-drag;
+	cursor: pointer;
+	outline: none !important;
 
-  &[data-state="checked"] {
-    --bg: oklch(var(--h4) / 20%);
-    --bg-hov: oklch(var(--h4) / 30%);
-    --bg-atv: oklch(var(--h4) / 40%);
-    --col: oklch(var(--l3-c));
-  }
+	&[data-state='checked'] {
+		--bg: oklch(var(--h4) / 20%);
+		--bg-hov: oklch(var(--h4) / 30%);
+		--bg-atv: oklch(var(--h4) / 40%);
+		--col: oklch(var(--l3-c));
+	}
 }
 
 .itemValue {
-  flex: 1;
+	flex: 1;
 }
 
 .itemIcon {
-  flex-shrink: 0;
+	flex-shrink: 0;
 
-  display: flex;
-  align-items: center;
+	display: flex;
+	align-items: center;
 }

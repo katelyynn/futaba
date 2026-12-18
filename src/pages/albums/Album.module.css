@@ -1,4 +1,8 @@
-.license {
-  margin-top: var(--pad);
-  color: oklch(var(--c3));
+.credits {
+	margin-top: var(--card-padding);
+	color: oklch(var(--c3));
+	font-size: 13px;
+
+	display: flex;
+	flex-direction: column;
 }

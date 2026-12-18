@@ -39,9 +39,7 @@
 		margin-top: 4px;
 	}
 
-	transition-property: opacity,
-	background-color,
-	scale;
+	transition-property: opacity, background-color, scale;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
@@ -115,7 +113,7 @@
 		scale: 0.98;
 	}
 
-	&> :global(.tabler-icon) {
+	& > :global(.tabler-icon) {
 		opacity: 0.8;
 	}
 
@@ -220,7 +218,7 @@
 
 	&:before,
 	&:after {
-		content: "";
+		content: '';
 		display: block;
 		top: 0;
 		bottom: 0;
@@ -261,7 +259,6 @@
 	}
 
 	&:not(:hover) {
-
 		&:before,
 		&:after {
 			opacity: 0 !important;
@@ -327,28 +324,6 @@
 .scrollerIcon {
 	width: 20px !important;
 	height: 20px !important;
-}
-
-.explicit {
-	--w: 12px;
-	width: var(--w);
-	min-width: var(--w);
-	height: var(--w);
-	border-radius: 3px;
-
-	display: flex;
-	justify-content: center;
-	align-items: center;
-
-	font-size: 10px;
-	line-height: 6px;
-
-	background-color: oklch(var(--c3));
-	color: oklch(var(--b6));
-	font-weight: var(--font-weight-bold);
-
-	position: relative;
-	top: 3px;
 }
 
 .explicitSmall {

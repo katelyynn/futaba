@@ -86,7 +86,7 @@
 
 .fullscreenName {
 	color: oklch(var(--c1));
-	font-weight: var(--font-weight-bold);
+	font-weight: var(--font-weight-medium);
 	margin-bottom: 4px;
 }
 
@@ -278,7 +278,7 @@
 
 	background-color: oklch(var(--c3));
 	color: oklch(var(--b6));
-	font-weight: var(--font-weight-bold);
+	font-weight: var(--font-weight-medium);
 
 	position: relative;
 	top: 2px;

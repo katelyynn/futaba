@@ -369,6 +369,13 @@ body {
 
 	--modal-close-size: 26px;
 
+	--menu-item-verts: 5px;
+	--menu-item-sides: 8px;
+	--menu-item-height: 28px;
+
+	--menu-item-radius: 5px;
+	--menu-radius: calc(var(--menu-item-radius) + 4px);
+
 	--at-opacity: 0.6;
 	--tag-opacity: 0.6;
 
@@ -395,8 +402,8 @@ body {
 
 body {
 	--font-weight: var(--custom_font_weight, 400);
-	--font-weight-medium: var(--custom_font_weight_medium, 500);
-	--font-weight-bold: var(--custom_font_weight_bold, 600);
+	--font-weight-medium: var(--custom_font_weight_medium, 600);
+	--font-weight-bold: var(--custom_font_weight_bold, 800);
 }
 
 /* backgrounds */
@@ -663,7 +670,7 @@ body,
 		--b5: 1 0 0;
 
 		/* root */
-		--b6: 0.97 calc(var(--sat) * 0.01 * var(--sat-bg, 1)) var(--hue);
+		--b6: 0.99 calc(var(--sat) * 0.01 * var(--sat-bg, 1)) var(--hue);
 		--b8: 1 0 0;
 		--b7: 0 0 0;
 		--b9: 1 0 0;
@@ -671,7 +678,7 @@ body,
 		--separator-base: oklch(var(--b2) / 0.3);
 
 		--card-border-base: oklch(
-			0.9 calc(var(--sat) * 0.03 * var(--sat-bg, 1)) var(--hue)
+			0.94 calc(var(--sat) * 0.01 * var(--sat-bg, 1)) var(--hue)
 		) !important;
 		--card-border-base-highlight: oklch(0.89 0 0);
 
