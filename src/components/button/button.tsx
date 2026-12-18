@@ -1,11 +1,11 @@
 import React, {
-	ComponentPropsWithoutRef,
 	forwardRef,
+	type ComponentPropsWithoutRef,
 	type ReactNode,
 } from 'react';
 import styles from './button.module.css';
 import { Link } from 'react-router-dom';
-import { hover_tooltip, Tooltip } from '../tooltip/tooltip';
+import { SakuraTooltip } from '../tooltip/tooltip';
 
 export const BUTTON_ICON_SIZE = 14;
 
@@ -40,7 +40,13 @@ export const SakuraButton = forwardRef<
 	},
 	ref,
 ) {
-	const classes = `${styles.button} ${primary && styles.primary} ${identify && identify} ${identifyOwn && styles[identifyOwn]} ${className}`;
+	const classes = [
+		styles.button,
+		primary && styles.primary,
+		identify,
+		identifyOwn && styles[identifyOwn],
+		className,
+	].join(' ');
 
 	let el;
 
@@ -80,7 +86,7 @@ export const SakuraButton = forwardRef<
 	}
 
 	if (tooltip) {
-		hover_tooltip(el, <Tooltip>{tooltip}</Tooltip>);
+		return <SakuraTooltip content={tooltip}>{el}</SakuraTooltip>;
 	}
 
 	return el;

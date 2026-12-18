@@ -166,76 +166,70 @@ export function Player({ fullscreen }: PlayerProps) {
 					>
 						<Icon name={Shuffle2Regular} size={16} />
 					</SakuraButton>
-					<SakuraTooltip content='Previous'>
-						<SakuraButton
-							elem='button'
-							identify={`${styles.action}`}
-							onClick={() => {
-								playPrev(session!, scrobble);
-							}}
-						>
-							<Icon name={FastRewindFilled} size={16} />
-						</SakuraButton>
-					</SakuraTooltip>
-					<SakuraTooltip content='Play'>
-						<SakuraButton
-							elem='button'
-							identify={`${styles.action} ${styles.play} ${nowPlaying && styles.actionActive}`}
-							onClick={() => {
-								if (nowPlaying) {
-									pause();
-								} else {
-									resume();
-								}
-							}}
-						>
-							{nowPlaying ? (
-								<Icon name={PauseFilled} size={16} />
-							) : (
-								<Icon name={PlayFilled} size={16} />
-							)}
-						</SakuraButton>
-					</SakuraTooltip>
-					<SakuraTooltip content='Next'>
-						<SakuraButton
-							elem='button'
-							identify={`${styles.action}`}
-							onClick={() => {
-								playNext(session!, scrobble);
-							}}
-						>
-							<Icon name={FastForwardFilled} size={16} />
-						</SakuraButton>
-					</SakuraTooltip>
-					<SakuraTooltip
-						content={
+					<SakuraButton
+						elem='button'
+						identify={`${styles.action}`}
+						tooltip='Previous'
+						onClick={() => {
+							playPrev(session!, scrobble);
+						}}
+					>
+						<Icon name={FastRewindFilled} size={16} />
+					</SakuraButton>
+					<SakuraButton
+						elem='button'
+						identify={`${styles.action} ${styles.play} ${nowPlaying && styles.actionActive}`}
+						tooltip={nowPlaying ? 'Pause' : 'Play'}
+						onClick={() => {
+							if (nowPlaying) {
+								pause();
+							} else {
+								resume();
+							}
+						}}
+					>
+						{nowPlaying ? (
+							<Icon name={PauseFilled} size={16} />
+						) : (
+							<Icon name={PlayFilled} size={16} />
+						)}
+					</SakuraButton>
+					<SakuraButton
+						elem='button'
+						identify={`${styles.action}`}
+						tooltip='Next'
+						onClick={() => {
+							playNext(session!, scrobble);
+						}}
+					>
+						<Icon name={FastForwardFilled} size={16} />
+					</SakuraButton>
+					<SakuraButton
+						elem='button'
+						identify={`${styles.action} ${loop && styles.actionActive}`}
+						tooltip={
 							loop == 'once'
 								? 'Loop once'
 								: loop == true
 									? 'Loop queue'
 									: 'Do not loop'
 						}
+						onClick={() => {
+							if (loop == true) {
+								setLoop('once');
+							} else if (loop == 'once') {
+								setLoop(false);
+							} else {
+								setLoop(true);
+							}
+						}}
 					>
-						<SakuraButton
-							elem='button'
-							identify={`${styles.action} ${loop && styles.actionActive}`}
-							onClick={() => {
-								if (loop == true) {
-									setLoop('once');
-								} else if (loop == 'once') {
-									setLoop(false);
-								} else {
-									setLoop(true);
-								}
-							}}
-						>
-							{loop == 'once' ? (
-								<Icon name={RepeatOneRegular} size={16} />
-							) : (
-								<Icon name={RepeatRegular} size={16} />
-							)}
-						</SakuraButton>
-					</SakuraTooltip>
+						{loop == 'once' ? (
+							<Icon name={RepeatOneRegular} size={16} />
+						) : (
+							<Icon name={RepeatRegular} size={16} />
+						)}
+					</SakuraButton>
 				</div>
 				<div
 					className={[
