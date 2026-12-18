@@ -28,6 +28,7 @@ import {
 	HeartFilled,
 	Home4Filled,
 } from '@mingcute/react/core-filled';
+import { useSettings } from '@/api/settings';
 
 export function SideNav() {
 	const path = useLocation().pathname;
@@ -40,13 +41,21 @@ export function SideNav() {
 		path.startsWith('/artists') ||
 		path.startsWith('/songs');
 
+	const collapsed = useSettings((s) => s.collapseNav);
+
 	return (
-		<nav className={styles.nav}>
+		<nav className={[styles.nav, collapsed && styles.collapsed].join(' ')}>
 			<div className={styles.navInner}>
-				<ul className={styles.list}>
+				<ul
+					className={[
+						styles.list,
+						collapsed && styles.collapsedList,
+					].join(' ')}
+				>
 					<SakuraButton
 						elem='link'
 						href='/'
+						className={styles.tab}
 						identifyOwn='tab'
 						primary={path == '/'}
 					>
@@ -69,6 +78,7 @@ export function SideNav() {
 					<SakuraButton
 						elem='link'
 						href='/albums'
+						className={styles.tab}
 						identifyOwn='tab'
 						primary={isBrowse}
 					>
@@ -91,6 +101,7 @@ export function SideNav() {
 					<SakuraButton
 						elem='link'
 						href='/loved'
+						className={styles.tab}
 						identifyOwn='tab'
 						primary={path.startsWith('/loved')}
 					>
@@ -111,11 +122,18 @@ export function SideNav() {
 						Loved
 					</SakuraButton>
 				</ul>
-				<CollapsibleSidebarGroup label='Recent'>
-					<SideAlbumList session={session} />
+				<CollapsibleSidebarGroup
+					collapsed={collapsed}
+					label='Pinned'
+				></CollapsibleSidebarGroup>
+				<CollapsibleSidebarGroup collapsed={collapsed} label='Recent'>
+					<SideAlbumList session={session} collapsed={collapsed} />
 				</CollapsibleSidebarGroup>
-				<CollapsibleSidebarGroup label='Playlists'>
-					<SidePlaylistList session={session} />
+				<CollapsibleSidebarGroup
+					collapsed={collapsed}
+					label='Playlists'
+				>
+					<SidePlaylistList session={session} collapsed={collapsed} />
 				</CollapsibleSidebarGroup>
 			</div>
 		</nav>
@@ -124,11 +142,13 @@ export function SideNav() {
 
 interface CollapsibleSidebarGroupProps {
 	label: string;
-	children: ReactNode;
+	collapsed?: boolean;
+	children?: ReactNode;
 }
 
 function CollapsibleSidebarGroup({
 	label,
+	collapsed,
 	children,
 }: CollapsibleSidebarGroupProps) {
 	const [open, setOpen] = useState(true);
@@ -136,7 +156,10 @@ function CollapsibleSidebarGroup({
 	return (
 		<div className={styles.collapsible}>
 			<div
-				className={styles.collapsibleTop}
+				className={[
+					styles.collapsibleTop,
+					collapsed && styles.collapsedTop,
+				].join(' ')}
 				onClick={() => setOpen(!open)}
 			>
 				<label>{label}</label>
@@ -159,7 +182,13 @@ function CollapsibleSidebarGroup({
 	);
 }
 
-export function SideAlbumList({ session }: { session: session }) {
+export function SideAlbumList({
+	session,
+	collapsed,
+}: {
+	session: session;
+	collapsed?: boolean;
+}) {
 	const currentSong = usePlayer((s) => s.currentSong);
 
 	const { data, isLoading, error } = useAlbums(
@@ -177,13 +206,23 @@ export function SideAlbumList({ session }: { session: session }) {
 	return (
 		<SakuraAlbumListSide>
 			{data.map((album) => (
-				<SakuraAlbumSide album={album} key={album.id} />
+				<SakuraAlbumSide
+					album={album}
+					collapsed={collapsed}
+					key={album.id}
+				/>
 			))}
 		</SakuraAlbumListSide>
 	);
 }
 
-export function SidePlaylistList({ session }: { session: session }) {
+export function SidePlaylistList({
+	session,
+	collapsed,
+}: {
+	session: session;
+	collapsed?: boolean;
+}) {
 	const { data, isLoading, error } = usePlaylists(session, 10);
 
 	if (isLoading) return <div>loading</div>;
@@ -192,7 +231,11 @@ export function SidePlaylistList({ session }: { session: session }) {
 	return (
 		<SakuraPlaylistListSide>
 			{data.map((playlist: playlist) => (
-				<SakuraPlaylistSide playlist={playlist} key={playlist.id} />
+				<SakuraPlaylistSide
+					playlist={playlist}
+					collapsed={collapsed}
+					key={playlist.id}
+				/>
 			))}
 		</SakuraPlaylistListSide>
 	);

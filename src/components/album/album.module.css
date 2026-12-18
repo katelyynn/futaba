@@ -139,7 +139,7 @@
 	}
 
 	.art {
-		--w: 34px;
+		--w: 36px;
 		border-radius: var(--radius-xs) !important;
 	}
 
@@ -161,6 +161,13 @@
 
 	.meta {
 		color: oklch(var(--col) / 80%);
+	}
+}
+.collapsedSide {
+	gap: 0;
+
+	.info {
+		display: none;
 	}
 }
 

@@ -87,7 +87,10 @@
 
 .arrow {
 	border-radius: unset;
-	min-width: 26px;
+
+	&:not(.normal) {
+		min-width: 26px;
+	}
 
 	&:after {
 		display: none;

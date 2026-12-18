@@ -1,7 +1,7 @@
 import styles from './album.module.css';
 import { SakuraImage } from '../image/image.tsx';
 import type { album } from '@/types/album.ts';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import { releaseType } from '@/tools/type.ts';
 import { DateTime } from 'luxon';
 import { usePlayer } from '@/api/player.ts';
@@ -314,9 +314,11 @@ export function SakuraAlbumListScroller({
 
 export function SakuraAlbumSide({
 	album,
+	collapsed,
 	showArtist = false,
 }: {
 	album: album;
+	collapsed?: boolean;
 	showArtist?: boolean;
 }) {
 	const currentSong: song | null = usePlayer((s) => s.currentSong);
@@ -326,7 +328,7 @@ export function SakuraAlbumSide({
 	return (
 		<Link
 			to={`/album/${album.id}`}
-			className={`${styles.albumSide} ${path.startsWith(`/album/${album.id}`) && styles.primary}`}
+			className={`${styles.albumSide} ${path.startsWith(`/album/${album.id}`) && styles.primary} ${collapsed && styles.collapsedSide}`}
 		>
 			<SakuraImage
 				url={album.art}
@@ -382,9 +384,11 @@ export function SakuraAlbumSide({
 }
 
 export function SakuraAlbumListSide({
+	collapsed,
 	children,
 }: {
-	children: React.ReactNode;
+	collapsed?: boolean;
+	children: ReactNode;
 }) {
 	return <div className={styles.listSide}>{children}</div>;
 }

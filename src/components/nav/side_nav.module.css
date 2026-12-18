@@ -9,7 +9,7 @@
 	--button-sides: 10px;
 
 	&:before {
-		content: "";
+		content: '';
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -21,7 +21,7 @@
 	}
 
 	&:after {
-		content: "";
+		content: '';
 		position: absolute;
 		bottom: 0;
 		left: 0;
@@ -33,6 +33,9 @@
 	}
 
 	overflow: hidden;
+}
+.collapsed {
+	width: 56px;
 }
 
 .navInner {
@@ -53,6 +56,14 @@
 	gap: 2px;
 }
 
+.collapsedList {
+	.tab {
+		justify-content: center;
+		font-size: 0;
+		gap: 0;
+	}
+}
+
 .collapsibleContent {
 	max-height: 0;
 	overflow: hidden;
@@ -70,7 +81,8 @@
 	--outset: 2px;
 	--outset-s: 5px;
 
-	margin: calc(-1 * var(--outset)) calc(var(--button-sides) - var(--outset-s)) calc(4px - var(--outset));
+	margin: calc(-1 * var(--outset)) calc(var(--button-sides) - var(--outset-s))
+		calc(4px - var(--outset));
 
 	color: oklch(var(--c3));
 	cursor: pointer;
@@ -92,6 +104,13 @@
 		background: oklch(var(--b2) / 20%);
 		transition: none;
 	}
+}
+.collapsedTop {
+	font-size: 0;
+	gap: 0;
+
+	width: unset;
+	justify-content: center;
 }
 
 .collapsibleArrow {

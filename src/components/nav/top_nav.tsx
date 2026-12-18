@@ -37,12 +37,14 @@ import {
 	RightRegular,
 	SearchRegular,
 	Settings3Regular,
+	SidebarLeftOpenRegular,
 	SquareRegular,
 	User4Regular,
 } from '@mingcute/react/core-regular';
 import { isTauri } from '@tauri-apps/api/core';
 import { Icon } from '@/components/icon/icon.tsx';
 import { useSettings } from '@/api/settings';
+import { SidebarLeftCloseFilled } from '@mingcute/react/core-filled';
 
 const desktop = isTauri();
 const appWindow = desktop ? getCurrentWindow() : null;
@@ -61,12 +63,42 @@ export function TopNav({ minimal }: TopNavProps) {
 	const search = useRef<HTMLInputElement>(null);
 	const setFullscreen = useSettings((s) => s.setFullscreen);
 
+	const collapsed = useSettings((s) => s.collapseNav);
+	const setCollapsed = useSettings((s) => s.setCollapseNav);
+
 	return (
 		<nav className={styles.nav} data-tauri-drag-region>
 			<div className={styles.main}>
 				{darwin && desktop && <div className={styles.larp} />}
 				{!minimal ? (
 					<>
+						<div className={styles.arrows}>
+							<SakuraTooltip
+								content={
+									collapsed
+										? 'Expand sidebar'
+										: 'Collapse sidebar'
+								}
+							>
+								<SakuraButton
+									elem='button'
+									identify={`${styles.windowControl} ${styles.arrow} ${styles.normal}`}
+									onClick={() => setCollapsed(!collapsed)}
+								>
+									{collapsed ? (
+										<Icon
+											name={SidebarLeftOpenRegular}
+											size={iconSize}
+										/>
+									) : (
+										<Icon
+											name={SidebarLeftCloseFilled}
+											size={iconSize}
+										/>
+									)}
+								</SakuraButton>
+							</SakuraTooltip>
+						</div>
 						<div className={styles.arrows}>
 							<SakuraTooltip content='Back'>
 								<SakuraButton
@@ -126,7 +158,11 @@ export function TopNav({ minimal }: TopNavProps) {
 							search.current.focus();
 						}}
 					>
-						<Icon name={SearchRegular} size={14} className={styles.searchIcon} />
+						<Icon
+							name={SearchRegular}
+							size={14}
+							className={styles.searchIcon}
+						/>
 					</SakuraButton>
 				</div>
 			)}
