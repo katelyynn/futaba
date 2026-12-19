@@ -133,6 +133,7 @@ export function TopNav({ minimal }: TopNavProps) {
 									styles.windowControl,
 									styles.arrow,
 									styles.normal,
+									styles.exitFullscreen,
 								].join(' ')}
 								onClick={() => {
 									setFullscreen(false);

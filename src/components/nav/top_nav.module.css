@@ -96,3 +96,7 @@
 		display: none;
 	}
 }
+
+.exitFullscreen {
+	pointer-events: var(--pointer, none);
+}
