@@ -19,11 +19,12 @@
 }
 
 .sliderTrack {
-	background-color: oklch(var(--b2) / 50%);
+	background-color: oklch(var(--b5) / 30%);
+	box-shadow: inset 0 0 0 1px var(--separator-base);
 	position: relative;
 	flex-grow: 1;
 	border-radius: 50px;
-	height: 4px;
+	height: 6px;
 }
 
 .sliderRange {

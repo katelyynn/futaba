@@ -443,8 +443,8 @@ body {
 
 body {
 	--font-weight: var(--custom_font_weight, 400);
-	--font-weight-medium: var(--custom_font_weight_medium, 600);
-	--font-weight-bold: var(--custom_font_weight_bold, 800);
+	--font-weight-medium: var(--custom_font_weight_medium, 500);
+	--font-weight-bold: var(--custom_font_weight_bold, 600);
 }
 
 /* backgrounds */
@@ -701,7 +701,7 @@ body,
 
 	&[data-futaba--theme='light'] {
 		/* any additional highlights */
-		--b2: 0.82 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
+		--b2: 0.93 calc(var(--sat) * 0.02 * var(--sat-bg, 1)) var(--hue);
 		--b3: 0.94 calc(var(--sat) * 0.04 * var(--sat-bg, 1)) var(--hue);
 
 		/* card border */
@@ -716,7 +716,7 @@ body,
 		--b7: 0 0 0;
 		--b9: 1 0 0;
 
-		--separator-base: oklch(var(--b2) / 0.3);
+		--separator-base: oklch(var(--b2) / 0.6);
 
 		--card-border-base: oklch(
 			0.94 calc(var(--sat) * 0.01 * var(--sat-bg, 1)) var(--hue)

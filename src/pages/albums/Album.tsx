@@ -7,6 +7,7 @@ import {
 	SakuraMeta,
 	SakuraMetaLabel,
 	SakuraMetaList,
+	SakuraMetaV2,
 } from '@/components/meta/meta.tsx';
 import { SakuraDisc, SakuraSongList } from '@/components/song/song.tsx';
 import { SortableSong } from '@/components/song/sortable_song.tsx';
@@ -37,8 +38,15 @@ import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { SONG_ICON } from '@/types/icon';
 import { Icon } from '@/components/icon/icon.tsx';
-import { PlayCircleFilled } from '@mingcute/react/core-filled';
-import { HistoryRegular } from '@mingcute/react/core-regular';
+import {
+	HardDriveDownloadFilled,
+	PlayCircleFilled,
+} from '@mingcute/react/core-filled';
+import {
+	CalendarRegular,
+	FolderRegular,
+	HistoryRegular,
+} from '@mingcute/react/core-regular';
 
 export default function Album() {
 	const [loved, setLoved] = useState(false);
@@ -97,7 +105,7 @@ export default function Album() {
 			<SakuraPage split>
 				<SakuraSplit side='left'>
 					<SakuraGroupList>
-						<SakuraGroup name='Tracklist'>
+						<SakuraGroup>
 							{Object.entries((data as album_full).songs).map(
 								([disc, songs]) => (
 									<SakuraDisc
@@ -144,64 +152,60 @@ export default function Album() {
 				</SakuraSplit>
 				<SakuraSeparator orientation='vertical' />
 				<SakuraSplit side='right'>
-					<SakuraMetaList space>
-						<SakuraMeta name='Release date' small={false}>
-							<IconCalendarWeekFilled size={META_ICON_SIZE_BIG} />
-							<SakuraMetaLabel>Release date</SakuraMetaLabel>
+					<SakuraMetaList space grid>
+						<SakuraMetaV2
+							label='Released'
+							icon={<Icon name={CalendarRegular} />}
+						>
 							{dataV2.date
 								? DateTime.fromISO(dataV2.date).toLocaleString(
 										DateTime.DATE_MED,
 									)
 								: 'No date found'}
-						</SakuraMeta>
-						<SakuraMeta name='Import date' small={false}>
-							<IconProgressDown size={META_ICON_SIZE_BIG} />
-							<SakuraMetaLabel>Import date</SakuraMetaLabel>
-							{DateTime.fromISO(dataV2.imported).toRelative({
-								style: 'short',
-							})}
-						</SakuraMeta>
-						<SakuraMeta name='File size' small={false}>
-							<IconFolder size={META_ICON_SIZE_BIG} />
-							<SakuraMetaLabel>File size</SakuraMetaLabel>
-							{bytes(dataV2.size)}
-						</SakuraMeta>
-					</SakuraMetaList>
-					<SakuraMetaList space>
-						<SakuraMeta name='Song count' small={false}>
-							<Icon name={SONG_ICON} size={META_ICON_SIZE_BIG} />
-							<SakuraMetaLabel>Song count</SakuraMetaLabel>
+						</SakuraMetaV2>
+						<SakuraMetaV2
+							label='Total'
+							icon={<Icon name={SONG_ICON} />}
+						>
 							{dataV2.songs} song{dataV2.songs > 1 && 's'},{' '}
 							{duration.hours ? `${duration.hours}h ` : ''}
 							{duration.minutes}m {duration.seconds}s
-						</SakuraMeta>
-						{dataV2.played && dataV2.plays && (
-							<>
-								<SakuraMeta name='Total listens' small={false}>
-									<Icon
-										name={PlayCircleFilled}
-										size={META_ICON_SIZE_BIG}
-									/>
-									<SakuraMetaLabel>
-										Total listens
-									</SakuraMetaLabel>
-									{dataV2.plays} play{dataV2.plays > 1 && 's'}
-								</SakuraMeta>
-								<SakuraMeta name='Last listened' small={false}>
-									<Icon
-										name={HistoryRegular}
-										size={META_ICON_SIZE_BIG}
-									/>
-									<SakuraMetaLabel>
-										Last listened
-									</SakuraMetaLabel>
-									{DateTime.fromISO(dataV2.played).toRelative(
-										{ style: 'short' },
-									)}
-								</SakuraMeta>
-							</>
-						)}
+						</SakuraMetaV2>
 					</SakuraMetaList>
+					<SakuraMetaList space grid>
+						<SakuraMetaV2
+							label='Imported'
+							icon={<Icon name={HardDriveDownloadFilled} />}
+						>
+							{DateTime.fromISO(dataV2.imported).toRelative({
+								style: 'short',
+							})}
+						</SakuraMetaV2>
+						<SakuraMetaV2
+							label='File size'
+							icon={<Icon name={FolderRegular} />}
+						>
+							{bytes(dataV2.size)}
+						</SakuraMetaV2>
+					</SakuraMetaList>
+					{dataV2.played && dataV2.plays && (
+						<SakuraMetaList space grid>
+							<SakuraMetaV2
+								label='Listens'
+								icon={<Icon name={PlayCircleFilled} />}
+							>
+								{dataV2.plays} play{dataV2.plays > 1 && 's'}
+							</SakuraMetaV2>
+							<SakuraMetaV2
+								label='Listened'
+								icon={<Icon name={HistoryRegular} />}
+							>
+								{DateTime.fromISO(dataV2.played).toRelative({
+									style: 'short',
+								})}
+							</SakuraMetaV2>
+						</SakuraMetaList>
+					)}
 					<h3>About</h3>
 					<About />
 				</SakuraSplit>

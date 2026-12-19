@@ -1,7 +1,7 @@
 import styles from './song.module.css';
 import { Link } from 'react-router-dom';
 import type { song } from '@/types/song.ts';
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { parseDuration } from '@/tools/duration.ts';
 import { usePlayer } from '@/api/player.ts';
 import { SakuraButton } from '@/components/button/button.tsx';
@@ -37,12 +37,14 @@ import { SakuraArtists } from '@/components/artists/artists.tsx';
 import {
 	HeartFilled,
 	PauseFilled,
+	Pic2Filled,
 	PlayCircleFilled,
 	PlayFilled,
 } from '@mingcute/react/core-filled';
 import { Icon } from '@/components/icon/icon.tsx';
 import {
 	AlbumRegular,
+	Clock2Regular,
 	HeartRegular,
 	ListMinusRegular,
 	ListPlusRegular,
@@ -51,8 +53,67 @@ import {
 } from '@mingcute/react/core-regular';
 import { ALBUM_ICON, ARTIST_ICON } from '@/types/icon';
 
-export function SakuraSongList({ children }: { children: React.ReactNode }) {
-	return <div className={styles.list}>{children}</div>;
+interface SakuraSongListProps {
+	art?: boolean;
+	index?: boolean;
+	time?: boolean;
+	details?: boolean;
+	album?: boolean;
+	children?: ReactNode;
+}
+
+export function SakuraSongList({
+	art,
+	index = true,
+	time = true,
+	details = true,
+	album,
+	children,
+}: SakuraSongListProps) {
+	return (
+		<div className={styles.outerList}>
+			{details && (
+				<div className={styles.header}>
+					{index && (
+						<span
+							className={[styles.head, styles.headIndex].join(
+								' ',
+							)}
+						>
+							#
+						</span>
+					)}
+					{art && (
+						<span
+							className={[styles.head, styles.headArt].join(' ')}
+						>
+							<Icon name={Pic2Filled} />
+						</span>
+					)}
+					<span className={[styles.head, styles.headFill].join(' ')}>
+						Song
+					</span>
+					{album && (
+						<span
+							className={[styles.head, styles.headAlbum].join(
+								' ',
+							)}
+						>
+							Album
+						</span>
+					)}
+					{time && (
+						<span
+							className={[styles.head, styles.headTime].join(' ')}
+						>
+							<Icon name={Clock2Regular} />
+						</span>
+					)}
+				</div>
+			)}
+			<div className={styles.list}>{children}</div>
+		</div>
+	);
 }
 
 interface SakuraDiscProps {

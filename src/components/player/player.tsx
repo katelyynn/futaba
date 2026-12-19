@@ -544,6 +544,7 @@ export function PlaybackSongPreview({
 						<SakuraButton
 							className={[
 								styles.action,
+								styles.songAction,
 								fullscreen && styles.fullscreenAction,
 								loved && styles.dontHide,
 							].join(' ')}

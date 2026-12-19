@@ -17,7 +17,7 @@ import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { useSession } from '@/session.tsx';
 import { startScan } from '@/api/scan.ts';
 import { SakuraInput } from '@/components/input/input.tsx';
-import { SakuraMenu } from '@/components/menu/menu.tsx';
+import { SakuraMenu, SakuraMenuDivider } from '@/components/menu/menu.tsx';
 import { Futaba } from '@/components/logo/logo.tsx';
 import { useNavigate } from 'react-router-dom';
 import { useRef } from 'react';
@@ -147,11 +147,12 @@ export function TopNav({ minimal }: TopNavProps) {
 			</div>
 			<div className={[styles.controls, styles.controlHolder].join(' ')}>
 				{!minimal && (
-					<>
-						<AuthStatus />
+					<div className={styles.arrows}>
 						<SakuraMenu
 							content={
 								<>
+									<AuthStatus />
+									<SakuraMenuDivider />
 									<SakuraButton
 										identifyOwn='menu'
 										onClick={() => startScan(session!)}
@@ -170,11 +171,17 @@ export function TopNav({ minimal }: TopNavProps) {
 								</>
 							}
 						>
-							<SakuraButton identify={`${styles.windowControl}`}>
+							<SakuraButton
+								identify={[
+									styles.windowControl,
+									styles.arrow,
+									styles.normal,
+								].join(' ')}
+							>
 								<More1Regular size={iconSize} />
 							</SakuraButton>
 						</SakuraMenu>
-					</>
+					</div>
 				)}
 				{!darwin && desktop && (
 					<div

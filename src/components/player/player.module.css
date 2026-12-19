@@ -55,7 +55,6 @@
 
 	animation: song 0.5s var(--trans-function-ani);
 
-	margin-bottom: 6px;
 	width: 100%;
 }
 
@@ -207,6 +206,11 @@
 		--bg-atv: oklch(var(--h4) / 20%) !important;
 		--col: oklch(var(--l3-c)) !important;
 	}
+}
+
+.songAction {
+	--button-sides: 6px;
+	border-radius: 50px;
 }
 
 .fullscreenAction {

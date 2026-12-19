@@ -85,7 +85,7 @@ export default function Search() {
 							</SakuraAlbumList>
 						</SakuraGroup>
 						<SakuraGroup name='Songs'>
-							<SakuraSongList>
+							<SakuraSongList index={false} art album>
 								{data.songs.map((song) => (
 									<SakuraSong
 										song={song}

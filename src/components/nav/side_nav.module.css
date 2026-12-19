@@ -1,6 +1,6 @@
 .nav {
 	pointer-events: auto;
-	width: 250px;
+	width: 200px;
 
 	margin: calc(-1 * var(--pad)) 0 0;
 
