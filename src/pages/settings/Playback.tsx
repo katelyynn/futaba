@@ -1,5 +1,3 @@
-'use client';
-
 import {
 	SakuraSetting,
 	SakuraSettingGroup,
@@ -9,11 +7,7 @@ import { useSettings } from '@/api/settings.ts';
 import { SettingsTabs } from './tab.tsx';
 
 export function Playback() {
-	const scrobble = useSettings((s) => s.scrobble);
-	const setScrobble = useSettings((s) => s.setScrobble);
-
-	const volume = useSettings((s) => s.volume);
-	const setVolume = useSettings((s) => s.setVolume);
+	const { scrobble, setScrobble, volume, setVolume } = useSettings();
 
 	return (
 		<>

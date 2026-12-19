@@ -1,5 +1,3 @@
-'use client';
-
 import {
 	SakuraSetting,
 	SakuraSettingGroup,
@@ -8,20 +6,18 @@ import { useSettings } from '@/api/settings.ts';
 import { SettingsTabs } from './tab.tsx';
 
 export function Appearance() {
-	const theme = useSettings((s) => s.theme);
-	const setTheme = useSettings((s) => s.setTheme);
-
-	const colourFromNowPlaying = useSettings((s) => s.colourFromNowPlaying);
-	const setColourFromNowPlaying = useSettings(
-		(s) => s.setColourFromNowPlaying,
-	);
-
-	const hue = useSettings((s) => s.hue);
-	const setHue = useSettings((s) => s.setHue);
-	const sat = useSettings((s) => s.sat);
-	const setSat = useSettings((s) => s.setSat);
-	const lit = useSettings((s) => s.lit);
-	const setLit = useSettings((s) => s.setLit);
+	const {
+		theme,
+		setTheme,
+		colourFromNowPlaying,
+		setColourFromNowPlaying,
+		hue,
+		setHue,
+		sat,
+		setSat,
+		lit,
+		setLit,
+	} = useSettings();
 
 	return (
 		<>
