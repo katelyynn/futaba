@@ -48,6 +48,9 @@ import {
 	HistoryRegular,
 	Sandglass2Regular,
 } from '@mingcute/react/core-regular';
+import { SideLink, SideLinks } from '@/components/side_link/side_link';
+import { SiLastdotfm } from '@icons-pack/react-simple-icons';
+import { sanitise } from '@/tools/url';
 
 export default function Album() {
 	const [loved, setLoved] = useState(false);
@@ -221,6 +224,15 @@ export default function Album() {
 							</SakuraMetaV2>
 						</SakuraMetaList>
 					)}
+					<SideLinks>
+						<SideLink
+							type='lastfm'
+							href={`https://www.last.fm/music/${sanitise(dataV2.artists[0].name, '+', true)}/${sanitise(dataV2.name, '+', true)}`}
+							icon={<Icon name={SiLastdotfm} />}
+						>
+							Last.fm
+						</SideLink>
+					</SideLinks>
 					<h3>About</h3>
 					<About />
 				</SakuraSplit>

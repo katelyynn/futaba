@@ -21,21 +21,19 @@
 	font-size: var(--font-size);
 	line-height: var(--line-height);
 
-	transition-property: background-color, scale, opacity;
+	transition-property: background-color, translate, opacity;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
 	&:hover {
 		background-color: var(--bg-hov);
 
-		transition-property: scale;
-		transition-duration: var(--trans);
-		transition-timing-function: var(--trans-function);
+		transition-property: translate, opacity;
 	}
 
 	&:active {
 		background-color: var(--bg-atv);
-		scale: 0.98;
+		translate: 0 1px;
 	}
 
 	& > :global(.tabler-icon) {

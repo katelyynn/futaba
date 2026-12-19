@@ -141,8 +141,15 @@
 	border-radius: var(--radius-s);
 }
 
+.fullscreen {
+	--avatar-size: clamp(min(10vh), 480px, max(50vh)) !important;
+
+	width: var(--avatar-size);
+	max-width: var(--avatar-size);
+}
+
 .fullscreenArt {
-	--w: clamp(min(10vh), 480px, max(50vh)) !important;
+	--w: var(--avatar-size) !important;
 	box-shadow:
 		0 0 100px 2px oklch(var(--h4) / 60%),
 		var(--standout-shadow);
@@ -253,6 +260,8 @@
 }
 
 .fullscreenVolume {
+	display: flex;
+
 	.volumeRoot {
 		width: 200px !important;
 	}
@@ -315,7 +324,9 @@
 }
 
 .fullscreenRight {
-	width: fit-content;
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
 }
 
 .fullscreenTop {

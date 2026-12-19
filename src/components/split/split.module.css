@@ -25,7 +25,7 @@
 .separator {
 	display: block;
 	background: var(--separator);
-	opacity: 0.6;
+	opacity: 0;
 
 	&.horizontal {
 		width: 100%;

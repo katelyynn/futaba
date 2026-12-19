@@ -5,11 +5,12 @@ import styles from './fullscreen.module.css';
 import { IconMinimize } from '@tabler/icons-react';
 import { TopNav } from '@/components/nav/top_nav.tsx';
 import { usePlayer } from '@/api/player.ts';
-import { Player } from '../player/player';
+import { CombinedAsidePicker, Player } from '../player/player';
 import { SakuraAside } from '../aside/aside';
 
 export function SakuraFullscreenView() {
-	const fullscreen = useSettings((s) => s.fullscreen);
+	const { fullscreen } = useSettings();
+
 	const currentSong = usePlayer((s) => s.currentSong);
 
 	return (

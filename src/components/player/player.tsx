@@ -91,12 +91,6 @@ export function Player({ fullscreen }: PlayerProps) {
 
 	const waveform = useSettings((s) => s.waveform);
 
-	const asideView = useSettings((s) => s.asideView);
-	const setAsideView = useSettings((s) => s.setAsideView);
-
-	const showAsideView = useSettings((s) => s.showAsideView);
-	const setShowAsideView = useSettings((s) => s.setShowAsideView);
-
 	const loop = useSettings((s) => s.loop);
 	const setLoop = useSettings((s) => s.setLoop);
 	const setPlayerLoop = usePlayer((s) => s.setLoop);
@@ -127,9 +121,6 @@ export function Player({ fullscreen }: PlayerProps) {
 	useEffect(() => {
 		setPlayerShuffle(shuffle);
 	}, [setPlayerShuffle, shuffle]);
-
-	const lyricsOpen = asideView == 'lyrics' && showAsideView;
-	const queueOpen = asideView == 'queue' && showAsideView;
 
 	const playbackControls = (
 		<div
@@ -275,72 +266,7 @@ export function Player({ fullscreen }: PlayerProps) {
 					fullscreen && styles.fullscreenRight,
 				].join(' ')}
 			>
-				{!fullscreen && (
-					<div className={styles.combined}>
-						<SakuraTooltip content='Lyrics'>
-							<SakuraButton
-								elem='button'
-								identify={[
-									styles.action,
-									lyricsOpen && styles.actionActive,
-									styles.combinedButton,
-								].join(' ')}
-								onClick={() => {
-									if (showAsideView) {
-										if (asideView == 'lyrics') {
-											setShowAsideView(false);
-											return;
-										}
-									} else {
-										setShowAsideView(true);
-									}
-
-									setAsideView('lyrics');
-								}}
-							>
-								{lyricsOpen ? (
-									<Icon name={MicrophoneFilled} size={16} />
-								) : (
-									<Icon name={MicrophoneRegular} size={16} />
-								)}
-							</SakuraButton>
-						</SakuraTooltip>
-						<SakuraTooltip content='Queue'>
-							<SakuraButton
-								elem='button'
-								identify={[
-									styles.action,
-									queueOpen && styles.actionActive,
-									styles.combinedButton,
-								].join(' ')}
-								onClick={() => {
-									if (showAsideView) {
-										if (asideView == 'queue') {
-											setShowAsideView(false);
-											return;
-										}
-									} else {
-										setShowAsideView(true);
-									}
-
-									setAsideView('queue');
-								}}
-							>
-								{queueOpen ? (
-									<Icon
-										name={GalleryVerticalFilled}
-										size={16}
-									/>
-								) : (
-									<Icon
-										name={GalleryVerticalRegular}
-										size={16}
-									/>
-								)}
-							</SakuraButton>
-						</SakuraTooltip>
-					</div>
-				)}
+				{!fullscreen && <CombinedAsidePicker />}
 				<div
 					className={[
 						styles.volume,
@@ -423,6 +349,7 @@ export function Player({ fullscreen }: PlayerProps) {
 						</>
 					)}
 				</div>
+				{fullscreen && <CombinedAsidePicker fullscreen />}
 				{!fullscreen && (
 					<SakuraTooltip content='Fullscreen'>
 						<SakuraButton
@@ -437,6 +364,78 @@ export function Player({ fullscreen }: PlayerProps) {
 					</SakuraTooltip>
 				)}
 			</div>
+		</div>
+	);
+}
+
+export function CombinedAsidePicker({ fullscreen }: { fullscreen?: boolean }) {
+	const { asideView, setAsideView, showAsideView, setShowAsideView } =
+		useSettings();
+
+	const lyricsOpen = asideView == 'lyrics' && showAsideView;
+	const queueOpen = asideView == 'queue' && showAsideView;
+
+	return (
+		<div
+			className={[
+				styles.combined,
+				fullscreen && styles.fullscreenCombined,
+			].join(' ')}
+		>
+			<SakuraButton
+				elem='button'
+				identify={[
+					styles.action,
+					lyricsOpen && styles.actionActive,
+					styles.combinedButton,
+				].join(' ')}
+				tooltip='Lyrics'
+				onClick={() => {
+					if (showAsideView) {
+						if (asideView == 'lyrics') {
+							setShowAsideView(false);
+							return;
+						}
+					} else {
+						setShowAsideView(true);
+					}
+
+					setAsideView('lyrics');
+				}}
+			>
+				{lyricsOpen ? (
+					<Icon name={MicrophoneFilled} size={16} />
+				) : (
+					<Icon name={MicrophoneRegular} size={16} />
+				)}
+			</SakuraButton>
+			<SakuraButton
+				elem='button'
+				identify={[
+					styles.action,
+					queueOpen && styles.actionActive,
+					styles.combinedButton,
+				].join(' ')}
+				tooltip='Queue'
+				onClick={() => {
+					if (showAsideView) {
+						if (asideView == 'queue') {
+							setShowAsideView(false);
+							return;
+						}
+					} else {
+						setShowAsideView(true);
+					}
+
+					setAsideView('queue');
+				}}
+			>
+				{queueOpen ? (
+					<Icon name={GalleryVerticalFilled} size={16} />
+				) : (
+					<Icon name={GalleryVerticalRegular} size={16} />
+				)}
+			</SakuraButton>
 		</div>
 	);
 }

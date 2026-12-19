@@ -3,7 +3,7 @@ body {
 	--art-size: 36px;
 	--duration-size: 40px;
 
-	--song-gap: 6px;
+	--song-gap: 8px;
 }
 
 .song {
@@ -87,6 +87,7 @@ body {
 .index {
 	width: var(--index-size);
 	position: relative;
+	flex-shrink: 0;
 
 	&.activeIndex {
 		display: flex;
@@ -166,6 +167,7 @@ body {
 .info2,
 .info {
 	flex: 1;
+	overflow: hidden;
 }
 
 .album {
@@ -239,6 +241,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	align-items: end;
+	flex-shrink: 0;
 }
 
 .plays {
@@ -267,6 +270,7 @@ body {
 }
 
 .comment {
+	display: inline-flex;
 	background: oklch(var(--b3) / 60%);
 	color: oklch(var(--c3));
 	font-size: 12px;

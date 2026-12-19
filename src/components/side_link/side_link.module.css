@@ -1,0 +1,35 @@
+.link {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	--icon-size: 18px;
+
+	background-color: oklch(var(--h4) / 20%);
+	padding: 6px 8px;
+	border-radius: var(--radius-s);
+
+	transition-property: background-color, translate, opacity;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+
+	&:hover {
+		background-color: oklch(var(--h4) / 25%);
+		transition-property: translate, opacity;
+	}
+
+	&:active {
+		background-color: oklch(var(--h4) / 30%);
+		translate: 0 1px;
+	}
+}
+
+.list {
+	margin-bottom: var(--card-padding);
+}
+
+.lastfm {
+	--hue-over: 20;
+	--sat-over: 1.8;
+	--lit-over: 0.9;
+}

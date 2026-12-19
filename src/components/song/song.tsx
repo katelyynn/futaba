@@ -87,7 +87,7 @@ export function SakuraSongList({
 						<span
 							className={[styles.head, styles.headArt].join(' ')}
 						>
-							<Icon name={Pic2Filled} />
+							<Icon name={ALBUM_ICON} />
 						</span>
 					)}
 					<span className={[styles.head, styles.headFill].join(' ')}>
@@ -356,10 +356,7 @@ export function SakuraSong({
 					<SakuraImage url={song.art} identify={styles.art} />
 				)}
 				<div className={styles.info}>
-					<strong className={styles.name}>
-						{song.name}
-						<SakuraComment text={song.comment} />
-					</strong>
+					<strong className={styles.name}>{song.name}</strong>
 					<div className={styles.artists}>
 						{song.explicit && (
 							<span className={styles.explicit}>E</span>
