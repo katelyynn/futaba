@@ -4,11 +4,9 @@ a (wip!!) music app that speaks navidrome
 
 now built with TAURI + vite + react
 
-i will migrate to webview over cef once it works in deno desktop
-
 ### building
 
-use the following when developing, it'll open a url for you:
+use the following when developing:
 ```
 pnpm run tauri dev
 ```
