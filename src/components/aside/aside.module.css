@@ -1,5 +1,5 @@
 .aside {
-	--aside-width: 340px;
+	--aside-width: 300px;
 
 	width: var(--aside-width);
 	padding: var(--card-padding);

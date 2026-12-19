@@ -205,7 +205,7 @@
 }
 
 .explicit {
-	--w: 14px;
+	--w: 12px;
 	width: var(--w);
 	min-width: var(--w);
 	height: var(--w);
@@ -223,7 +223,7 @@
 	font-weight: var(--font-weight-bold);
 
 	position: relative;
-	top: 2px;
+	top: 3px;
 }
 
 .loved {

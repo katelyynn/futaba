@@ -333,7 +333,7 @@
 }
 
 .explicit {
-	--w: 14px;
+	--w: 12px;
 	width: var(--w);
 	min-width: var(--w);
 	height: var(--w);
@@ -355,7 +355,7 @@
 }
 
 .fullscreenExplicit {
-	top: 5px;
+	top: 4px;
 }
 
 .loved {

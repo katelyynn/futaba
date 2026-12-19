@@ -35,6 +35,10 @@ import { DateTime, Duration } from 'luxon';
 import styles from './Album.module.css';
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { SONG_ICON } from '@/types/icon';
+import { Icon } from '@/components/icon/icon.tsx';
+import { PlayCircleFilled } from '@mingcute/react/core-filled';
+import { HistoryRegular } from '@mingcute/react/core-regular';
 
 export default function Album() {
 	const [loved, setLoved] = useState(false);
@@ -165,7 +169,7 @@ export default function Album() {
 					</SakuraMetaList>
 					<SakuraMetaList space>
 						<SakuraMeta name='Song count' small={false}>
-							<IconMusic size={META_ICON_SIZE_BIG} />
+							<Icon name={SONG_ICON} size={META_ICON_SIZE_BIG} />
 							<SakuraMetaLabel>Song count</SakuraMetaLabel>
 							{dataV2.songs} song{dataV2.songs > 1 && 's'},{' '}
 							{duration.hours ? `${duration.hours}h ` : ''}
@@ -174,7 +178,8 @@ export default function Album() {
 						{dataV2.played && dataV2.plays && (
 							<>
 								<SakuraMeta name='Total listens' small={false}>
-									<IconPlayerPlayFilled
+									<Icon
+										name={PlayCircleFilled}
 										size={META_ICON_SIZE_BIG}
 									/>
 									<SakuraMetaLabel>
@@ -183,7 +188,8 @@ export default function Album() {
 									{dataV2.plays} play{dataV2.plays > 1 && 's'}
 								</SakuraMeta>
 								<SakuraMeta name='Last listened' small={false}>
-									<IconHeadphonesFilled
+									<Icon
+										name={HistoryRegular}
 										size={META_ICON_SIZE_BIG}
 									/>
 									<SakuraMetaLabel>

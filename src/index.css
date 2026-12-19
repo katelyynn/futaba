@@ -272,9 +272,7 @@ main {
 				((var(--pad) + var(--player-top)) * 2)
 		);
 	background-color: oklch(var(--b5));
-	box-shadow:
-		inset 0 0 0 1px var(--card-border-base),
-		var(--card-shadow);
+	box-shadow: var(--card-shadow);
 	border-radius: var(--card-radius);
 
 	overflow-x: hidden;
@@ -284,6 +282,16 @@ main {
 	pointer-events: auto;
 	position: relative;
 	flex: 1;
+
+	&:after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+
+		box-shadow: inset 0 0 0 1px var(--card-border-base);
+		pointer-events: none;
+	}
 }
 
 .middle {
