@@ -36,7 +36,7 @@ export default function Search() {
 			<div className={styles.searchHolder}>
 				<SakuraInput
 					ref={search}
-					value={query}
+					defaultValue={query}
 					className={styles.search}
 					placeholder='Search'
 					onEnter={(val: string) => {
