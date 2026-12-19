@@ -188,19 +188,20 @@ export function TopNav({ minimal }: TopNavProps) {
 						className={[
 							styles.controls,
 							styles.windowControls,
+							styles.arrow,
 						].join(' ')}
 					>
 						<SakuraButton
 							elem='button'
 							onClick={() => appWindow?.minimize()}
-							identify={`${styles.windowControl} ${styles.minimise} ${styles.control}`}
+							identify={`${styles.windowControl} ${styles.arrow} ${styles.minimise} ${styles.control}`}
 						>
 							<MinimizeRegular size={14} />
 						</SakuraButton>
 						<SakuraButton
 							elem='button'
 							onClick={() => appWindow?.toggleMaximize()}
-							identify={`${styles.windowControl} ${styles.maximise} ${styles.control}`}
+							identify={`${styles.windowControl} ${styles.arrow} ${styles.maximise} ${styles.control}`}
 						>
 							<SquareRegular size={12} />
 						</SakuraButton>
@@ -209,6 +210,7 @@ export function TopNav({ minimal }: TopNavProps) {
 							onClick={() => appWindow?.close()}
 							identify={[
 								styles.windowControl,
+								styles.arrow,
 								styles.close,
 								styles.control,
 								'colourful',
