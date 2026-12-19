@@ -197,8 +197,8 @@
 	--button-sides: 7px;
 
 	--bg: transparent !important;
-	--bg-hov: oklch(var(--b4) / 60%) !important;
-	--bg-atv: oklch(var(--b4) / 80%) !important;
+	--bg-hov: oklch(var(--b2) / 60%) !important;
+	--bg-atv: oklch(var(--b2) / 80%) !important;
 	--shadow: none !important;
 
 	&.actionActive {

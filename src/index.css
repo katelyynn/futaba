@@ -416,7 +416,7 @@ body {
 	--snow: snow;
 	--snow-glow: var(--snow);
 
-	--blur-opacity: 85%;
+	--blur-opacity: 92%;
 
 	&[data-futaba--theme='light'] {
 		--snow: #fff;
