@@ -36,11 +36,13 @@ export default function Search() {
 			<div className={styles.searchHolder}>
 				<SakuraInput
 					ref={search}
+					value={query}
 					className={styles.search}
 					placeholder='Search'
 					onEnter={(val: string) => {
 						navigate(`/search?query=${encodeURIComponent(val)}`);
 					}}
+					autoFocus
 				/>
 				<SakuraButton
 					elem='button'
