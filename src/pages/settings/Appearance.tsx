@@ -1,18 +1,20 @@
-"use client";
+'use client';
 
 import {
 	SakuraSetting,
 	SakuraSettingGroup,
-} from "@/components/setting/setting.tsx";
-import { useSettings } from "@/api/settings.ts";
-import { SettingsTabs } from "./tab.tsx";
+} from '@/components/setting/setting.tsx';
+import { useSettings } from '@/api/settings.ts';
+import { SettingsTabs } from './tab.tsx';
 
 export function Appearance() {
 	const theme = useSettings((s) => s.theme);
 	const setTheme = useSettings((s) => s.setTheme);
 
 	const colourFromNowPlaying = useSettings((s) => s.colourFromNowPlaying);
-	const setColourFromNowPlaying = useSettings((s) => s.setColourFromNowPlaying);
+	const setColourFromNowPlaying = useSettings(
+		(s) => s.setColourFromNowPlaying,
+	);
 
 	const hue = useSettings((s) => s.hue);
 	const setHue = useSettings((s) => s.setHue);
@@ -26,44 +28,44 @@ export function Appearance() {
 			<SettingsTabs />
 			<SakuraSettingGroup>
 				<SakuraSetting
-					name="Interface theme"
+					name='Interface theme'
 					value={theme}
 					values={{
-						light: "Light",
-						dark: "Ash",
-						darker: "Dark",
-						oled: "Void",
+						light: 'Light',
+						dark: 'Ash',
+						darker: 'Dark',
+						oled: 'Void',
 					}}
 					onChange={setTheme}
-					type="select"
+					type='select'
 				/>
 				<SakuraSetting
-					name="Change accent colour based on now playing"
-					body="Picks a primary colour from your now playing album cover"
+					name='Change accent colour based on now playing'
+					body='Picks a primary colour from your now playing album cover'
 					value={colourFromNowPlaying}
 					onChange={setColourFromNowPlaying}
 				/>
 				<SakuraSetting
-					name="Accent colour"
+					name='Accent colour'
 					value={hue}
 					onChange={setHue}
 					max={360}
-					showSliderTooltipAs="raw"
+					showSliderTooltipAs='raw'
 					round
 				/>
 				<SakuraSetting
-					name="Vibrancy"
+					name='Vibrancy'
 					value={sat}
 					onChange={setSat}
 					max={3}
-					showSliderTooltipAs="raw"
+					showSliderTooltipAs='raw'
 				/>
 				<SakuraSetting
-					name="Lightness"
+					name='Lightness'
 					value={lit}
 					onChange={setLit}
 					max={2}
-					showSliderTooltipAs="raw"
+					showSliderTooltipAs='raw'
 				/>
 			</SakuraSettingGroup>
 		</>
