@@ -140,6 +140,14 @@ export default function Album() {
 										dataV2.date,
 									).toLocaleString(DateTime.DATE_FULL)}
 								</label>
+								<label>
+									{dataV2.songs} song{dataV2.songs > 1 && 's'}
+									{', '}
+									{duration.hours
+										? `${duration.hours}h `
+										: ''}
+									{duration.minutes}m {duration.seconds}s
+								</label>
 								{dataV2.label.length > 0 && (
 									<label className={styles.license}>
 										© {dataV2.label.join(',')}
