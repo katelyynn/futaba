@@ -102,6 +102,7 @@ export interface AlbumV2 {
 	label: string[];
 	size: number;
 	imported: string;
+	updated: string;
 }
 
 export async function getAlbumV2(
@@ -134,7 +135,8 @@ export async function getAlbumV2(
 		explicit: data.explicitStatus != '',
 		label: data.tags?.recordlabel || [],
 		size: data.size,
-		imported: data.importedAt,
+		imported: data.createdAt,
+		updated: data.importedAt,
 	};
 }
 

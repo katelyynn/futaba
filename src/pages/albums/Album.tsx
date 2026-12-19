@@ -46,6 +46,7 @@ import {
 	CalendarRegular,
 	FolderRegular,
 	HistoryRegular,
+	Sandglass2Regular,
 } from '@mingcute/react/core-regular';
 
 export default function Album() {
@@ -167,7 +168,12 @@ export default function Album() {
 							label='Total'
 							icon={<Icon name={SONG_ICON} />}
 						>
-							{dataV2.songs} song{dataV2.songs > 1 && 's'},{' '}
+							{dataV2.songs} song{dataV2.songs > 1 && 's'}
+						</SakuraMetaV2>
+						<SakuraMetaV2
+							label='Runtime'
+							icon={<Icon name={Sandglass2Regular} />}
+						>
 							{duration.hours ? `${duration.hours}h ` : ''}
 							{duration.minutes}m {duration.seconds}s
 						</SakuraMetaV2>
