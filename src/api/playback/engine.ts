@@ -149,7 +149,7 @@ export class Engine {
 				return;
 			}
 
-			this.transport.play(buffer, song);
+			await this.transport.play(buffer, song);
 			this.flush();
 		} catch (e) {
 			if (request == this.playRequest) {

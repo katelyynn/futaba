@@ -87,6 +87,25 @@ export class Transport {
 		this.listeners.get(event)?.forEach((callback) => callback(...args));
 	}
 
+	private async recover() {
+		if (this.ctx.state == 'closed') {
+			const volume = this.gain.gain.value;
+
+			this.ctx = new AudioContext();
+			this.gain = this.ctx.createGain();
+			this.gain.gain.value = volume;
+			this.gain.connect(this.ctx.destination);
+		}
+
+		if (this.ctx.state != 'running') {
+			await this.ctx.resume();
+		}
+
+		if (this.ctx.state != 'running') {
+			throw new Error('failed to recoer audioContext');
+		}
+	}
+
 	private startTimer() {
 		if (this.frame) return;
 
@@ -238,10 +257,11 @@ export class Transport {
 		note(`Cleaned queue`, 'engine', [this.queue]);
 	}
 
-	play(buffer: AudioBuffer, song: song, offset = 0) {
+	async play(buffer: AudioBuffer, song: song, offset = 0) {
+		await this.recover();
+
 		this.stop(false);
 		this.pausedQueue = [];
-		this.ctx.resume();
 
 		this.userStopped = false;
 		this.playing = true;
@@ -283,7 +303,9 @@ export class Transport {
 		note(`Paused`, 'engine');
 	}
 
-	resume() {
+	async resume() {
+		await this.recover();
+
 		if (this.pausedQueue.length == 0) return;
 
 		const queue = [...this.pausedQueue];
@@ -312,7 +334,9 @@ export class Transport {
 		return elapsed + this.paused - this.virtual;
 	}
 
-	seek(time: number, id?: string) {
+	async seek(time: number, id?: string) {
+		await this.recover();
+
 		const current = this.queue[0]?.song?.id;
 		note(`Seeking to ${time}`, 'engine', [this.queue]);
 		if (this.queue.length == 0 || !this.playing) return;
