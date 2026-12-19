@@ -131,93 +131,108 @@ export function Player({ fullscreen }: PlayerProps) {
 	const lyricsOpen = asideView == 'lyrics' && showAsideView;
 	const queueOpen = asideView == 'queue' && showAsideView;
 
+	const playbackControls = (
+		<div
+			className={[styles.top, fullscreen && styles.fullscreenTop].join(
+				' ',
+			)}
+		>
+			<SakuraButton
+				elem='button'
+				identify={`${styles.action} ${shuffle && styles.actionActive}`}
+				tooltip={shuffle ? 'Playing shuffled' : 'Playing in order'}
+				onClick={() => {
+					setShuffle(!shuffle);
+				}}
+			>
+				<Icon name={Shuffle2Regular} size={16} />
+			</SakuraButton>
+			<SakuraButton
+				elem='button'
+				identify={`${styles.action}`}
+				tooltip='Previous'
+				onClick={() => {
+					playPrev(session!, scrobble);
+				}}
+			>
+				<Icon name={FastRewindFilled} size={16} />
+			</SakuraButton>
+			<SakuraButton
+				elem='button'
+				identify={`${styles.action} ${styles.play} ${nowPlaying && styles.actionActive}`}
+				tooltip={nowPlaying ? 'Pause' : 'Play'}
+				onClick={() => {
+					if (nowPlaying) {
+						pause();
+					} else {
+						resume();
+					}
+				}}
+			>
+				{nowPlaying ? (
+					<Icon name={PauseFilled} size={16} />
+				) : (
+					<Icon name={PlayFilled} size={16} />
+				)}
+			</SakuraButton>
+			<SakuraButton
+				elem='button'
+				identify={`${styles.action}`}
+				tooltip='Next'
+				onClick={() => {
+					playNext(session!, scrobble);
+				}}
+			>
+				<Icon name={FastForwardFilled} size={16} />
+			</SakuraButton>
+			<SakuraButton
+				elem='button'
+				identify={`${styles.action} ${loop && styles.actionActive}`}
+				tooltip={
+					loop == 'once'
+						? 'Loop once'
+						: loop == true
+							? 'Loop queue'
+							: 'Do not loop'
+				}
+				onClick={() => {
+					if (loop == true) {
+						setLoop('once');
+					} else if (loop == 'once') {
+						setLoop(false);
+					} else {
+						setLoop(true);
+					}
+				}}
+			>
+				{loop == 'once' ? (
+					<Icon name={RepeatOneRegular} size={16} />
+				) : (
+					<Icon name={RepeatRegular} size={16} />
+				)}
+			</SakuraButton>
+		</div>
+	);
+
+	const volumeControl = (
+		<SakuraSlider
+			className={styles.volumeRoot}
+			value={volume}
+			min={0}
+			max={MAX_VOLUME}
+			step={0.01}
+			onChange={(value) => setVolume(value)}
+			showTooltipAs='percent'
+		/>
+	);
+
 	return (
 		<div
 			className={[styles.player, fullscreen && styles.fullscreen].join(
 				' ',
 			)}
 		>
-			<div
-				className={[
-					styles.top,
-					fullscreen && styles.fullscreenTop,
-				].join(' ')}
-			>
-				<SakuraButton
-					elem='button'
-					identify={`${styles.action} ${shuffle && styles.actionActive}`}
-					tooltip={shuffle ? 'Playing shuffled' : 'Playing in order'}
-					onClick={() => {
-						setShuffle(!shuffle);
-					}}
-				>
-					<Icon name={Shuffle2Regular} size={16} />
-				</SakuraButton>
-				<SakuraButton
-					elem='button'
-					identify={`${styles.action}`}
-					tooltip='Previous'
-					onClick={() => {
-						playPrev(session!, scrobble);
-					}}
-				>
-					<Icon name={FastRewindFilled} size={16} />
-				</SakuraButton>
-				<SakuraButton
-					elem='button'
-					identify={`${styles.action} ${styles.play} ${nowPlaying && styles.actionActive}`}
-					tooltip={nowPlaying ? 'Pause' : 'Play'}
-					onClick={() => {
-						if (nowPlaying) {
-							pause();
-						} else {
-							resume();
-						}
-					}}
-				>
-					{nowPlaying ? (
-						<Icon name={PauseFilled} size={16} />
-					) : (
-						<Icon name={PlayFilled} size={16} />
-					)}
-				</SakuraButton>
-				<SakuraButton
-					elem='button'
-					identify={`${styles.action}`}
-					tooltip='Next'
-					onClick={() => {
-						playNext(session!, scrobble);
-					}}
-				>
-					<Icon name={FastForwardFilled} size={16} />
-				</SakuraButton>
-				<SakuraButton
-					elem='button'
-					identify={`${styles.action} ${loop && styles.actionActive}`}
-					tooltip={
-						loop == 'once'
-							? 'Loop once'
-							: loop == true
-								? 'Loop queue'
-								: 'Do not loop'
-					}
-					onClick={() => {
-						if (loop == true) {
-							setLoop('once');
-						} else if (loop == 'once') {
-							setLoop(false);
-						} else {
-							setLoop(true);
-						}
-					}}
-				>
-					{loop == 'once' ? (
-						<Icon name={RepeatOneRegular} size={16} />
-					) : (
-						<Icon name={RepeatRegular} size={16} />
-					)}
-				</SakuraButton>
-			</div>
+			{!fullscreen && playbackControls}
 			<div
 				className={[
 					styles.middle,
@@ -253,7 +268,13 @@ export function Player({ fullscreen }: PlayerProps) {
 					<p className={styles.time}>{parseDuration(duration)}</p>
 				</div>
 			</div>
-			<div className={styles.right}>
+			{fullscreen && playbackControls}
+			<div
+				className={[
+					styles.right,
+					fullscreen && styles.fullscreenRight,
+				].join(' ')}
+			>
 				{!fullscreen && (
 					<div className={styles.combined}>
 						<SakuraTooltip content='Lyrics'>
@@ -320,61 +341,87 @@ export function Player({ fullscreen }: PlayerProps) {
 						</SakuraTooltip>
 					</div>
 				)}
-				<div className={styles.volume}>
-					<SakuraMenu
-						content={
-							<>
-								<SakuraButton
-									elem='button'
-									identifyOwn='menu'
-									onClick={() => {
-										if (volume == 0) {
-											setVolume(volumeBeforeMuting);
-										} else {
-											setVolumeBeforeMuting(volume);
-											setVolume(0);
-										}
-									}}
-								>
-									{volume == 0 ? (
-										<Icon
-											name={VolumeMuteRegular}
-											size={16}
-										/>
-									) : volume >= 0.22 ? (
-										<Icon name={VolumeRegular} size={16} />
-									) : (
-										<Icon
-											name={VolumeLowRegular}
-											size={16}
-										/>
-									)}
-								</SakuraButton>
-								<SakuraSlider
-									className={styles.volumeRoot}
-									value={volume}
-									min={0}
-									max={MAX_VOLUME}
-									step={0.01}
-									onChange={(value) => setVolume(value)}
-									showTooltipAs='percent'
-								/>
-							</>
-						}
-					>
-						<SakuraButton
-							elem='button'
-							identify={`${styles.action} ${styles.volumeButton} ${volume > 0 && styles.actionActive}`}
+				<div
+					className={[
+						styles.volume,
+						fullscreen && styles.fullscreenVolume,
+					].join(' ')}
+				>
+					{!fullscreen ? (
+						<SakuraMenu
+							content={
+								<>
+									<SakuraButton
+										elem='button'
+										identifyOwn='menu'
+										onClick={() => {
+											if (volume == 0) {
+												setVolume(volumeBeforeMuting);
+											} else {
+												setVolumeBeforeMuting(volume);
+												setVolume(0);
+											}
+										}}
+									>
+										{volume == 0 ? (
+											<Icon
+												name={VolumeMuteRegular}
+												size={16}
+											/>
+										) : volume >= 0.22 ? (
+											<Icon
+												name={VolumeRegular}
+												size={16}
+											/>
+										) : (
+											<Icon
+												name={VolumeLowRegular}
+												size={16}
+											/>
+										)}
+									</SakuraButton>
+									{volumeControl}
+								</>
+							}
 						>
-							{volume == 0 ? (
-								<Icon name={VolumeMuteRegular} size={16} />
-							) : volume >= 0.22 ? (
-								<Icon name={VolumeRegular} size={16} />
-							) : (
-								<Icon name={VolumeLowRegular} size={16} />
-							)}
-						</SakuraButton>
-					</SakuraMenu>
+							<SakuraButton
+								elem='button'
+								identify={`${styles.action} ${styles.volumeButton} ${volume > 0 && styles.actionActive}`}
+							>
+								{volume == 0 ? (
+									<Icon name={VolumeMuteRegular} size={16} />
+								) : volume >= 0.22 ? (
+									<Icon name={VolumeRegular} size={16} />
+								) : (
+									<Icon name={VolumeLowRegular} size={16} />
+								)}
+							</SakuraButton>
+						</SakuraMenu>
+					) : (
+						<>
+							<SakuraButton
+								elem='button'
+								identify={`${styles.action} ${styles.volumeButton} ${volume > 0 && styles.actionActive}`}
+								onClick={() => {
+									if (volume == 0) {
+										setVolume(volumeBeforeMuting);
+									} else {
+										setVolumeBeforeMuting(volume);
+										setVolume(0);
+									}
+								}}
+							>
+								{volume == 0 ? (
+									<Icon name={VolumeMuteRegular} size={16} />
+								) : volume >= 0.22 ? (
+									<Icon name={VolumeRegular} size={16} />
+								) : (
+									<Icon name={VolumeLowRegular} size={16} />
+								)}
+							</SakuraButton>
+							{volumeControl}
+						</>
+					)}
 				</div>
 				{!fullscreen && (
 					<SakuraTooltip content='Fullscreen'>
@@ -412,7 +459,7 @@ export function PlaybackSongPreview({
 				].join(' ')}
 			>
 				<SakuraImage
-					type='track'
+					type='album'
 					identify={[
 						styles.art,
 						fullscreen && styles.fullscreenArt,

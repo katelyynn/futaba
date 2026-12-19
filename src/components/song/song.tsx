@@ -49,6 +49,7 @@ import {
 	More1Regular,
 	Star2Regular,
 } from '@mingcute/react/core-regular';
+import { ALBUM_ICON, ARTIST_ICON } from '@/types/icon';
 
 export function SakuraSongList({ children }: { children: React.ReactNode }) {
 	return <div className={styles.list}>{children}</div>;
@@ -231,7 +232,7 @@ export function SakuraSong({
 				href={`/album/${song.albumId}`}
 				identifyOwn='menu'
 			>
-				<Icon name={AlbumRegular} size={14} />
+				<Icon name={ALBUM_ICON} size={14} />
 				Go to album
 			</SakuraButton>
 			<SakuraButton
@@ -239,7 +240,7 @@ export function SakuraSong({
 				href={`/artist/${song.artistId}`}
 				identifyOwn='menu'
 			>
-				<Icon name={Star2Regular} size={14} />
+				<Icon name={ARTIST_ICON} size={14} />
 				Go to artist
 			</SakuraButton>
 		</>

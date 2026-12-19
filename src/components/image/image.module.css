@@ -105,3 +105,17 @@
 
 	border-radius: 1px;
 }
+
+.placeholder {
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	color: oklch(var(--c3));
+
+	--icon-size: 60%;
+}

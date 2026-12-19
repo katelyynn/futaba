@@ -30,6 +30,7 @@ import {
 	PlayFilled,
 } from '@mingcute/react/core-filled';
 import { Icon } from '@/components/icon/icon.tsx';
+import { SONG_ICON } from '@/types/icon.tsx';
 
 interface SakuraAlbumProps {
 	album: album;
@@ -192,7 +193,7 @@ export function SakuraAlbum({
 					{!album.date &&
 					!(sort == 'recently_added' || sort == 'importedAt') ? (
 						<SakuraMeta name='Song count'>
-							<Icon name={Music2Filled} size={META_ICON_SIZE} />
+							<Icon name={SONG_ICON} size={META_ICON_SIZE} />
 							{album.songs} song{album.songs > 1 && 's'}
 						</SakuraMeta>
 					) : (
