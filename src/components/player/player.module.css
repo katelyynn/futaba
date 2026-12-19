@@ -20,12 +20,12 @@
 		gap: 20px;
 		margin: unset;
 		background: oklch(var(--b5) / var(--blur-opacity));
-		backdrop-filter: blur(10px) saturate(130%);
+		backdrop-filter: blur(3px) saturate(130%) contrast(150%);
 		box-shadow:
 			inset 0 0 0 1px var(--card-border-base),
 			var(--menu-shadow);
 
-		border-radius: 50px;
+		border-radius: var(--radius-l);
 
 		width: 100%;
 		min-width: 500px;
@@ -56,6 +56,8 @@
 	animation: song 0.5s var(--trans-function-ani);
 
 	width: 100%;
+
+	margin-bottom: 6px;
 }
 
 .content {

@@ -436,8 +436,8 @@ body {
 		--blur-opacity: 94%;
 	}
 
-	--player-top: 10px;
-	--player-side: 20px;
+	--player-top: 8px;
+	--player-side: 12px;
 	--player-inner: 38px;
 }
 

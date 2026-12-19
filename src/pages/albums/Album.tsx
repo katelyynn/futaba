@@ -111,6 +111,7 @@ export default function Album() {
 								([disc, songs]) => (
 									<SakuraDisc
 										number={Number(disc)}
+										label={dataV2.discs[Number(disc)]}
 										key={disc}
 									>
 										<SortableContext

@@ -256,10 +256,14 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+	color: oklch(var(--c2) / 80%);
 
 	& + .disc {
 		margin-top: var(--pad);
 	}
+}
+.discHeader {
+	font-weight: var(--font-weight);
 }
 
 .comment {

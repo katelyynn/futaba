@@ -118,14 +118,17 @@ export function SakuraSongList({
 
 interface SakuraDiscProps {
 	number: number;
-	children: React.ReactNode;
+	label?: string;
+	children: ReactNode;
 }
 
-export function SakuraDisc({ number, children }: SakuraDiscProps) {
+export function SakuraDisc({ number, label, children }: SakuraDiscProps) {
 	return (
 		<div className={styles.disc}>
-			{number > 1 && (
-				<strong className={styles.discHeader}>Disc {number}</strong>
+			{(number > 1 || label) && (
+				<strong className={styles.discHeader}>
+					{!label ? `Disc ${number}` : label}
+				</strong>
 			)}
 			{children}
 		</div>

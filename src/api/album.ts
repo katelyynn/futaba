@@ -90,6 +90,7 @@ export interface AlbumV2 {
 	artists: { id: string; name: string; missing: boolean }[];
 	type: string;
 	songs: number;
+	discs: Record<number, string>;
 	played?: string;
 	plays?: number;
 	created: string;
@@ -124,6 +125,7 @@ export async function getAlbumV2(
 		artists,
 		type: data.mbzAlbumType || 'album',
 		songs: data.songCount,
+		discs: data.discs,
 		played: data.playDate,
 		plays: data.playCount,
 		created: data.createdAt,
