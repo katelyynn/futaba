@@ -144,37 +144,6 @@ export function TopNav({ minimal }: TopNavProps) {
 					</div>
 				)}
 			</div>
-			{!minimal && (
-				<div className={styles.searchHolder}>
-					<SakuraInput
-						ref={search}
-						className={styles.search}
-						placeholder='Search'
-						onEnter={(val: string) => {
-							navigate(
-								`/search?query=${encodeURIComponent(val)}`,
-							);
-						}}
-					/>
-					<SakuraButton
-						elem='button'
-						identify={styles.searchBtn}
-						onClick={() => {
-							if (!search.current) return;
-							navigate(
-								`/search?query=${encodeURIComponent(search.current.value)}`,
-							);
-							search.current.focus();
-						}}
-					>
-						<Icon
-							name={SearchRegular}
-							size={14}
-							className={styles.searchIcon}
-						/>
-					</SakuraButton>
-				</div>
-			)}
 			<div className={[styles.controls, styles.controlHolder].join(' ')}>
 				{!minimal && (
 					<>

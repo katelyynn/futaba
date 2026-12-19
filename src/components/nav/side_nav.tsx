@@ -28,6 +28,7 @@ import {
 	HistoryRegular,
 	Home4Regular,
 	Pin2Regular,
+	SearchRegular,
 	UpRegular,
 } from '@mingcute/react/core-regular';
 import {
@@ -35,6 +36,7 @@ import {
 	HeartFilled,
 	Home4Filled,
 	Playlist2Filled,
+	SearchFilled,
 } from '@mingcute/react/core-filled';
 import { useSettings } from '@/api/settings';
 import { Icon } from '@/components/icon/icon.tsx';
@@ -49,6 +51,7 @@ export function SideNav() {
 		path.startsWith('/albums') ||
 		path.startsWith('/artists') ||
 		path.startsWith('/songs');
+	const isSearch = path.startsWith('/search');
 
 	const collapsed = useSettings((s) => s.collapseNav);
 
@@ -83,6 +86,31 @@ export function SideNav() {
 							/>
 						)}
 						Home
+					</SakuraButton>
+					<SakuraButton
+						elem='link'
+						href='/search'
+						className={styles.tab}
+						identifyOwn='tab'
+						primary={isSearch}
+					>
+						{isSearch ? (
+							<Icon
+								name={SearchFilled}
+								className={[
+									styles.icon,
+									styles.selectedIcon,
+								].join(' ')}
+								size={16}
+							/>
+						) : (
+							<Icon
+								name={SearchRegular}
+								className={[styles.icon].join(' ')}
+								size={16}
+							/>
+						)}
+						Search
 					</SakuraButton>
 					<SakuraButton
 						elem='link'

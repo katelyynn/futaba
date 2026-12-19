@@ -5,47 +5,102 @@ import { useSearch } from '@/hook/search.ts';
 import { useSession } from '@/session.tsx';
 import { SakuraGroup, SakuraGroupList } from '@/components/group/group.tsx';
 import { SakuraSong, SakuraSongList } from '@/components/song/song.tsx';
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { SakuraInput } from '@/components/input/input';
+import styles from './Search.module.css';
+import { SakuraButton } from '@/components/button/button';
+import { Icon } from '@/components/icon/icon.tsx';
+import { SearchRegular } from '@mingcute/react/core-regular';
+import { useRef } from 'react';
 
 export default function Search() {
-  const [ searchParams ] = useSearchParams();
+	const [searchParams] = useSearchParams();
 
-  const query = searchParams.get("query") || "";
+	const navigate = useNavigate();
 
-  const { session } = useSession();
+	const search = useRef<HTMLInputElement>(null);
 
-  const { data, isLoading, error } = useSearch(session, query);
+	const query = searchParams.get('query') || '';
 
-  if (isLoading) return <div>loading</div>;
-  if (error || !data) return <ErrorHandler error={error || 'unknown'} />
+	const { session } = useSession();
 
-  console.log('search data', data);
+	const { data, isLoading, error } = useSearch(session, query);
 
-  return (
-    <>
-      <SakuraGroupList>
-        <SakuraGroup name="Artists">
-          <SakuraArtistList>
-            {data.artists.map(artist => (
-              <SakuraArtist artist={artist} key={artist.id} />
-            ))}
-          </SakuraArtistList>
-        </SakuraGroup>
-        <SakuraGroup name="Albums">
-          <SakuraAlbumList>
-            {data.albums.map(album => (
-              <SakuraAlbum album={album} key={album.id} showArtist />
-            ))}
-          </SakuraAlbumList>
-        </SakuraGroup>
-        <SakuraGroup name="Songs">
-          <SakuraSongList>
-            {data.songs.map(song => (
-              <SakuraSong song={song} key={song.id} showArt hideIndex />
-            ))}
-          </SakuraSongList>
-        </SakuraGroup>
-      </SakuraGroupList>
-    </>
-  )
+	if (isLoading) return <div>loading</div>;
+	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
+
+	console.log('search data', data);
+
+	return (
+		<>
+			<div className={styles.searchHolder}>
+				<SakuraInput
+					ref={search}
+					className={styles.search}
+					placeholder='Search'
+					onEnter={(val: string) => {
+						navigate(`/search?query=${encodeURIComponent(val)}`);
+					}}
+				/>
+				<SakuraButton
+					elem='button'
+					identify={styles.searchBtn}
+					onClick={() => {
+						if (!search.current) return;
+						navigate(
+							`/search?query=${encodeURIComponent(search.current.value)}`,
+						);
+						search.current.focus();
+					}}
+				>
+					<Icon
+						name={SearchRegular}
+						size={14}
+						className={styles.searchIcon}
+					/>
+				</SakuraButton>
+			</div>
+			{query != '' ? (
+				<>
+					<SakuraGroupList>
+						<SakuraGroup name='Artists'>
+							<SakuraArtistList>
+								{data.artists.map((artist) => (
+									<SakuraArtist
+										artist={artist}
+										key={artist.id}
+									/>
+								))}
+							</SakuraArtistList>
+						</SakuraGroup>
+						<SakuraGroup name='Albums'>
+							<SakuraAlbumList>
+								{data.albums.map((album) => (
+									<SakuraAlbum
+										album={album}
+										key={album.id}
+										showArtist
+									/>
+								))}
+							</SakuraAlbumList>
+						</SakuraGroup>
+						<SakuraGroup name='Songs'>
+							<SakuraSongList>
+								{data.songs.map((song) => (
+									<SakuraSong
+										song={song}
+										key={song.id}
+										showArt
+										hideIndex
+									/>
+								))}
+							</SakuraSongList>
+						</SakuraGroup>
+					</SakuraGroupList>
+				</>
+			) : (
+				<p>Enter a search to start</p>
+			)}
+		</>
+	);
 }
