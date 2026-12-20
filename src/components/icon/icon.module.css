@@ -1,6 +1,7 @@
 .icon {
 	width: var(--icon-size, var(--default-icon-size));
 	height: var(--icon-size, var(--default-icon-size));
+	color: var(--icon-colour, inherit);
 }
 
 path {

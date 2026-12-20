@@ -4,6 +4,16 @@ import { AlbumsList } from './albums.tsx';
 import styles from './Home.module.css';
 import { useSession } from '@/session.tsx';
 import { SearchHolder } from '../search/Search.tsx';
+import { Icon } from '@/components/icon/icon.tsx';
+import {
+	CalendarRegular,
+	FolderRegular,
+	HistoryRegular,
+} from '@mingcute/react/core-regular';
+import {
+	HardDriveDownloadFilled,
+	PlayCircleFilled,
+} from '@mingcute/react/core-filled';
 
 export default function Home() {
 	const hour = DateTime.local().hour;
@@ -37,30 +47,38 @@ export default function Home() {
 			</section>
 			<SakuraGroupList>
 				<SakuraGroup
+					icon={<Icon name={HistoryRegular} />}
 					name='Jump back in'
 					description='Your recent listens'
 				>
 					<AlbumsList order='DESC' sort='play_date' />
 				</SakuraGroup>
 				<SakuraGroup
+					icon={<Icon name={CalendarRegular} />}
 					name='Recently released'
 					description={"Catch up on what's new"}
 				>
 					<AlbumsList order='DESC' sort='date' />
 				</SakuraGroup>
 				<SakuraGroup
+					icon={<Icon name={HardDriveDownloadFilled} />}
 					name='Recently added'
 					description='Releases most recently imported'
 				>
 					<AlbumsList order='DESC' sort='recently_added' />
 				</SakuraGroup>
 				<SakuraGroup
+					icon={<Icon name={FolderRegular} />}
 					name='Explore your library'
 					description='A purely random selection for you'
 				>
 					<AlbumsList order='ASC' sort='random' />
 				</SakuraGroup>
-				<SakuraGroup name='Most played' description='Your favourites'>
+				<SakuraGroup
+					icon={<Icon name={PlayCircleFilled} />}
+					name='Most played'
+					description='Your favourites'
+				>
 					<AlbumsList order='DESC' sort='play_count' />
 				</SakuraGroup>
 			</SakuraGroupList>
