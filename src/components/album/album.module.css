@@ -69,6 +69,12 @@
 	animation-delay: var(--delay, 0s);
 	animation-fill-mode: backwards;
 }
+.link {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	z-index: 10;
+}
 
 @keyframes show {
 	from {
@@ -162,7 +168,26 @@
 	.meta {
 		color: oklch(var(--col) / 80%);
 	}
+
+	position: relative;
 }
+
+.imageCover {
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: inherit;
+
+	background-color: color-mix(
+		in oklch,
+		oklch(var(--b5) / 60%),
+		oklch(var(--k4) / 60%)
+	);
+}
+
 .collapsedSide {
 	gap: 0;
 
@@ -215,7 +240,7 @@
 }
 
 .loved {
-	color: oklch(var(--l3-c));
+	--icon-colour: oklch(var(--l3-c));
 }
 
 .scrollerOverlay {

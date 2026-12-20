@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, type ReactNode } from 'react';
 import styles from './image.module.css';
 import { SakuraDialog } from '@/components/dialog/dialog.tsx';
 import { Icon } from '@/components/icon/icon.tsx';
@@ -7,24 +7,28 @@ import { Question2Regular } from '@mingcute/react/core-regular';
 
 interface SakuraImageProps {
 	url?: string;
+	size?: number;
 	type?: 'artist' | 'album' | 'song' | 'user' | 'other' | 'playlist';
 	identify?: string;
 	reflect?: boolean;
 	expand?: boolean;
 	explicit?: boolean;
 	small?: boolean;
+	children?: ReactNode;
 }
 
 export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 	(
 		{
 			url,
+			size = 500,
 			type = 'other',
 			identify,
 			reflect,
 			expand = false,
 			explicit,
 			small,
+			children,
 		},
 		ref,
 	) => {
@@ -46,7 +50,7 @@ export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 			<div ref={ref} className={[styles.image, identify].join(' ')}>
 				{url ? (
 					<img
-						src={`${url}&size=500`}
+						src={`${url}&size=${size}`}
 						alt='something'
 						loading='lazy'
 						crossOrigin='anonymous'
@@ -66,11 +70,12 @@ export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 						E
 					</span>
 				)}
+				{children}
 				{reflect && (
 					<div className={styles.reflect}>
 						<img
 							className={styles.reflection}
-							src={`${url}&size=500`}
+							src={`${url}&size=${size}`}
 							alt='something'
 							loading='lazy'
 							crossOrigin='anonymous'

@@ -19,6 +19,7 @@ import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { SakuraArtists } from '@/components/artists/artists.tsx';
 import {
 	CalendarRegular,
+	HistoryRegular,
 	LeftRegular,
 	RightRegular,
 } from '@mingcute/react/core-regular';
@@ -132,6 +133,7 @@ export function SakuraAlbum({
 		>
 			<SakuraImage
 				url={album.art}
+				size={300}
 				type='album'
 				identify={`${styles.art} colourful`}
 				explicit={album.explicit}
@@ -327,8 +329,7 @@ export function SakuraAlbumSide({
 	const path = useLocation().pathname;
 
 	return (
-		<Link
-			to={`/album/${album.id}`}
+		<div
 			className={`${styles.albumSide} ${path.startsWith(`/album/${album.id}`) && styles.primary} ${collapsed && styles.collapsedSide}`}
 		>
 			<SakuraImage
@@ -337,12 +338,30 @@ export function SakuraAlbumSide({
 				identify={styles.art}
 				explicit={album.explicit}
 				small
-			/>
+			>
+				{currentSong && currentSong.albumId == album.id && (
+					<span className={styles.imageCover}>
+						{nowPlaying ? (
+							<Icon
+								name={PauseFilled}
+								size={16}
+								className={`${styles.activeIndicator} ${styles.activeIndicatorPlaying}`}
+							/>
+						) : (
+							<Icon
+								name={PlayFilled}
+								size={16}
+								className={styles.activeIndicator}
+							/>
+						)}
+					</span>
+				)}
+			</SakuraImage>
 			<div className={[styles.info, styles.infoSide].join(' ')}>
 				<strong className={styles.name}>{album.name}</strong>
 				<SakuraMetaList>
 					{album.starred && (
-						<SakuraMeta name='Loved'>
+						<SakuraMeta loved name='Loved'>
 							<Icon
 								name={HeartFilled}
 								className={styles.loved}
@@ -352,35 +371,16 @@ export function SakuraAlbumSide({
 					)}
 					{album.played && (
 						<SakuraMeta name='Last listened'>
-							<Icon
-								name={PlayCircleFilled}
-								size={META_ICON_SIZE}
-							/>
+							<Icon name={HistoryRegular} size={META_ICON_SIZE} />
 							{DateTime.fromISO(album.played).toRelative({
-								style: 'short',
+								style: 'narrow',
 							})}
 						</SakuraMeta>
 					)}
 				</SakuraMetaList>
 			</div>
-			{currentSong && currentSong.albumId == album.id ? (
-				nowPlaying ? (
-					<Icon
-						name={PauseFilled}
-						size={16}
-						className={`${styles.activeIndicator} ${styles.activeIndicatorPlaying}`}
-					/>
-				) : (
-					<Icon
-						name={PlayFilled}
-						size={16}
-						className={styles.activeIndicator}
-					/>
-				)
-			) : (
-				<></>
-			)}
-		</Link>
+			<Link className={styles.link} to={`/album/${album.id}`} />
+		</div>
 	);
 }
 

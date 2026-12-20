@@ -7,18 +7,36 @@ export const META_ICON_SIZE_BIG = 16;
 
 interface SakuraMetaProps {
 	name: string;
+	loved?: boolean;
 	small?: boolean;
 	children: React.ReactNode;
 }
 
-export function SakuraMeta({ name, small = true, children }: SakuraMetaProps) {
+export function SakuraMeta({
+	name,
+	loved,
+	small = true,
+	children,
+}: SakuraMetaProps) {
 	if (!small) {
-		return <div className={`${styles.meta}`}>{children}</div>;
+		return (
+			<div className={[styles.meta, loved && styles.loved].join(' ')}>
+				{children}
+			</div>
+		);
 	}
 
 	return (
 		<SakuraTooltip content={name}>
-			<div className={`${styles.meta} ${styles.small}`}>{children}</div>
+			<div
+				className={[
+					styles.meta,
+					styles.small,
+					loved && styles.loved,
+				].join(' ')}
+			>
+				{children}
+			</div>
 		</SakuraTooltip>
 	);
 }

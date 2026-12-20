@@ -482,6 +482,7 @@ export function PlaybackSongPreview({
 		>
 			<SakuraImage
 				url={currentSong.art}
+				size={fullscreen ? 1000 : 150}
 				identify={[styles.art, fullscreen && styles.fullscreenArt].join(
 					' ',
 				)}

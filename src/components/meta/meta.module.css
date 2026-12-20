@@ -16,6 +16,10 @@
 	}
 }
 
+.loved {
+	margin-right: -4px !important;
+}
+
 .label {
 	flex: 1;
 	color: oklch(var(--c2));
