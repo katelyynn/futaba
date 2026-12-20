@@ -16,10 +16,6 @@ import { useRef } from 'react';
 export default function Search() {
 	const [searchParams] = useSearchParams();
 
-	const navigate = useNavigate();
-
-	const search = useRef<HTMLInputElement>(null);
-
 	const query = searchParams.get('query') || '';
 
 	const { session } = useSession();
@@ -33,35 +29,7 @@ export default function Search() {
 
 	return (
 		<>
-			<div className={styles.searchHolder}>
-				<SakuraInput
-					ref={search}
-					defaultValue={query}
-					className={styles.search}
-					placeholder='Search'
-					onEnter={(val: string) => {
-						navigate(`/search?query=${encodeURIComponent(val)}`);
-					}}
-					autoFocus
-				/>
-				<SakuraButton
-					elem='button'
-					identify={styles.searchBtn}
-					onClick={() => {
-						if (!search.current) return;
-						navigate(
-							`/search?query=${encodeURIComponent(search.current.value)}`,
-						);
-						search.current.focus();
-					}}
-				>
-					<Icon
-						name={SearchRegular}
-						size={14}
-						className={styles.searchIcon}
-					/>
-				</SakuraButton>
-			</div>
+			<SearchHolder query={query} />
 			{query != '' ? (
 				<>
 					<SakuraGroupList>
@@ -104,5 +72,43 @@ export default function Search() {
 				<p>Enter a search to start</p>
 			)}
 		</>
+	);
+}
+
+export function SearchHolder({ query }: { query?: string }) {
+	const navigate = useNavigate();
+
+	const search = useRef<HTMLInputElement>(null);
+
+	return (
+		<div className={styles.searchHolder}>
+			<SakuraInput
+				ref={search}
+				defaultValue={query}
+				className={styles.search}
+				placeholder='Search'
+				onEnter={(val: string) => {
+					navigate(`/search?query=${encodeURIComponent(val)}`);
+				}}
+				autoFocus
+			/>
+			<SakuraButton
+				elem='button'
+				identify={styles.searchBtn}
+				onClick={() => {
+					if (!search.current) return;
+					navigate(
+						`/search?query=${encodeURIComponent(search.current.value)}`,
+					);
+					search.current.focus();
+				}}
+			>
+				<Icon
+					name={SearchRegular}
+					size={14}
+					className={styles.searchIcon}
+				/>
+			</SakuraButton>
+		</div>
 	);
 }

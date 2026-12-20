@@ -1,0 +1,46 @@
+.welcome {
+	padding: var(--card-padding);
+	margin: calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)) 0;
+
+	height: 200px;
+
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	position: relative;
+
+	&:before {
+		content: '';
+		position: absolute;
+		inset: 0 0 -200px 0;
+		pointer-events: none;
+		z-index: 0;
+
+		background: linear-gradient(
+			180deg,
+			oklch(var(--k4) / 30%),
+			transparent
+		);
+	}
+}
+
+.username {
+	color: oklch(var(--l3-c));
+}
+
+.good {
+	font-weight: var(--font-weight-bold);
+
+	z-index: 1;
+}
+
+.back {
+	font-size: 16px;
+	line-height: 20px;
+	font-weight: var(--font-weight);
+
+	margin-top: 10px;
+	margin-bottom: 20px;
+}

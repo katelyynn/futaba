@@ -1,7 +1,6 @@
 .searchHolder {
 	display: flex;
 	justify-content: center;
-	flex: 1;
 }
 
 .searchBtn {
@@ -20,5 +19,5 @@
 }
 
 .search {
-	width: 400px;
+	width: 300px;
 }

@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Home from '@/pages/Home.tsx';
+import Home from '@/pages/home/Home';
 import { useEffect } from 'react';
 import { TopNav } from '@/components/nav/top_nav.tsx';
 import { Draggable } from '@/components/drag/drag.tsx';
