@@ -31,7 +31,9 @@ export default function Home() {
 				<h2 className={styles.back}>
 					Welcome back, any songs stuck in your head?
 				</h2>
-				<SearchHolder />
+				<div className={styles.search}>
+					<SearchHolder />
+				</div>
 			</section>
 			<SakuraGroupList>
 				<SakuraGroup

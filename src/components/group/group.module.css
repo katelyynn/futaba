@@ -16,13 +16,19 @@
 
 .label {
 	margin-bottom: 15px;
-	font-size: 16px;
-	line-height: 20px;
+	font-size: 18px;
+	line-height: 22px;
 	font-weight: var(--font-weight-medium);
 	color: oklch(var(--c1));
+
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+	--icon-size: 16px;
 }
 .description {
-	margin-top: -13px;
+	margin-top: -11px;
 	margin-bottom: 15px;
 
 	font-size: 13px;

@@ -1,18 +1,27 @@
-import React from 'react';
+import { type ReactNode } from 'react';
 import styles from './group.module.css';
 import { releaseType } from '@/tools/type.ts';
 
 interface SakuraGroupProps {
+	icon?: ReactNode;
 	name?: string;
 	description?: string;
-	children: React.ReactNode;
+	children: ReactNode;
 }
 
-export function SakuraGroup({ name, description, children }: SakuraGroupProps) {
+export function SakuraGroup({
+	icon,
+	name,
+	description,
+	children,
+}: SakuraGroupProps) {
 	return (
 		<div className={styles.group}>
 			{name && (
-				<label className={styles.label}>{releaseType(name)}</label>
+				<label className={styles.label}>
+					{icon}
+					{releaseType(name)}
+				</label>
 			)}
 			{description && <p className={styles.description}>{description}</p>}
 			{children}
@@ -20,6 +29,6 @@ export function SakuraGroup({ name, description, children }: SakuraGroupProps) {
 	);
 }
 
-export function SakuraGroupList({ children }: { children: React.ReactNode }) {
+export function SakuraGroupList({ children }: { children: ReactNode }) {
 	return <div className={styles.list}>{children}</div>;
 }

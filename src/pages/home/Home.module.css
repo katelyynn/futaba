@@ -18,11 +18,24 @@
 		pointer-events: none;
 		z-index: 0;
 
-		background: linear-gradient(
-			180deg,
+		background: radial-gradient(
+			at center top,
 			oklch(var(--k4) / 30%),
-			transparent
+			transparent 70%
 		);
+
+		animation: bg 8s var(--trans-function) infinite;
+	}
+}
+
+@keyframes bg {
+	from,
+	to {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.55;
 	}
 }
 
@@ -43,4 +56,10 @@
 
 	margin-top: 10px;
 	margin-bottom: 20px;
+
+	z-index: 1;
+}
+
+.search {
+	z-index: 1;
 }
