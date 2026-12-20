@@ -11,7 +11,7 @@ import {
 	MinimizeRegular,
 } from '@mingcute/react/core-regular';
 
-type IconProps = {
+export type IconProps = {
 	name: ForwardRefExoticComponent<
 		MingCuteIconProps & React.RefAttributes<SVGSVGElement>
 	>;
@@ -26,13 +26,13 @@ export function Icon({
 	...props
 }: IconProps) {
 	let style = {
-		color: ''
+		color: '',
 	} as CSSProperties;
 
 	if (size) {
 		style = {
 			...style,
-			'--icon-size': `${size}px`
+			'--icon-size': `${size}px`,
 		} as CSSProperties;
 	}
 

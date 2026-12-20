@@ -1,29 +1,143 @@
 .nav {
-  display: flex;
-  margin-bottom: var(--pad);
+	display: flex;
+	margin-bottom: var(--pad);
 
-  &.center {
-    justify-content: center;
-  }
+	&.center {
+		justify-content: center;
+	}
 }
 
 .list {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
+	display: flex;
+	justify-content: center;
+	gap: 6px;
 }
 
 .top {
-  display: flex;
-  margin-bottom: var(--pad);
+	display: flex;
+	margin-bottom: var(--pad);
 }
 
 .item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 }
 .label {
-  font-size: 13px;
-  color: oklch(var(--c3));
+	font-size: 13px;
+	color: oklch(var(--c3));
+}
+
+.tabs-container {
+	display: flex;
+	position: relative;
+	margin-bottom: var(--card-padding);
+	margin-top: -10px;
+}
+
+.tabs {
+	display: flex;
+	gap: 20px;
+
+	border-bottom: 1px solid var(--separator-base);
+
+	width: 100%;
+}
+
+.tabs-item {
+	padding: 10px 0;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	--icon-size: 16px;
+
+	color: oklch(var(--c2));
+
+	transition-property: color, scale;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+
+	&:active {
+		scale: 0.98;
+	}
+
+	text-decoration: none !important;
+}
+
+.tabs-underline {
+	position: absolute;
+	height: 2px;
+	bottom: 0;
+
+	background-color: oklch(var(--h3));
+	border-radius: var(--radius-s);
+
+	left: 0;
+	width: 0;
+
+	transition-property: left, width;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+}
+
+.buttons-container {
+	display: flex;
+	position: relative;
+	margin-bottom: 10px;
+
+	width: fit-content;
+
+	--padding: 4px;
+	padding: var(--padding);
+	box-shadow: inset 0 0 0 1px var(--separator-base);
+	border-radius: calc(var(--radius-s) + var(--padding));
+}
+
+.buttons {
+	display: flex;
+	gap: var(--padding);
+
+	z-index: 2;
+}
+
+.buttons-item {
+	padding: var(--button-verts) var(--button-sides);
+
+	color: oklch(var(--c2));
+
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	--icon-size: 14px;
+}
+
+.buttons-underline {
+	position: absolute;
+	top: var(--padding);
+	bottom: var(--padding);
+
+	background-color: oklch(var(--k4) / 20%);
+	border-radius: var(--radius-s);
+
+	left: 0;
+	width: 0;
+
+	transition-property: left, width;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+
+	z-index: 0;
+}
+
+.active {
+	color: oklch(var(--l3-c));
+	font-weight: var(--font-weight-m);
+
+	--tab-icon: block;
+}
+
+.icon {
+	display: var(--tab-icon, block);
 }
