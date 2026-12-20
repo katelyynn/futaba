@@ -4,15 +4,17 @@ import { releaseType } from '@/tools/type.ts';
 
 interface SakuraGroupProps {
 	name?: string;
+	description?: string;
 	children: React.ReactNode;
 }
 
-export function SakuraGroup({ name, children }: SakuraGroupProps) {
+export function SakuraGroup({ name, description, children }: SakuraGroupProps) {
 	return (
 		<div className={styles.group}>
 			{name && (
 				<label className={styles.label}>{releaseType(name)}</label>
 			)}
+			{description && <p className={styles.description}>{description}</p>}
 			{children}
 		</div>
 	);

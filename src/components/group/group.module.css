@@ -1,23 +1,29 @@
 .group {
-  display: flex;
-  flex-direction: column;
+	display: flex;
+	flex-direction: column;
 
-  padding: 0 var(--pad);
-  margin: 0 calc(-1 * var(--pad));
+	padding: 0 var(--pad);
+	margin: 0 calc(-1 * var(--pad));
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
 
-  position: relative;
+	position: relative;
 }
 
 .label {
-  margin-bottom: 10px;
-  font-size: 16px;
-  line-height: 20px;
-  font-weight: var(--font-weight-medium);
-  color: oklch(var(--c1));
+	margin-bottom: 15px;
+	font-size: 16px;
+	line-height: 20px;
+	font-weight: var(--font-weight-medium);
+	color: oklch(var(--c1));
+}
+.description {
+	margin-top: -13px;
+	margin-bottom: 15px;
+
+	font-size: 13px;
 }

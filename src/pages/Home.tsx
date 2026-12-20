@@ -5,20 +5,32 @@ export default function Home() {
 	return (
 		<>
 			<SakuraGroupList>
-				<SakuraGroup name="Jump back in">
-					<AlbumsList order="DESC" sort="play_date" />
+				<SakuraGroup
+					name='Jump back in'
+					description='Your recent listens'
+				>
+					<AlbumsList order='DESC' sort='play_date' />
 				</SakuraGroup>
-				<SakuraGroup name="Recently released">
-					<AlbumsList order="DESC" sort="date" />
+				<SakuraGroup
+					name='Recently released'
+					description={"Catch up on what's new"}
+				>
+					<AlbumsList order='DESC' sort='date' />
 				</SakuraGroup>
-				<SakuraGroup name="Recently added">
-					<AlbumsList order="DESC" sort="recently_added" />
+				<SakuraGroup
+					name='Recently added'
+					description='Releases most recently imported'
+				>
+					<AlbumsList order='DESC' sort='recently_added' />
 				</SakuraGroup>
-				<SakuraGroup name="Explore your library">
-					<AlbumsList order="ASC" sort="random" />
+				<SakuraGroup
+					name='Explore your library'
+					description='A purely random selection for you'
+				>
+					<AlbumsList order='ASC' sort='random' />
 				</SakuraGroup>
-				<SakuraGroup name="Most played">
-					<AlbumsList order="DESC" sort="play_count" />
+				<SakuraGroup name='Most played' description='Your favourites'>
+					<AlbumsList order='DESC' sort='play_count' />
 				</SakuraGroup>
 			</SakuraGroupList>
 		</>
