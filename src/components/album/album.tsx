@@ -32,6 +32,7 @@ import {
 } from '@mingcute/react/core-filled';
 import { Icon } from '@/components/icon/icon.tsx';
 import { SONG_ICON } from '@/types/icon.tsx';
+import { getColour } from '../colour/colour.ts';
 
 interface SakuraAlbumProps {
 	album: album;
@@ -64,18 +65,14 @@ export function SakuraAlbum({
 
 		const run = async () => {
 			try {
-				const fac = new FastAverageColor();
-
 				const image = artworkRef.current?.querySelector('img');
 				if (!image) return;
 
-				const values = await fac.getColorAsync(image, {
-					crossOrigin: 'anonymous',
-				});
+				const val = await getColour(image);
+
+				const { h, s, l } = convertColour(val);
 
 				if (cancelled) return;
-
-				const { h, s, l } = convertColour(values.value);
 
 				setColour({ h, s, l });
 			} catch (e) {
@@ -127,7 +124,7 @@ export function SakuraAlbum({
 	return (
 		<Link
 			to={`/album/${album.id}`}
-			className={`${styles.album} ${visible && styles.visible}`}
+			className={`${styles.album}`}
 			ref={ref}
 			style={{ '--delay': index * 0.02 + 's' } as React.CSSProperties}
 		>

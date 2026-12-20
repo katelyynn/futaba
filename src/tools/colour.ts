@@ -1,7 +1,8 @@
-import { oklch } from "culori";
+import { oklch } from 'culori';
+import type { FastAverageColorRgba } from 'fast-average-color';
 
 export function rgbToOklch(r: number, g: number, b: number) {
-	const result = oklch({ mode: "rgb", r: r / 255, g: g / 255, b: b / 255 });
+	const result = oklch({ mode: 'rgb', r: r / 255, g: g / 255, b: b / 255 });
 
 	const L = result.l ?? 0;
 	const c = result.c ?? 0;
@@ -29,7 +30,7 @@ export function roundTwo(num: number) {
 	return Math.round((num + Number.EPSILON) * 100) / 100;
 }
 
-export function convertColour(values: [number, number, number]) {
+export function convertColour(values: FastAverageColorRgba) {
 	const [r, g, b] = values;
 
 	const converted = rgbToOklch(r, g, b);

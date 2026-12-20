@@ -48,10 +48,6 @@
 		scale: 0.98;
 	}
 
-	&:not(.visible) {
-		opacity: 0;
-	}
-
 	&:hover {
 		.art {
 			outline-color: oklch(var(--l3-c));
