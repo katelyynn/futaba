@@ -27,11 +27,11 @@ export function SakuraSelect({ value, values, onChange }: SakuraSelectProps) {
 								value={val}
 								className={styles.item}
 							>
-								<Select.ItemIndicator
-									className={styles.itemIcon}
-								>
-									<Icon name={CheckRegular} size={10} />
-								</Select.ItemIndicator>
+								<Icon
+									className={styles.indicator}
+									name={CheckRegular}
+									size={10}
+								/>
 								<Select.ItemText className={styles.itemValue}>
 									{label}
 								</Select.ItemText>

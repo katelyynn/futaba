@@ -129,7 +129,12 @@
 		--bg-hov: oklch(var(--h4) / 30%);
 		--bg-atv: oklch(var(--h4) / 40%);
 		--col: oklch(var(--l3-c));
+		--indicator: 1;
 	}
+}
+
+.indicator {
+	opacity: var(--indicator, 0);
 }
 
 .itemValue {
