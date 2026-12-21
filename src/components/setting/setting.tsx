@@ -5,6 +5,7 @@ import {
 	showTooltipAsHelper,
 } from '@/components/slider/slider.tsx';
 import { SakuraSelect } from '@/components/select/select.tsx';
+import { c } from '@/tools/class';
 
 type settingValue = string | number | boolean;
 
@@ -58,12 +59,12 @@ export function SakuraSetting<T extends settingValue>({
 	if (typeof value == 'boolean') {
 		return (
 			<div
-				className={`${styles.setting} ${styles.settingToggle}`}
+				className={c([styles.setting, styles.settingSwitch])}
 				onClick={() => (onChange as (v: boolean) => void)(!value)}
 			>
 				{settingInfo}
-				<div className={`${styles.toggle} ${value && styles.primary}`}>
-					<div className={styles.toggleDot} />
+				<div className={c([styles.switch, value && styles.primary])}>
+					<div className={styles.switchDot} />
 				</div>
 			</div>
 		);

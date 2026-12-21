@@ -1,97 +1,130 @@
 .group {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
 
-  margin-top: var(--pad);
+	margin-top: var(--pad);
 
-  box-shadow: var(--group-shadow);
-  border-radius: var(--item-med-radius);
-  overflow: hidden;
+	box-shadow: var(--group-shadow);
+	border-radius: var(--item-med-radius);
+	overflow: hidden;
 }
 
 .setting {
-  padding: 10px;
-  margin: -10px;
+	padding: 10px;
+	margin: -10px;
 
-  display: flex;
-  align-items: center;
-  gap: var(--pad);
+	display: flex;
+	align-items: center;
+	gap: var(--pad);
 
-  transition-property: background-color;
-  transition-duration: var(--trans);
-  transition-timing-function: var(--trans-function);
+	transition-property: background-color;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
 }
 
-.settingToggle {
-  &:hover {
-    background-color: var(--setting-hover);
-    transition: none;
-  }
+.settingSwitch {
+	&:hover {
+		background-color: var(--setting-hover);
+		transition: none;
+	}
 }
 
 .settingInfo {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
 }
 
 .name {
-  font-weight: var(--font-weight);
+	font-weight: var(--font-weight);
 }
 .body {
-  font-size: 13px;
-  color: oklch(var(--c3));
+	font-size: 13px;
+	color: oklch(var(--c3));
 }
 
-.toggle {
-  width: 36px;
-  height: 20px;
-  border-radius: 50px;
+.switch {
+	width: var(--toggle-width);
+	height: var(--toggle-height);
+	border-radius: 50px;
 
-  background-color: oklch(var(--b3));
-  box-shadow: var(--normal-shadow), var(--interact-shadow);
+	background-color: transparent;
+	color: oklch(var(--c3));
+	box-shadow: inset 0 0 0 1px var(--card-border-base);
 
-  display: flex;
-  align-items: center;
+	display: flex;
+	align-items: center;
+	position: relative;
 
-  padding: 0 4px;
+	--toggle-width: 32px;
+	--toggle-height: 20px;
+	--dot-size: 14px;
+	--toggle-padding: calc((var(--toggle-height) - var(--dot-size)) / 2);
 
-  transition-property: background-color;
-  transition-duration: var(--trans);
-  transition-timing-function: var(--trans-function);
+	transition-property: color;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
 
-  &.primary {
-    background-color: oklch(var(--h3));
-    box-shadow: var(--primary-shadow), 0 3px 12px oklch(var(--h4) / 32%), var(--interactable-outer);
+	overflow: hidden;
 
-    & > .toggleDot {
-      background-color: oklch(var(--b7));
-      transform: translateX(16px);
-    }
-  }
+	&:before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+
+		transform: scaleX(0);
+		opacity: 0;
+		transform-origin: left;
+		background-color: oklch(var(--h3));
+
+		transition-property: transform, opacity;
+		transition-duration: var(--trans);
+		transition-timing-function: var(--trans-function);
+	}
+
+	&.primary {
+		color: oklch(var(--b7));
+		box-shadow:
+			var(--primary-shadow),
+			0 3px 12px oklch(var(--h4) / 25%),
+			var(--interactable-outer);
+
+		&:before {
+			transform: scaleX(1);
+			opacity: 1;
+		}
+
+		& > .switchDot {
+			left: calc(
+				var(--toggle-width) - var(--dot-size) - var(--toggle-padding)
+			);
+		}
+	}
 }
 
-.toggleDot {
-  width: 12px;
-  height: 12px;
-  display: block;
-  background-color: oklch(var(--c3));
-  border-radius: 50px;
+.switchDot {
+	position: absolute;
+	width: var(--dot-size);
+	height: var(--dot-size);
+	left: var(--toggle-padding);
+	display: block;
+	background: currentColor;
+	border-radius: var(--radius-l);
 
-  transition-property: background-color, transform;
-  transition-duration: var(--trans);
-  transition-timing-function: var(--trans-function);
+	transition-property: background, box-shadow, left;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
 }
 
 .slider {
-  width: 400px;
+	width: 400px;
 }
 
-
 .sliderValue {
-  width: 30px;
-  text-align: right;
-  color: oklch(var(--c3));
+	width: 30px;
+	text-align: right;
+	color: oklch(var(--c3));
 }
