@@ -241,15 +241,15 @@
 
 .scrollerOverlay {
 	position: relative;
-	--b-w: 30px;
+	--b-w: 24px;
 	--w: calc(var(--b-w) + (var(--card-padding) * 2));
 
 	&:before,
 	&:after {
 		content: '';
 		display: block;
-		top: 0;
-		bottom: 0;
+		top: -4px;
+		bottom: -4px;
 		width: var(--w);
 		position: absolute;
 
@@ -264,12 +264,16 @@
 
 	&:before {
 		left: calc(-1 * var(--card-padding));
-		background: linear-gradient(90deg, oklch(var(--b5)), transparent);
+		background: linear-gradient(90deg, oklch(var(--b5) / 80%), transparent);
 	}
 
 	&:after {
 		right: calc(-1 * var(--card-padding));
-		background: linear-gradient(270deg, oklch(var(--b5)), transparent);
+		background: linear-gradient(
+			270deg,
+			oklch(var(--b5) / 80%),
+			transparent
+		);
 	}
 
 	&.leftOverlay {
@@ -312,25 +316,27 @@
 	position: absolute;
 	z-index: 10;
 
-	--bg: transparent !important;
-	--bg-hov: transparent !important;
-	--bg-atv: transparent !important;
+	--bg: oklch(var(--b2) / 60%) !important;
+	--bg-hov: oklch(var(--b2) / 80%) !important;
+	--bg-atv: oklch(var(--b2) / 100%) !important;
 	--shadow: none !important;
 	--col: oklch(var(--c1)) !important;
 
+	backdrop-filter: blur(4px);
+
 	top: 50%;
-	--h: 64px;
+	--h: 34px;
 	margin-top: calc(-1 * (var(--h) / 2));
 
 	width: var(--b-w) !important;
 	height: var(--h) !important;
 
 	&.scrollerButtonLeft {
-		left: calc(-1 * var(--card-padding));
+		left: -10px;
 	}
 
 	&.scrollerButtonRight {
-		right: calc(-1 * var(--card-padding));
+		right: -10px;
 	}
 
 	font-size: 0 !important;
@@ -338,7 +344,7 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 0 !important;
+	padding: 4px 1px !important;
 	gap: 0 !important;
 
 	&[disabled] {
@@ -346,12 +352,9 @@
 		pointer-events: none;
 	}
 
-	transition-duration: 1s !important;
-}
+	--icon-size: 14px;
 
-.scrollerIcon {
-	width: 20px !important;
-	height: 20px !important;
+	transition-duration: 1s !important;
 }
 
 .explicitSmall {

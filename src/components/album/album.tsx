@@ -284,7 +284,7 @@ export function SakuraAlbumListScroller({
 						});
 					}}
 				>
-					<LeftRegular className={styles.scrollerIcon} />
+					<Icon name={LeftRegular} className={styles.scrollerIcon} />
 					Left
 				</SakuraButton>
 			</SakuraTooltip>
@@ -304,7 +304,7 @@ export function SakuraAlbumListScroller({
 						});
 					}}
 				>
-					<RightRegular className={styles.scrollerIcon} />
+					<Icon name={RightRegular} className={styles.scrollerIcon} />
 					Right
 				</SakuraButton>
 			</SakuraTooltip>
