@@ -243,6 +243,7 @@
 	position: relative;
 	--b-w: 24px;
 	--w: calc(var(--b-w) + (var(--card-padding) * 2));
+	pointer-events: none;
 
 	&:before,
 	&:after {
