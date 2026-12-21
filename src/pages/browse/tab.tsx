@@ -9,14 +9,15 @@ export function BrowseTabs() {
 	return (
 		<TabsV2
 			location={path}
+			starting='/browse/'
 			tabs={[
 				{
-					href: '/albums',
+					href: 'albums',
 					icon: [ALBUM_ICON],
 					children: 'Albums',
 				},
 				{
-					href: '/artists',
+					href: 'artists',
 					icon: [ARTIST_ICON],
 					children: 'Artists',
 				},

@@ -3,7 +3,6 @@ import {
 	SakuraSettingGroup,
 } from '@/components/setting/setting.tsx';
 import { useSettings } from '@/api/settings.ts';
-import { SettingsTabs } from './tab.tsx';
 
 export function Appearance() {
 	const {
@@ -21,7 +20,6 @@ export function Appearance() {
 
 	return (
 		<>
-			<SettingsTabs />
 			<SakuraSettingGroup>
 				<SakuraSetting
 					name='Interface theme'

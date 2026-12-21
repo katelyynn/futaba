@@ -15,7 +15,6 @@ export default function Albums() {
 
 	return (
 		<>
-			<BrowseTabs />
 			<SakuraTop>
 				<SakuraTopItem label='Sort by'>
 					<SakuraSelect

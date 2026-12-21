@@ -47,10 +47,7 @@ export function SideNav() {
 
 	if (!session) return <></>;
 
-	const isBrowse =
-		path.startsWith('/albums') ||
-		path.startsWith('/artists') ||
-		path.startsWith('/songs');
+	const isBrowse = path.startsWith('/browse');
 	const isSearch = path.startsWith('/search');
 
 	const collapsed = useSettings((s) => s.collapseNav);
@@ -114,7 +111,7 @@ export function SideNav() {
 					</SakuraButton>
 					<SakuraButton
 						elem='link'
-						href='/albums'
+						href='/browse/albums'
 						className={styles.tab}
 						identifyOwn='tab'
 						primary={isBrowse}

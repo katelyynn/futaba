@@ -24,6 +24,9 @@ import { SakuraFullscreenView } from './components/fullscreen/fullscreen';
 import { useSession } from './session';
 
 import '@fontsource-variable/hanken-grotesk';
+import { GeneralSettings } from './pages/settings/General';
+import { SettingsLayout } from './pages/settings/layout';
+import { BrowseLayout } from './pages/browse/layout';
 
 function App() {
 	const theme = useSettings((s) => s.theme);
@@ -123,21 +126,35 @@ function App() {
 								) : (
 									<Route path='/' element={<Login />} />
 								)}
-								<Route path='/albums' element={<Albums />} />
-								<Route path='/album/:id' element={<Album />} />
-								<Route path='/artists' element={<Artists />} />
+								<Route path='/album/:id' element={<Album />} />x
 								<Route
 									path='/artist/:id'
 									element={<Artist />}
 								/>
+								<Route path='browse' element={<BrowseLayout />}>
+									<Route path='albums' element={<Albums />} />
+									<Route
+										path='artists'
+										element={<Artists />}
+									/>
+								</Route>
 								<Route
-									path='/settings/'
-									element={<Appearance />}
-								/>
-								<Route
-									path='/settings/playback'
-									element={<Playback />}
-								/>
+									path='settings'
+									element={<SettingsLayout />}
+								>
+									<Route
+										index
+										element={<GeneralSettings />}
+									/>
+									<Route
+										path='appearance'
+										element={<Appearance />}
+									/>
+									<Route
+										path='playback'
+										element={<Playback />}
+									/>
+								</Route>
 								<Route
 									path='/playlist/:id'
 									element={<Playlist />}

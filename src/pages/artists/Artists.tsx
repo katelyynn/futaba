@@ -24,7 +24,6 @@ export default function Artists() {
 
 	return (
 		<>
-			<BrowseTabs />
 			<SakuraArtistList>
 				{data.map((artist, i) => (
 					<SakuraArtist artist={artist} key={i} index={i} />
