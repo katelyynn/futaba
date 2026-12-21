@@ -40,7 +40,6 @@
 .separator {
 	display: block;
 	background: var(--separator);
-	opacity: 0;
 
 	&.horizontal {
 		width: 100%;
@@ -49,7 +48,6 @@
 
 	&.vertical {
 		width: 1px;
-		opacity: 1;
 		margin-right: -1px;
 
 		z-index: 30;

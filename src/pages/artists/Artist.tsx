@@ -12,7 +12,12 @@ import { useArtist, useArtistAlbumsV2 } from '@/hook/artist.ts';
 import { useSession } from '@/session.tsx';
 import { sanitiseReleaseType } from '@/tools/type';
 import type { album } from '@/types/album';
+import { ALBUM_ICON, SONG_ICON } from '@/types/icon';
 import { useParams } from 'react-router-dom';
+import { Icon } from '@/components/icon/icon.tsx';
+import { Group3Filled, LiveFilled } from '@mingcute/react/core-filled';
+import { EyeCloseRegular } from '@mingcute/react/core-regular';
+import type { ReactElement } from 'react';
 
 export default function Artist() {
 	const { session } = useSession();
@@ -44,6 +49,12 @@ export default function Artist() {
 		'compilation',
 		'other',
 	];
+	const orderingIcons: Record<string, ReactElement> = {
+		album: <Icon name={ALBUM_ICON} />,
+		single: <Icon name={SONG_ICON} />,
+		live: <Icon name={LiveFilled} />,
+		other: <Icon name={EyeCloseRegular} />,
+	};
 	const featuredOn: album[] = [];
 
 	let sortedGroups;
@@ -93,7 +104,11 @@ export default function Artist() {
 					<SakuraGroupList>
 						{sortedGroups &&
 							sortedGroups.map(([group, items]) => (
-								<SakuraGroup name={group} key={group}>
+								<SakuraGroup
+									icon={orderingIcons[group]}
+									name={group}
+									key={group}
+								>
 									<SakuraAlbumList key={group} single>
 										{sortByDate(items).map((album, i) => (
 											<SakuraAlbum
@@ -106,11 +121,16 @@ export default function Artist() {
 								</SakuraGroup>
 							))}
 						{featuredOn.length > 0 && (
-							<SakuraGroup name='Featured on'>
+							<SakuraGroup
+								icon={<Icon name={Group3Filled} />}
+								name='Featured on'
+								description='Releases that this artist features or contributes on'
+							>
 								<SakuraAlbumList single>
 									{sortByDate(featuredOn).map((album, i) => (
 										<SakuraAlbum
 											album={album}
+											showArtist
 											key={album.id}
 											index={i}
 										/>

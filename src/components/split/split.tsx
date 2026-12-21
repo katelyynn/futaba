@@ -34,7 +34,7 @@ export function SakuraSplit({
 }
 
 interface SakuraSeparatorProps {
-	orientation: 'horizontal' | 'vertical';
+	orientation?: 'horizontal' | 'vertical';
 }
 
 export function SakuraSeparator({
