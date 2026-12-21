@@ -105,7 +105,7 @@ export default function Artist() {
 									</SakuraAlbumList>
 								</SakuraGroup>
 							))}
-						{featuredOn && (
+						{featuredOn.length > 0 && (
 							<SakuraGroup name='Featured on'>
 								<SakuraAlbumList single>
 									{sortByDate(featuredOn).map((album, i) => (
