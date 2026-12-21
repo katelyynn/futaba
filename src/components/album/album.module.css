@@ -299,7 +299,7 @@
 }
 
 .scroller {
-	--extend: 0px;
+	--extend: 300px;
 
 	overflow-x: auto;
 	padding: 30px calc(var(--card-padding) + var(--extend));
