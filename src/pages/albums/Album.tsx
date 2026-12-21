@@ -39,6 +39,7 @@ import { useEffect, useState } from 'react';
 import { SONG_ICON } from '@/types/icon';
 import { Icon } from '@/components/icon/icon.tsx';
 import {
+	Group3Filled,
 	HardDriveDownloadFilled,
 	PlayCircleFilled,
 } from '@mingcute/react/core-filled';
@@ -158,7 +159,11 @@ export default function Album() {
 								)}
 							</div>
 						</SakuraGroup>
-						<SakuraGroup name='More from this artist'>
+						<SakuraGroup
+							icon={<Icon name={Group3Filled} />}
+							name='Featured on'
+							description='Releases that this artist features or contributes on'
+						>
 							<OtherAlbumsByArtist />
 						</SakuraGroup>
 					</SakuraGroupList>
