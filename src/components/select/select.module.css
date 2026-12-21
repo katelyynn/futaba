@@ -65,6 +65,8 @@
 	gap: 1px;
 
 	animation: menu var(--trans) var(--trans-function);
+
+	z-index: 10000;
 }
 
 @keyframes menu {

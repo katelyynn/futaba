@@ -16,7 +16,7 @@
 	flex-direction: column;
 	gap: 1px;
 
-	z-index: 100000000;
+	z-index: 10000000;
 }
 
 .header {

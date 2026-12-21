@@ -54,12 +54,12 @@
 
 	color: oklch(var(--c2));
 
-	transition-property: color, scale;
+	transition-property: color, translate;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
 	&:active {
-		scale: 0.98;
+		translate: 0 1px;
 	}
 
 	text-decoration: none !important;
