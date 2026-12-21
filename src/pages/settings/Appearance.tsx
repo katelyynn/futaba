@@ -3,6 +3,9 @@ import {
 	SakuraSettingGroup,
 } from '@/components/setting/setting.tsx';
 import { useSettings } from '@/api/settings.ts';
+import { PanelHead } from '@/components/head/head';
+import { DropFilled } from '@mingcute/react/core-filled';
+import { Progress50Regular } from '@mingcute/react/core-regular';
 
 export function Appearance() {
 	const {
@@ -20,48 +23,56 @@ export function Appearance() {
 
 	return (
 		<>
-			<SakuraSettingGroup>
-				<SakuraSetting
-					name='Interface theme'
-					value={theme}
-					values={{
-						light: 'Light',
-						dark: 'Ash',
-						darker: 'Dark',
-						oled: 'Void',
-					}}
-					onChange={setTheme}
-					type='select'
-				/>
-				<SakuraSetting
-					name='Change accent colour based on now playing'
-					body='Picks a primary colour from your now playing album cover'
-					value={colourFromNowPlaying}
-					onChange={setColourFromNowPlaying}
-				/>
-				<SakuraSetting
-					name='Accent colour'
-					value={hue}
-					onChange={setHue}
-					max={360}
-					showSliderTooltipAs='raw'
-					round
-				/>
-				<SakuraSetting
-					name='Vibrancy'
-					value={sat}
-					onChange={setSat}
-					max={3}
-					showSliderTooltipAs='raw'
-				/>
-				<SakuraSetting
-					name='Lightness'
-					value={lit}
-					onChange={setLit}
-					max={2}
-					showSliderTooltipAs='raw'
-				/>
-			</SakuraSettingGroup>
+			<section>
+				<PanelHead icon={Progress50Regular}>Themes</PanelHead>
+				<SakuraSettingGroup>
+					<SakuraSetting
+						name='Interface theme'
+						value={theme}
+						values={{
+							light: 'Light',
+							dark: 'Ash',
+							darker: 'Dark',
+							oled: 'Void',
+						}}
+						onChange={setTheme}
+						type='select'
+					/>
+				</SakuraSettingGroup>
+			</section>
+			<section>
+				<PanelHead icon={DropFilled}>Colours</PanelHead>
+				<SakuraSettingGroup>
+					<SakuraSetting
+						name='Accent colour'
+						value={hue}
+						onChange={setHue}
+						max={360}
+						showSliderTooltipAs='raw'
+						round
+					/>
+					<SakuraSetting
+						name='Vibrancy'
+						value={sat}
+						onChange={setSat}
+						max={3}
+						showSliderTooltipAs='raw'
+					/>
+					<SakuraSetting
+						name='Lightness'
+						value={lit}
+						onChange={setLit}
+						max={2}
+						showSliderTooltipAs='raw'
+					/>
+					<SakuraSetting
+						name='Change accent colour based on now playing'
+						body='Picks a primary colour from your now playing album cover'
+						value={colourFromNowPlaying}
+						onChange={setColourFromNowPlaying}
+					/>
+				</SakuraSettingGroup>
+			</section>
 		</>
 	);
 }

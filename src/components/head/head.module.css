@@ -1,0 +1,12 @@
+.head {
+	color: oklch(var(--c1));
+	font-size: 16px;
+	line-height: 20px;
+
+	display: flex;
+	align-items: center;
+	gap: 4px;
+
+	--icon-size: 14px;
+	--icon-colour: oklch(var(--l3-c));
+}

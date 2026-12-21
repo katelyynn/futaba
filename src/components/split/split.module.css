@@ -22,6 +22,10 @@
 	}
 }
 
+.space {
+	gap: 20px;
+}
+
 .separator {
 	display: block;
 	background: var(--separator);

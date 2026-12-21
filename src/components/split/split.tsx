@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './split.module.css';
+import { c } from '@/tools/class';
 
 interface SakuraPageProps {
 	split?: boolean;
@@ -16,11 +17,20 @@ export function SakuraPage({ split = false, children }: SakuraPageProps) {
 
 interface SakuraSplitProps {
 	side: 'left' | 'right';
+	space?: boolean;
 	children?: React.ReactNode;
 }
 
-export function SakuraSplit({ side = 'left', children }: SakuraSplitProps) {
-	return <div className={`${styles.split} ${styles[side]}`}>{children}</div>;
+export function SakuraSplit({
+	side = 'left',
+	space,
+	children,
+}: SakuraSplitProps) {
+	return (
+		<div className={c([styles.split, styles[side], space && styles.space])}>
+			{children}
+		</div>
+	);
 }
 
 interface SakuraSeparatorProps {
