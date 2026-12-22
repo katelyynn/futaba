@@ -29,7 +29,7 @@ export default function Artist() {
 		data: dataV2,
 		isLoading: isLoadingV2,
 		error: errorV2,
-	} = useArtistAlbumsV2(session, id, 0, 0);
+	} = useArtistAlbumsV2(session, id, 0, 0, 'DESC', 'date');
 	const { data, isLoading, error } = useArtist(session, id);
 
 	if (isLoadingV2 || isLoading) return <div>loading</div>;
@@ -86,13 +86,6 @@ export default function Artist() {
 		});
 	}
 
-	const sortByDate = (objects: album, ascending = false) =>
-		objects.toSorted((a, b) =>
-			ascending
-				? new Date(a.date) - new Date(b.date)
-				: new Date(b.date) - new Date(a.date),
-		);
-
 	return (
 		<>
 			<SakuraBackground art={data.art} />
@@ -113,7 +106,7 @@ export default function Artist() {
 									key={group}
 								>
 									<SakuraAlbumList key={group} single>
-										{sortByDate(items).map((album, i) => (
+										{items.map((album, i) => (
 											<SakuraAlbum
 												album={album}
 												key={album.id}
@@ -130,7 +123,7 @@ export default function Artist() {
 								description='Releases that this artist features or contributes on'
 							>
 								<SakuraAlbumList single>
-									{sortByDate(featuredOn).map((album, i) => (
+									{featuredOn.map((album, i) => (
 										<SakuraAlbum
 											album={album}
 											showArtist
