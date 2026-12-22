@@ -359,6 +359,30 @@
 	transition-duration: 1s !important;
 }
 
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+	:global(.solarium) .scrollerButton {
+		backdrop-filter: unset;
+		overflow: hidden;
+
+		&:before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+			scale: 1.05;
+			z-index: -1;
+		}
+
+		&:after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
+	}
+}
+
 .explicitSmall {
 	position: static;
 	margin-left: unset;

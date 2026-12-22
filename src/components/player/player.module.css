@@ -247,24 +247,6 @@
 	}
 }
 
-@supports (-apple-visual-effect: -apple-system-glass-material) {
-	:global(.solarium) .fullscreen .top .action {
-		position: relative;
-
-		&:after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			-apple-visual-effect: -apple-system-glass-material-clear;
-			border-radius: inherit;
-		}
-
-		& > svg {
-			z-index: 20;
-		}
-	}
-}
-
 .songAction {
 	--button-sides: 6px;
 	border-radius: 50px;
@@ -400,6 +382,39 @@
   --col: oklch(var(--b6));
   --shadow: none;*/
 	border-radius: 50px !important;
+
+	&:not(.actionActive) {
+		--bg: oklch(var(--b2) / 40%) !important;
+	}
+}
+
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+	:global(.solarium) .play {
+		backdrop-filter: unset;
+		overflow: hidden;
+		position: relative;
+
+		&:before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+			scale: 1.05;
+			z-index: -1;
+		}
+
+		&:not(.actionActive):before {
+			background: oklch(var(--b2) / 20%) !important;
+		}
+
+		&:after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
+	}
 }
 
 .explicit {
