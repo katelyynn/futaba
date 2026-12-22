@@ -26,6 +26,7 @@ export async function getArtistsV2(
 
 		if (sort == 'play_date' && !artist.playDate) return;
 		if (sort == 'play_count' && !artist.playCount) return;
+		if (sort == 'starred_at' && !artist.starred) return;
 
 		artists.push({
 			id: artist.id,

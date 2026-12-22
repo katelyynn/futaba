@@ -12,11 +12,20 @@ export async function getAlbumsV2(
 	order = 'DESC',
 	sort = 'recently_added',
 ) {
+	if (sort == 'recent') {
+		sort = 'play_date';
+	} else if (sort == 'frequent') {
+		sort = 'play_count';
+	}
+
+	const recently_played = sort == 'recent';
+
 	const res = await requestV2(session, 'api/album', {
 		_start: start,
 		_end: end,
 		_order: order,
 		_sort: sort,
+		recently_played,
 	});
 
 	const albums: album[] = [];
@@ -27,6 +36,7 @@ export async function getAlbumsV2(
 
 		if (sort == 'play_date' && !album.playDate) return;
 		if (sort == 'play_count' && !album.playCount) return;
+		if (sort == 'starred_at' && !album.starred) return;
 
 		albums.push({
 			id: album.id,

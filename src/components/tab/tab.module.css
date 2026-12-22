@@ -15,7 +15,8 @@
 
 .top {
 	display: flex;
-	margin-bottom: var(--pad);
+	gap: 10px;
+	margin-bottom: var(--card-padding);
 }
 
 .item {

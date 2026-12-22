@@ -17,6 +17,9 @@ interface settingsState {
 	sat: number;
 	lit: number;
 	browseSort: string;
+	browseOrder: string;
+	browseArtistsSort: string;
+	browseArtistsOrder: string;
 	collapseNav: boolean;
 
 	setVolume: (volume: number) => void;
@@ -33,6 +36,9 @@ interface settingsState {
 	setSat: (sat: number) => void;
 	setLit: (lit: number) => void;
 	setBrowseSort: (sort: string) => void;
+	setBrowseOrder: (order: string) => void;
+	setBrowseArtistsSort: (sort: string) => void;
+	setBrowseArtistsOrder: (order: string) => void;
 	setCollapseNav: (collapseNav: boolean) => void;
 }
 
@@ -53,6 +59,9 @@ export const useSettings = create<settingsState>()(
 			sat: 1.87,
 			lit: 0.9,
 			browseSort: 'recent',
+			browseOrder: 'ASC',
+			browseArtistsSort: 'playCount',
+			browseArtistsOrder: 'DESC',
 			collapseNav: false,
 
 			setVolume: (volume: number) => set({ volume }),
@@ -72,6 +81,11 @@ export const useSettings = create<settingsState>()(
 			setSat: (sat: number) => set({ sat }),
 			setLit: (lit: number) => set({ lit }),
 			setBrowseSort: (browseSort: string) => set({ browseSort }),
+			setBrowseOrder: (browseOrder: string) => set({ browseOrder }),
+			setBrowseArtistsSort: (browseArtistsSort: string) =>
+				set({ browseArtistsSort }),
+			setBrowseArtistsOrder: (browseArtistsOrder: string) =>
+				set({ browseArtistsOrder }),
 			setCollapseNav: (collapseNav: boolean) => set({ collapseNav }),
 		}),
 		{
