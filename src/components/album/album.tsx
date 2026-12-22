@@ -31,7 +31,7 @@ import {
 	PlayFilled,
 } from '@mingcute/react/core-filled';
 import { Icon } from '@/components/icon/icon.tsx';
-import { SONG_ICON } from '@/types/icon.tsx';
+import { LISTENED_ICON, SONG_ICON } from '@/types/icon.tsx';
 import { getColour } from '../colour/colour.ts';
 
 interface SakuraAlbumProps {
@@ -156,11 +156,11 @@ export function SakuraAlbum({
 						{album.played && (
 							<SakuraMeta name='Last listened'>
 								<Icon
-									name={PlayCircleFilled}
+									name={LISTENED_ICON}
 									size={META_ICON_SIZE}
 								/>
 								{DateTime.fromISO(album.played).toRelative({
-									style: 'short',
+									style: 'narrow',
 								})}
 							</SakuraMeta>
 						)}
@@ -368,7 +368,7 @@ export function SakuraAlbumSide({
 					)}
 					{album.played && (
 						<SakuraMeta name='Last listened'>
-							<Icon name={HistoryRegular} size={META_ICON_SIZE} />
+							<Icon name={LISTENED_ICON} size={META_ICON_SIZE} />
 							{DateTime.fromISO(album.played).toRelative({
 								style: 'narrow',
 							})}
