@@ -117,15 +117,16 @@ export function SakuraSongList({
 }
 
 interface SakuraDiscProps {
+	min?: number;
 	number: number;
 	label?: string;
 	children: ReactNode;
 }
 
-export function SakuraDisc({ number, label, children }: SakuraDiscProps) {
+export function SakuraDisc({ min, number, label, children }: SakuraDiscProps) {
 	return (
 		<div className={styles.disc}>
-			{(number > 1 || label) && (
+			{(number != min || label) && (
 				<strong className={styles.discHeader}>
 					{!label ? `Disc ${number}` : label}
 				</strong>

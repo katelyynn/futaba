@@ -96,6 +96,8 @@ export default function Album() {
 
 	const artist = dataV2.artistId || '';
 
+	const discCounts = Object.keys((data as album_full).songs);
+
 	return (
 		<>
 			<SakuraBackground art={dataV2.art} />
@@ -122,6 +124,7 @@ export default function Album() {
 							{Object.entries((data as album_full).songs).map(
 								([disc, songs]) => (
 									<SakuraDisc
+										min={Number(discCounts[0])}
 										number={Number(disc)}
 										label={dataV2.discs[Number(disc)]}
 										key={disc}
