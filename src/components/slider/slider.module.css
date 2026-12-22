@@ -15,7 +15,32 @@
 		}
 	}
 
+	z-index: 10;
+
 	cursor: pointer;
+}
+
+.vertical {
+	align-items: unset;
+	justify-content: center;
+	margin: unset;
+	width: 8px;
+	height: 100px;
+
+	.sliderTrack {
+		width: 8px;
+		height: unset;
+	}
+
+	.sliderRange {
+		width: 100%;
+		height: unset;
+	}
+
+	.sliderThumb {
+		width: 16px;
+		height: 8px;
+	}
 }
 
 .sliderTrack {

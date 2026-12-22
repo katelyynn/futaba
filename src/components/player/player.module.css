@@ -301,10 +301,15 @@
 }
 
 .volumeRoot {
-	width: 100% !important;
-	height: 20px !important;
-
-	margin: 0 !important;
+	margin: 8px 0 !important;
+}
+.volumeMenu {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.volumeMuter {
+	min-width: unset;
 }
 
 .fullscreenVolume {

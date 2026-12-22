@@ -7,11 +7,6 @@
 		inset 0 0 0 1px var(--card-border-base),
 		var(--menu-shadow);
 
-	animation-duration: var(--trans);
-	animation-timing-function: var(--trans-function);
-
-	animation-name: fromTop;
-
 	display: flex;
 	flex-direction: column;
 	gap: 1px;

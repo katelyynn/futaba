@@ -214,6 +214,7 @@ export function Player({ fullscreen }: PlayerProps) {
 			step={0.01}
 			onChange={(value) => setVolume(value)}
 			showTooltipAs='percent'
+			vertical={!fullscreen}
 		/>
 	);
 
@@ -276,10 +277,12 @@ export function Player({ fullscreen }: PlayerProps) {
 					{!fullscreen ? (
 						<SakuraMenu
 							content={
-								<>
+								<div className={styles.volumeMenu}>
+									{volumeControl}
 									<SakuraButton
 										elem='button'
 										identifyOwn='menu'
+										className={styles.volumeMuter}
 										onClick={() => {
 											if (volume == 0) {
 												setVolume(volumeBeforeMuting);
@@ -306,13 +309,12 @@ export function Player({ fullscreen }: PlayerProps) {
 											/>
 										)}
 									</SakuraButton>
-									{volumeControl}
-								</>
+								</div>
 							}
 						>
 							<SakuraButton
 								elem='button'
-								identify={`${styles.action} ${styles.volumeButton} ${volume > 0 && styles.actionActive}`}
+								identify={`${styles.action} ${styles.volumeButton}`}
 							>
 								{volume == 0 ? (
 									<Icon name={VolumeMuteRegular} size={16} />

@@ -2,6 +2,7 @@ import { Slider } from 'radix-ui';
 import styles from './slider.module.css';
 import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { parseDuration } from '@/tools/duration.ts';
+import { c } from '@/tools/class';
 
 interface SakuraSliderProps {
 	className?: string;
@@ -12,6 +13,7 @@ interface SakuraSliderProps {
 	min?: number;
 	max?: number;
 	step?: number;
+	vertical?: boolean;
 }
 
 export function SakuraSlider({
@@ -23,15 +25,17 @@ export function SakuraSlider({
 	min = 0,
 	max = 1,
 	step = 0.01,
+	vertical,
 }: SakuraSliderProps) {
 	const slider = (
 		<Slider.Root
-			className={`${styles.sliderRoot} ${className && className}`}
+			className={c([styles.sliderRoot, className, vertical && styles.vertical])}
 			value={[value]}
 			min={min}
 			max={max}
 			step={step || 0.01}
 			onValueChange={(value) => onChange(value[0])}
+			orientation={vertical ? 'vertical' : 'horizontal'}
 		>
 			<Slider.Track className={styles.sliderTrack}>
 				<Slider.Range className={styles.sliderRange} />
