@@ -43,6 +43,22 @@
 	}
 }
 
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+	.arrows {
+		background: unset;
+		backdrop-filter: unset;
+		position: relative;
+
+		&:before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+		}
+	}
+}
+
 .controls {
 	display: flex;
 	gap: 4px;

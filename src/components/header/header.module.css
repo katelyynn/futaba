@@ -126,3 +126,21 @@
 		}
 	}
 }
+
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+	.play {
+		position: relative;
+
+		&:after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+		}
+
+		& > svg {
+			z-index: 20;
+		}
+	}
+}

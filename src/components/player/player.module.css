@@ -38,6 +38,23 @@
 	}
 }
 
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+	.player:not(.fullscreen) {
+		background: oklch(var(--b5) / 74%);
+		box-shadow: var(--menu-shadow);
+		backdrop-filter: unset;
+		position: relative;
+
+		&:before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+		}
+	}
+}
+
 .fullscreen {
 	background: unset;
 	padding: unset;
@@ -90,6 +107,7 @@
 .middle,
 .right {
 	height: var(--inner);
+	z-index: 20;
 }
 
 .songInfo {
@@ -214,6 +232,24 @@
 		--bg-hov: oklch(var(--h4) / 15%) !important;
 		--bg-atv: oklch(var(--h4) / 20%) !important;
 		--col: oklch(var(--l3-c)) !important;
+	}
+}
+
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+	.fullscreen .top .action {
+		position: relative;
+
+		&:after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+		}
+
+		& > svg {
+			z-index: 20;
+		}
 	}
 }
 

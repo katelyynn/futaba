@@ -56,7 +56,7 @@ export function SakuraActions({
 						<SakuraTooltip content='Play album'>
 							<SakuraButton
 								elem='button'
-								identify={`${styles.button} ${styles.buttonBig}`}
+								identify={`${styles.button} ${styles.buttonBig} ${styles.play}`}
 								primary
 								onClick={() => {
 									clearQueue();

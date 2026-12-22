@@ -31,7 +31,7 @@
 		);
 		backdrop-filter: blur(4px);
 
-		--mask: linear-gradient(180deg, transparent, white 3%);
+		--mask: linear-gradient(180deg, transparent, white 15px);
 		mask-image: var(--mask);
 		-webkit-mask-image: var(--mask);
 	}
