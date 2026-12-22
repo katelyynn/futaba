@@ -189,15 +189,18 @@ export function SakuraAlbum({
 									)
 								: album.year || '????'}
 					</SakuraMeta>
-					{!album.date &&
-					!(sort == 'recently_added' || sort == 'importedAt') ? (
+					{!(sort == 'recently_added' || sort == 'importedAt') && (
 						<SakuraMeta name='Song count'>
 							<Icon name={SONG_ICON} size={META_ICON_SIZE} />
-							{album.songs.toLocaleString()} song
-							{album.songs > 1 && 's'}
+							{!album.date ? (
+								<>
+									{album.songs.toLocaleString()} song
+									{album.songs > 1 && 's'}
+								</>
+							) : (
+								album.songs.toLocaleString()
+							)}
 						</SakuraMeta>
-					) : (
-						''
 					)}
 				</SakuraMetaList>
 			</div>
