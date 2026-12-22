@@ -1,4 +1,3 @@
-import type { AlbumV2 } from '@/api/album';
 import { SakuraAlbum, SakuraAlbumList } from '@/components/album/album.tsx';
 import { SakuraGroup, SakuraGroupList } from '@/components/group/group.tsx';
 import { SakuraBackground, SakuraHeader } from '@/components/header/header.tsx';
@@ -18,6 +17,7 @@ import { Icon } from '@/components/icon/icon.tsx';
 import { Group3Filled, LiveFilled } from '@mingcute/react/core-filled';
 import { EyeCloseRegular } from '@mingcute/react/core-regular';
 import type { ReactElement } from 'react';
+import { SakuraMetaList, SakuraMetaV2 } from '@/components/meta/meta';
 
 export default function Artist() {
 	const { session } = useSession();
@@ -137,7 +137,16 @@ export default function Artist() {
 					</SakuraGroupList>
 				</SakuraSplit>
 				<SakuraSeparator orientation='vertical' />
-				<SakuraSplit side='right'></SakuraSplit>
+				<SakuraSplit side='right'>
+					<SakuraMetaList space grid>
+						<SakuraMetaV2
+							label='Total'
+							icon={<Icon name={ALBUM_ICON} />}
+						>
+							{data.albumCount} album{data.albumCount > 1 && 's'}
+						</SakuraMetaV2>
+					</SakuraMetaList>
+				</SakuraSplit>
 			</SakuraPage>
 		</>
 	);

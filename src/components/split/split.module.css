@@ -26,7 +26,7 @@
 
 		background: linear-gradient(
 			90deg,
-			oklch(var(--b5) / 95%),
+			oklch(var(--b5) / 75%),
 			oklch(var(--b5))
 		);
 		backdrop-filter: blur(4px);

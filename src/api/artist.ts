@@ -146,6 +146,6 @@ export async function getArtist(
 		name: artist.name,
 		art: artist.artistImageUrl,
 		albums,
-		albumCount: artist.albumCount,
+		albumCount: artist.albumCount
 	};
 }
