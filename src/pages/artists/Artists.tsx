@@ -1,10 +1,10 @@
 import { SakuraArtist, SakuraArtistList } from '@/components/artist/artist.tsx';
-import { BrowseTabs } from '@/pages/browse/tab.tsx';
 import { useArtistsV2 } from '@/hook/artist.ts';
 import { useSession } from '@/session.tsx';
 import { SakuraSelect } from '@/components/select/select';
 import { SakuraTop, SakuraTopItem } from '@/components/tab/tab';
 import { useSettings } from '@/api/settings';
+import type { session } from '@/api/client';
 
 export default function Artists() {
 	const { session } = useSession();
@@ -74,7 +74,14 @@ function ArtistsInner({
 	return (
 		<SakuraArtistList>
 			{data.map((artist, i) => (
-				<SakuraArtist artist={artist} key={i} index={i} />
+				<SakuraArtist
+					artist={artist}
+					showSize={sort == 'size'}
+					showPlays={sort == 'playCount'}
+					showSongs={sort == 'songCount'}
+					key={i}
+					index={i}
+				/>
 			))}
 		</SakuraArtistList>
 	);

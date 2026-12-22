@@ -38,6 +38,7 @@ export async function getArtistsV2(
 			created: artist.createdAt,
 			art,
 			starred: artist.starred,
+			size: artist.size,
 		});
 	});
 

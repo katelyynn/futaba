@@ -193,7 +193,8 @@ export function SakuraAlbum({
 					!(sort == 'recently_added' || sort == 'importedAt') ? (
 						<SakuraMeta name='Song count'>
 							<Icon name={SONG_ICON} size={META_ICON_SIZE} />
-							{album.songs} song{album.songs > 1 && 's'}
+							{album.songs.toLocaleString()} song
+							{album.songs > 1 && 's'}
 						</SakuraMeta>
 					) : (
 						''

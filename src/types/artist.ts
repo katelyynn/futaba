@@ -1,4 +1,4 @@
-import type { album } from "./album.ts";
+import type { album } from './album.ts';
 
 export interface ArtistListV2 {
 	id: string;
@@ -10,6 +10,7 @@ export interface ArtistListV2 {
 	played?: string;
 	plays?: number;
 	created: string;
+	size: number;
 }
 
 export interface artist {

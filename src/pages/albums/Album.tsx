@@ -36,7 +36,14 @@ import { DateTime, Duration } from 'luxon';
 import styles from './Album.module.css';
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { SONG_ICON } from '@/types/icon';
+import {
+	CALENDAR_ICON,
+	FOLDER_ICON,
+	IMPORT_ICON,
+	LISTEN_ICON,
+	LISTENED_ICON,
+	SONG_ICON,
+} from '@/types/icon';
 import { Icon } from '@/components/icon/icon.tsx';
 import {
 	Group3Filled,
@@ -173,7 +180,7 @@ export default function Album() {
 					<SakuraMetaList space grid>
 						<SakuraMetaV2
 							label='Released'
-							icon={<Icon name={CalendarRegular} />}
+							icon={<Icon name={CALENDAR_ICON} />}
 						>
 							{dataV2.date
 								? DateTime.fromISO(dataV2.date).toLocaleString(
@@ -189,7 +196,7 @@ export default function Album() {
 						</SakuraMetaV2>
 						<SakuraMetaV2
 							label='Runtime'
-							icon={<Icon name={Sandglass2Regular} />}
+							icon={<Icon name={RUNTIME_ICON} />}
 						>
 							{duration.hours ? `${duration.hours}h ` : ''}
 							{duration.minutes}m {duration.seconds}s
@@ -198,7 +205,7 @@ export default function Album() {
 					<SakuraMetaList space grid>
 						<SakuraMetaV2
 							label='Imported'
-							icon={<Icon name={HardDriveDownloadFilled} />}
+							icon={<Icon name={IMPORT_ICON} />}
 						>
 							{DateTime.fromISO(dataV2.imported).toRelative({
 								style: 'short',
@@ -206,7 +213,7 @@ export default function Album() {
 						</SakuraMetaV2>
 						<SakuraMetaV2
 							label='File size'
-							icon={<Icon name={FolderRegular} />}
+							icon={<Icon name={FOLDER_ICON} />}
 						>
 							{bytes(dataV2.size)}
 						</SakuraMetaV2>
@@ -215,13 +222,13 @@ export default function Album() {
 						<SakuraMetaList space grid>
 							<SakuraMetaV2
 								label='Listens'
-								icon={<Icon name={PlayCircleFilled} />}
+								icon={<Icon name={LISTEN_ICON} />}
 							>
 								{dataV2.plays} play{dataV2.plays > 1 && 's'}
 							</SakuraMetaV2>
 							<SakuraMetaV2
 								label='Listened'
-								icon={<Icon name={HistoryRegular} />}
+								icon={<Icon name={LISTENED_ICON} />}
 							>
 								{DateTime.fromISO(dataV2.played).toRelative({
 									style: 'short',
