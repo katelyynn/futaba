@@ -161,7 +161,6 @@ export async function getAlbum(
 	const album = res.album;
 
 	const art = getCoverArt(session, album.coverArt);
-	const album_artist = album.artists[0];
 
 	const songs: Record<string, song[]> = {};
 	const songsList: song[] = [];
@@ -214,6 +213,7 @@ export async function getAlbum(
 			genres: song.genres,
 			index: song.track,
 			suffix: song.suffix,
+			size: song.size,
 			path: song.path,
 			url: createStreamURL(song.id, session),
 			albumId: song.albumId,

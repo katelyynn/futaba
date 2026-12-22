@@ -245,6 +245,9 @@
 	--w: calc(var(--b-w) + (var(--card-padding) * 2));
 	pointer-events: none;
 
+	padding: 0 var(--card-padding);
+	margin: 0 calc(-1 * var(--card-padding));
+
 	&:before,
 	&:after {
 		content: '';
@@ -264,12 +267,12 @@
 	}
 
 	&:before {
-		left: calc(-1 * var(--card-padding));
+		left: 0;
 		background: linear-gradient(90deg, oklch(var(--b5) / 80%), transparent);
 	}
 
 	&:after {
-		right: calc(-1 * var(--card-padding));
+		right: 0;
 		background: linear-gradient(
 			270deg,
 			oklch(var(--b5) / 80%),
@@ -280,14 +283,12 @@
 	&.leftOverlay {
 		&:before {
 			opacity: 1;
-			pointer-events: auto;
 		}
 	}
 
 	&.rightOverlay {
 		&:after {
 			opacity: 1;
-			pointer-events: auto;
 		}
 	}
 
@@ -333,11 +334,11 @@
 	height: var(--h) !important;
 
 	&.scrollerButtonLeft {
-		left: -10px;
+		left: 10px;
 	}
 
 	&.scrollerButtonRight {
-		right: -10px;
+		right: 10px;
 	}
 
 	font-size: 0 !important;

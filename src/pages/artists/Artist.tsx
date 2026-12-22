@@ -66,7 +66,10 @@ export default function Artist() {
 			const type = album.type.toLowerCase() || 'album';
 			const sortedType = sanitiseReleaseType(type);
 
-			if (album.artistId != id) {
+			if (
+				album.artistId != id &&
+				!album.artists.some((item) => item.id == id)
+			) {
 				featuredOn.push(album);
 				return;
 			}

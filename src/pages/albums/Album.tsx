@@ -42,6 +42,7 @@ import {
 	IMPORT_ICON,
 	LISTEN_ICON,
 	LISTENED_ICON,
+	RUNTIME_ICON,
 	SONG_ICON,
 } from '@/types/icon';
 import { Icon } from '@/components/icon/icon.tsx';
@@ -155,9 +156,10 @@ export default function Album() {
 									{dataV2.songs} song{dataV2.songs > 1 && 's'}
 									{', '}
 									{duration.hours
-										? `${duration.hours}h `
+										? `${duration.hours} hrs `
 										: ''}
-									{duration.minutes}m {duration.seconds}s
+									{duration.minutes} min {duration.seconds}{' '}
+									sec
 								</label>
 								{dataV2.label.length > 0 && (
 									<label className={styles.license}>
