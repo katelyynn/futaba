@@ -37,6 +37,30 @@
 	}
 }
 
+/*@supports (-apple-visual-effect: -apple-system-glass-material) {
+	:global(.solarium) .right {
+		background: unset;
+		backdrop-filter: unset;
+		position: relative;
+		overflow: hidden;
+
+		&:before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				90deg,
+				oklch(var(--b5) / 85%),
+				oklch(var(--b5))
+			);
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+			scale: 1.05;
+			z-index: -1;
+		}
+	}
+	}*/
+
 .space {
 	gap: 20px;
 }
