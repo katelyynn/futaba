@@ -86,7 +86,7 @@
 
 	width: 100%;
 
-	margin-bottom: 6px;
+	margin-bottom: 8px;
 }
 
 .content {
@@ -306,6 +306,9 @@
 	width: 100% !important;
 	height: fit-content !important;
 	margin: 0 !important;
+
+	position: relative;
+	bottom: 4px;
 }
 
 .bottom {
