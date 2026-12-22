@@ -39,18 +39,30 @@
 }
 
 @supports (-apple-visual-effect: -apple-system-glass-material) {
-	.player:not(.fullscreen) {
-		background: oklch(var(--b5) / 74%);
-		box-shadow: var(--menu-shadow);
+	:global(.solarium) .player:not(.fullscreen) {
+		background: unset;
 		backdrop-filter: unset;
 		position: relative;
+		overflow: hidden;
 
 		&:before {
 			content: '';
 			position: absolute;
 			inset: 0;
+			background: oklch(var(--b5) / 85%);
 			-apple-visual-effect: -apple-system-glass-material-clear;
 			border-radius: inherit;
+			scale: 1.05;
+			z-index: -1;
+		}
+
+		&:after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+
+			box-shadow: inset 0 0 0 1px var(--card-border-base);
 		}
 	}
 }
@@ -236,7 +248,7 @@
 }
 
 @supports (-apple-visual-effect: -apple-system-glass-material) {
-	.fullscreen .top .action {
+	:global(.solarium) .fullscreen .top .action {
 		position: relative;
 
 		&:after {

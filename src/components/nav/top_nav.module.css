@@ -44,7 +44,7 @@
 }
 
 @supports (-apple-visual-effect: -apple-system-glass-material) {
-	.arrows {
+	:global(.solarium) .arrows {
 		background: unset;
 		backdrop-filter: unset;
 		position: relative;
@@ -53,7 +53,9 @@
 			content: '';
 			position: absolute;
 			inset: 0;
+			background: oklch(var(--b6) / 90%);
 			-apple-visual-effect: -apple-system-glass-material-clear;
+			scale: 1.05;
 			border-radius: inherit;
 		}
 	}

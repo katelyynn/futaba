@@ -11,6 +11,8 @@ export function Appearance() {
 	const {
 		theme,
 		setTheme,
+		solarium,
+		setSolarium,
 		colourFromNowPlaying,
 		setColourFromNowPlaying,
 		hue,
@@ -37,6 +39,12 @@ export function Appearance() {
 						}}
 						onChange={setTheme}
 						type='select'
+					/>
+					<SakuraSetting
+						name='Liquid Glass'
+						body='Natively renders glass under macOS'
+						value={solarium}
+						onChange={setSolarium}
 					/>
 				</SakuraSettingGroup>
 			</section>

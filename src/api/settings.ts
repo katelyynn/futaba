@@ -21,6 +21,7 @@ interface settingsState {
 	browseArtistsSort: string;
 	browseArtistsOrder: string;
 	collapseNav: boolean;
+	solarium: boolean;
 
 	setVolume: (volume: number) => void;
 	setTheme: (theme: 'light' | 'dark' | 'darker' | 'oled') => void;
@@ -40,6 +41,7 @@ interface settingsState {
 	setBrowseArtistsSort: (sort: string) => void;
 	setBrowseArtistsOrder: (order: string) => void;
 	setCollapseNav: (collapseNav: boolean) => void;
+	setSolarium: (s: boolean) => void;
 }
 
 export const useSettings = create<settingsState>()(
@@ -63,6 +65,7 @@ export const useSettings = create<settingsState>()(
 			browseArtistsSort: 'playCount',
 			browseArtistsOrder: 'DESC',
 			collapseNav: false,
+			solarium: true,
 
 			setVolume: (volume: number) => set({ volume }),
 			setTheme: (theme: 'light' | 'dark' | 'darker' | 'oled') =>
@@ -87,6 +90,7 @@ export const useSettings = create<settingsState>()(
 			setBrowseArtistsOrder: (browseArtistsOrder: string) =>
 				set({ browseArtistsOrder }),
 			setCollapseNav: (collapseNav: boolean) => set({ collapseNav }),
+			setSolarium: (solarium: boolean) => set({ solarium }),
 		}),
 		{
 			name: 'settings',

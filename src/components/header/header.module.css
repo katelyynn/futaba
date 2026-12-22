@@ -128,7 +128,7 @@
 }
 
 @supports (-apple-visual-effect: -apple-system-glass-material) {
-	.play {
+	:global(.solarium) .play {
 		position: relative;
 
 		&:after {

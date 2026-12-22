@@ -29,15 +29,10 @@ import { SettingsLayout } from './pages/settings/layout';
 import { BrowseLayout } from './pages/browse/layout';
 
 function App() {
-	const theme = useSettings((s) => s.theme);
+	const { theme, solarium, colourFromNowPlaying, fullscreen, hue, sat, lit } =
+		useSettings();
 
 	const currentSong = usePlayer((s) => s.currentSong);
-	const colourFromNowPlaying = useSettings((s) => s.colourFromNowPlaying);
-	const fullscreen = useSettings((s) => s.fullscreen);
-
-	const hue = useSettings((s) => s.hue);
-	const sat = useSettings((s) => s.sat);
-	const lit = useSettings((s) => s.lit);
 
 	useEffect(() => {
 		if (!currentSong || !currentSong?.art) {
@@ -109,6 +104,11 @@ function App() {
 		const host = document.body;
 		host.setAttribute('data-futaba--theme', theme);
 	}, [theme]);
+
+	useEffect(() => {
+		const host = document.body;
+		host.classList.toggle('solarium', solarium);
+	}, [solarium]);
 
 	const { session } = useSession();
 
