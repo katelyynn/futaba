@@ -107,6 +107,8 @@
 	width: 100%;
 	min-width: 150px;
 
+	z-index: 10;
+
 	&.primary {
 		--bg: oklch(var(--h4) / 20%);
 		--bg-hov: oklch(var(--h4) / 30%);
