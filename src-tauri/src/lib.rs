@@ -1,6 +1,3 @@
-use tauri::Manager;
-use objc2::runtime::NSObjectProtocol;
-
 #[cfg(target_os = "macos")]
 use objc2::{msg_send, sel};
 #[cfg(target_os = "macos")]
