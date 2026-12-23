@@ -88,6 +88,9 @@
 	width: 100%;
 	height: unset;
 	aspect-ratio: 1 / 1;
+
+	--explicit-size: 16px;
+	--explicit-font-size: 12px;
 }
 
 .horizontalArt {

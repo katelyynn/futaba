@@ -73,7 +73,7 @@
 }
 
 .explicit {
-	--w: 12px;
+	--w: var(--explicit-size, 12px);
 	width: var(--w);
 	min-width: var(--w);
 	height: var(--w);
@@ -83,12 +83,12 @@
 	justify-content: center;
 	align-items: center;
 
-	font-size: 10px;
+	font-size: var(--explicit-font-size, 10px);
 	line-height: 6px;
 
 	background-color: oklch(0.9 0 1 / 60%);
 	color: oklch(0 0 0 / 60%);
-	font-weight: var(--font-weight-bold);
+	font-weight: 700;
 
 	backdrop-filter: blur(3px) saturate(150%);
 
