@@ -162,6 +162,7 @@ export function SakuraAlbum({
 			className={`${styles.album}`}
 			ref={ref}
 			style={{ '--delay': index * 0.02 + 's' } as CSSProperties}
+			onDoubleClick={playAlbum}
 		>
 			<SakuraImage
 				url={album.art}
