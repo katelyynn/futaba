@@ -395,7 +395,7 @@
 	gap: 0 !important;
 
 	&[disabled] {
-		opacity: 0;
+		opacity: 0 !important;
 		pointer-events: none;
 	}
 
