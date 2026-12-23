@@ -4,6 +4,10 @@ use objc2::{msg_send, sel};
 use objc2::runtime::Bool;
 #[cfg(target_os = "macos")]
 use objc2_web_kit::WKWebView;
+#[cfg(target_os = "macos")]
+use tauri::Manager;
+#[cfg(target_os = "macos")]
+use objc2::runtime::NSObjectProtocol;
 
 // larp for liquid glass
 // https://github.com/tauri-apps/tauri/issues/8989
