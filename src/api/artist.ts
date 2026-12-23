@@ -111,41 +111,11 @@ export async function getArtist(
 
 	const artist = res.artist;
 
-	const albums: Record<string, album[]> = {};
-
-	if (artist.album) {
-		/* @ts-expect-error guhh */
-		artist.album.forEach((album) => {
-			const art = getCoverArt(session, album.id);
-			const type = album.isCompilation
-				? 'compilation'
-				: album.releaseTypes[0]?.toLowerCase().trim() || 'album';
-			const sortedType = sanitiseReleaseType(type);
-
-			if (!albums[sortedType]) albums[sortedType] = [];
-			albums[sortedType].push({
-				id: album.id,
-				name: album.name,
-				artists: album.artists,
-				duration: album.duration,
-				songs: album.songCount,
-				played: album.played,
-				plays: album.plays,
-				type,
-				created: album.created,
-				art: art,
-				year: album.year,
-				starred: album.starred,
-				explicit: false,
-			});
-		});
-	}
-
 	return {
 		id: artist.id,
 		name: artist.name,
 		art: artist.artistImageUrl,
-		albums,
-		albumCount: artist.albumCount
+		albumCount: artist.albumCount,
+		starred: artist.starred,
 	};
 }

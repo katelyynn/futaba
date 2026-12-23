@@ -25,8 +25,8 @@ import { c } from '@/tools/class';
 
 interface SakuraActionsProps {
 	id: string;
-	songs: song[];
-	count: number;
+	songs?: song[];
+	count?: number;
 	type: 'artist' | 'album' | 'playlist';
 	loved?: boolean;
 	setLoved?: (loved: boolean) => void;
@@ -58,7 +58,7 @@ export function SakuraActions({
 	return (
 		<>
 			<div className={styles.buttons}>
-				{type == 'album' && count > 0 ? (
+				{type == 'album' && count && songs ? (
 					<>
 						<SakuraTooltip content='Play album'>
 							<SakuraButton
@@ -88,7 +88,7 @@ export function SakuraActions({
 							</SakuraButton>
 						</SakuraTooltip>
 					</>
-				) : type == 'playlist' && count > 0 ? (
+				) : type == 'playlist' && count && songs ? (
 					<>
 						<SakuraTooltip content='Play playlist'>
 							<SakuraButton

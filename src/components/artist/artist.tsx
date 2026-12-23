@@ -15,6 +15,7 @@ import { FastAverageColor } from 'fast-average-color';
 import { ALBUM_ICON, FOLDER_ICON, LISTEN_ICON, SONG_ICON } from '@/types/icon';
 import { Icon } from '@/components/icon/icon.tsx';
 import { bytes } from '@/tools/size';
+import { HeartFilled } from '@mingcute/react/core-filled';
 
 interface SakuraArtistProps {
 	artist: ArtistListV2;
@@ -123,8 +124,17 @@ export function SakuraArtist({
 				ref={artworkRef}
 			/>
 			<div className={styles.info}>
-				{artist.played && (
+				{(artist.played || artist.starred) && (
 					<SakuraMetaList>
+						{artist.starred && (
+							<SakuraMeta name='Loved'>
+								<Icon
+									name={HeartFilled}
+									className={styles.loved}
+									size={META_ICON_SIZE}
+								/>
+							</SakuraMeta>
+						)}
 						{artist.played && (
 							<SakuraMeta name='Last listened'>
 								<IconHeadphonesFilled size={META_ICON_SIZE} />

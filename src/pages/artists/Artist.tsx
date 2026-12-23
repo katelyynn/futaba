@@ -16,10 +16,13 @@ import { useParams } from 'react-router-dom';
 import { Icon } from '@/components/icon/icon.tsx';
 import { Group3Filled, LiveFilled } from '@mingcute/react/core-filled';
 import { EyeCloseRegular } from '@mingcute/react/core-regular';
-import type { ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { SakuraMetaList, SakuraMetaV2 } from '@/components/meta/meta';
+import { SakuraActions } from '@/components/header/actions';
 
 export default function Artist() {
+	const [loved, setLoved] = useState(false);
+
 	const { session } = useSession();
 	const params = useParams();
 
@@ -31,6 +34,10 @@ export default function Artist() {
 		error: errorV2,
 	} = useArtistAlbumsV2(session, id, 0, 0, 'DESC', 'date');
 	const { data, isLoading, error } = useArtist(session, id);
+
+	useEffect(() => {
+		setLoved(data?.starred || false);
+	}, [data]);
 
 	if (isLoadingV2 || isLoading) return <div>loading</div>;
 	if (errorV2 || !dataV2)
@@ -94,6 +101,12 @@ export default function Artist() {
 				name={data.name}
 				type='artist'
 				horizontal
+			/>
+			<SakuraActions
+				id={data.id}
+				type='artist'
+				loved={loved}
+				setLoved={setLoved}
 			/>
 			<SakuraPage split>
 				<SakuraSplit side='left'>
