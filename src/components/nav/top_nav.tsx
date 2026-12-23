@@ -49,7 +49,7 @@ import { SidebarLeftCloseFilled } from '@mingcute/react/core-filled';
 const desktop = isTauri();
 const appWindow = desktop ? getCurrentWindow() : null;
 
-const darwin = /Macintosh|Mac OS X/.test(navigator.userAgent);
+export const darwin = /Macintosh|Mac OS X/.test(navigator.userAgent);
 
 interface TopNavProps {
 	minimal?: boolean;

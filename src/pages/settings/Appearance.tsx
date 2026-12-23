@@ -6,6 +6,7 @@ import { useSettings } from '@/api/settings.ts';
 import { PanelHead } from '@/components/head/head';
 import { DropFilled } from '@mingcute/react/core-filled';
 import { Progress50Regular } from '@mingcute/react/core-regular';
+import { darwin } from '@/components/nav/top_nav';
 
 export function Appearance() {
 	const {
@@ -40,12 +41,14 @@ export function Appearance() {
 						onChange={setTheme}
 						type='select'
 					/>
-					<SakuraSetting
-						name='Liquid Glass'
-						body='Natively renders glass under macOS'
-						value={solarium}
-						onChange={setSolarium}
-					/>
+					{darwin && (
+						<SakuraSetting
+							name='Use liquid glass in place of blur'
+							body='Only supported on macOS 26 and above'
+							value={solarium}
+							onChange={setSolarium}
+						/>
+					)}
 				</SakuraSettingGroup>
 			</section>
 			<section>

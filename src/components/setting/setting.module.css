@@ -1,8 +1,13 @@
+body {
+	--setting-group-padding: 10px;
+	--setting-label-height: 22px;
+}
+
 .group {
-	padding: 10px;
 	display: flex;
 	flex-direction: column;
-	gap: 20px;
+	gap: var(--setting-group-gap, var(--setting-group-padding));
+	padding: var(--setting-group-padding);
 
 	margin-top: var(--pad);
 
@@ -22,6 +27,27 @@
 	transition-property: background-color;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
+
+	position: relative;
+
+	& + .setting {
+		margin-top: calc(
+			(-1 * var(--setting-group-padding)) + var(--separator-height, 1px) +
+				var(--setting-group-padding)
+		) !important;
+
+		&:after {
+			content: '';
+			position: absolute;
+			left: var(--setting-group-padding);
+			right: var(--setting-group-padding);
+			top: calc(-1 * var(--separator-height, 1px));
+			height: var(--separator-height, 1px);
+			background: var(--separator);
+			box-shadow: var(--separator-shadow);
+			display: block;
+		}
+	}
 }
 
 .settingSwitch {
@@ -39,6 +65,9 @@
 
 .name {
 	font-weight: var(--font-weight);
+
+	min-height: var(--setting-label-height);
+	max-height: var(--button-height);
 }
 .body {
 	font-size: 13px;
