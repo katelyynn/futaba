@@ -35,7 +35,10 @@ export default function Search() {
 				<>
 					<SakuraGroupList>
 						{data.artists.length > 0 && (
-							<SakuraGroup icon={<Icon name={ARTIST_ICON} />} name='Artists'>
+							<SakuraGroup
+								icon={<Icon name={ARTIST_ICON} />}
+								name='Artists'
+							>
 								<SakuraArtistList>
 									{data.artists.map((artist) => (
 										<SakuraArtist
@@ -47,7 +50,10 @@ export default function Search() {
 							</SakuraGroup>
 						)}
 						{data.albums.length > 0 && (
-							<SakuraGroup icon={<Icon name={ALBUM_ICON} />} name='Albums'>
+							<SakuraGroup
+								icon={<Icon name={ALBUM_ICON} />}
+								name='Albums'
+							>
 								<SakuraAlbumList>
 									{data.albums.map((album) => (
 										<SakuraAlbum
@@ -60,7 +66,10 @@ export default function Search() {
 							</SakuraGroup>
 						)}
 						{data.songs.length > 0 && (
-							<SakuraGroup icon={<Icon name={SONG_ICON} />} name='Songs'>
+							<SakuraGroup
+								icon={<Icon name={SONG_ICON} />}
+								name='Songs'
+							>
 								<SakuraSongList index={false} art album>
 									{data.songs.map((song) => (
 										<SakuraSong
@@ -68,6 +77,7 @@ export default function Search() {
 											key={song.id}
 											showArt
 											hideIndex
+											showAlbum
 										/>
 									))}
 								</SakuraSongList>

@@ -1,5 +1,4 @@
 .nav {
-	-webkit-app-region: drag;
 	padding: var(--pad);
 	margin: calc(-1 * var(--pad));
 

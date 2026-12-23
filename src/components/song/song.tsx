@@ -143,6 +143,7 @@ interface SakuraSongProps {
 	hideIndex?: boolean;
 	songsList?: song[];
 	queueIndex?: number;
+	showAlbum?: boolean;
 }
 
 export function SakuraSong({
@@ -152,6 +153,7 @@ export function SakuraSong({
 	hideIndex = false,
 	songsList,
 	queueIndex,
+	showAlbum,
 }: SakuraSongProps) {
 	if (inQueue) hideIndex = true;
 
@@ -365,7 +367,7 @@ export function SakuraSong({
 						<SakuraArtists artists={song.artists} />
 					</div>
 				</div>
-				{song.album ? (
+				{song.album && showAlbum ? (
 					<div className={styles.info2}>
 						<Link
 							to={`/album/${song.albumId}`}

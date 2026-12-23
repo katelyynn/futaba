@@ -29,7 +29,6 @@ body {
 	transition-timing-function: var(--trans-function);
 
 	position: relative;
-
 	& + .setting {
 		margin-top: calc(
 			(-1 * var(--setting-group-padding)) + var(--separator-height, 1px) +
