@@ -63,3 +63,12 @@
 .search {
 	z-index: 1;
 }
+
+.rotation {
+	display: flex;
+	justify-content: center;
+	margin-bottom: var(--card-padding);
+}
+.rotationArtist {
+	width: 130px !important;
+}

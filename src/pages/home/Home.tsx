@@ -14,6 +14,7 @@ import {
 	HardDriveDownloadFilled,
 	PlayCircleFilled,
 } from '@mingcute/react/core-filled';
+import { ArtistsList } from './artists.tsx';
 
 export default function Home() {
 	const hour = DateTime.local().hour;
@@ -28,7 +29,7 @@ export default function Home() {
 	} else if (hour >= 17 && hour < 21) {
 		greeting = 'Good evening';
 	} else {
-		greeting = 'Good night';
+		greeting = 'Goodnight';
 	}
 
 	return (
@@ -44,6 +45,17 @@ export default function Home() {
 				<div className={styles.search}>
 					<SearchHolder />
 				</div>
+			</section>
+			<section className={styles.rotation}>
+				<ArtistsList
+					order='DESC'
+					sort='play_date'
+					limit={5}
+					className={styles.rotationArtist}
+					showInfo={false}
+					center
+					minimal
+				/>
 			</section>
 			<SakuraGroupList>
 				<SakuraGroup

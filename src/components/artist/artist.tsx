@@ -16,6 +16,8 @@ import { ALBUM_ICON, FOLDER_ICON, LISTEN_ICON, SONG_ICON } from '@/types/icon';
 import { Icon } from '@/components/icon/icon.tsx';
 import { bytes } from '@/tools/size';
 import { HeartFilled } from '@mingcute/react/core-filled';
+import { SakuraAlbumListScroller } from '../album/album';
+import { c } from '@/tools/class';
 
 interface SakuraArtistProps {
 	artist: ArtistListV2;
@@ -23,6 +25,10 @@ interface SakuraArtistProps {
 	showPlays?: boolean;
 	showSongs?: boolean;
 	index?: number;
+	className?: string;
+	showInfo?: boolean;
+	center?: boolean;
+	minimal?: boolean;
 }
 
 export function SakuraArtist({
@@ -31,6 +37,10 @@ export function SakuraArtist({
 	showPlays,
 	showSongs,
 	index = 0,
+	className,
+	showInfo = true,
+	center,
+	minimal,
 }: SakuraArtistProps) {
 	const artworkRef = useRef<HTMLDivElement>(null);
 	const nameRef = useRef<HTMLDivElement>(null);
@@ -113,7 +123,12 @@ export function SakuraArtist({
 	return (
 		<Link
 			to={`/artist/${artist.id}`}
-			className={styles.artist}
+			className={c([
+				styles.artist,
+				className,
+				center && styles.center,
+				minimal && styles.minimal,
+			])}
 			ref={ref}
 			style={{ '--delay': index * 0.02 + 's' } as React.CSSProperties}
 		>
@@ -148,38 +163,60 @@ export function SakuraArtist({
 				<strong className={`${styles.name} colourful`} ref={nameRef}>
 					{artist.name}
 				</strong>
-				<SakuraMetaList>
-					{!showSongs ? (
-						<SakuraMeta name='Album count'>
-							<Icon name={ALBUM_ICON} size={META_ICON_SIZE} />
-							{artist.albums.toLocaleString()} album
-							{artist.albums > 1 && 's'}
-						</SakuraMeta>
-					) : (
-						<SakuraMeta name='Song count'>
-							<Icon name={SONG_ICON} size={META_ICON_SIZE} />
-							{artist.songs.toLocaleString()} song
-							{artist.songs > 1 && 's'}
-						</SakuraMeta>
-					)}
-					{showSize && (
-						<SakuraMeta name='Size'>
-							<Icon name={FOLDER_ICON} size={META_ICON_SIZE} />
-							{bytes(artist.size)}
-						</SakuraMeta>
-					)}
-					{showPlays && (
-						<SakuraMeta name='Plays'>
-							<Icon name={LISTEN_ICON} size={META_ICON_SIZE} />
-							{artist.plays?.toLocaleString()}
-						</SakuraMeta>
-					)}
-				</SakuraMetaList>
+				{showInfo && (
+					<SakuraMetaList>
+						{!showSongs ? (
+							<SakuraMeta name='Album count'>
+								<Icon name={ALBUM_ICON} size={META_ICON_SIZE} />
+								{artist.albums.toLocaleString()} album
+								{artist.albums > 1 && 's'}
+							</SakuraMeta>
+						) : (
+							<SakuraMeta name='Song count'>
+								<Icon name={SONG_ICON} size={META_ICON_SIZE} />
+								{artist.songs.toLocaleString()} song
+								{artist.songs > 1 && 's'}
+							</SakuraMeta>
+						)}
+						{showSize && (
+							<SakuraMeta name='Size'>
+								<Icon
+									name={FOLDER_ICON}
+									size={META_ICON_SIZE}
+								/>
+								{bytes(artist.size)}
+							</SakuraMeta>
+						)}
+						{showPlays && (
+							<SakuraMeta name='Plays'>
+								<Icon
+									name={LISTEN_ICON}
+									size={META_ICON_SIZE}
+								/>
+								{artist.plays?.toLocaleString()}
+							</SakuraMeta>
+						)}
+					</SakuraMetaList>
+				)}
 			</div>
 		</Link>
 	);
 }
 
-export function SakuraArtistList({ children }: { children: React.ReactNode }) {
-	return <div className={styles.list}>{children}</div>;
+interface SakuraArtistListProps {
+	single?: boolean;
+	children: React.ReactNode;
+}
+
+export function SakuraArtistList({
+	single = false,
+	children,
+}: SakuraArtistListProps) {
+	if (!single) return <div className={styles.list}>{children}</div>;
+
+	return (
+		<SakuraAlbumListScroller>
+			<div className={c([styles.list, styles.single])}>{children}</div>
+		</SakuraAlbumListScroller>
+	);
 }
