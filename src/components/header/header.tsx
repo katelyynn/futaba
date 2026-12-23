@@ -47,6 +47,7 @@ interface SakuraHeaderProps {
 	type: 'artist' | 'album' | 'playlist';
 	albumType?: string;
 	horizontal?: boolean;
+	explicit?: boolean;
 }
 
 export function SakuraHeader({
@@ -56,6 +57,7 @@ export function SakuraHeader({
 	type,
 	albumType,
 	horizontal,
+	explicit,
 }: SakuraHeaderProps) {
 	let text = 'Artist';
 	if (type == 'album') {
@@ -135,6 +137,7 @@ export function SakuraHeader({
 					].join(' ')}
 					expand
 					reflect
+					explicit={explicit}
 					ref={artworkRef}
 				/>
 				<div className={styles.info}>

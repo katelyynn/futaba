@@ -108,6 +108,7 @@ export default function Album() {
 				type='album'
 				albumType={dataV2.type}
 				horizontal
+				explicit={dataV2.explicit}
 			/>
 			<SakuraActions
 				id={data.id}
