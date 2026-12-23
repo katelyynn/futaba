@@ -293,10 +293,7 @@ export function SidePinsList({
 	session: session;
 	collapsed?: boolean;
 }) {
-	const {
-		pins,
-		setPins
-	} = useSettings();
+	const { pins, setPins } = useSettings();
 
 	const { data, isLoading, error } = useAlbumsV2(
 		session,
@@ -304,7 +301,7 @@ export function SidePinsList({
 		10,
 		'DESC',
 		'play_date',
-		pins
+		pins,
 	);
 
 	if (isLoading) return <div>loading</div>;

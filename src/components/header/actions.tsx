@@ -133,19 +133,13 @@ export function SakuraActions({
 				{type == 'album' && (
 					<SakuraButton
 						elem='button'
-						className={c([
-							styles.button,
-							pinned && styles.primary
-						])}
-						tooltip={pinned ? 'Pin album' : 'Unpin album'}
+						className={c([styles.button, pinned && styles.primary])}
+						tooltip={pinned ? 'Unpin album' : 'Pin album'}
 						onClick={() => {
 							if (pinned) {
-								setPins(pins.filter(v => v != id));
+								setPins(pins.filter((v) => v != id));
 							} else {
-								setPins([
-									...pins,
-									id
-								]);
+								setPins([...pins, id]);
 							}
 						}}
 					>
