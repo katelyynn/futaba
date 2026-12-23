@@ -72,6 +72,10 @@
 	pointer-events: none;
 }
 
+.windowControls {
+	margin-left: var(--pad);
+	gap: 2px;
+}
 .windowControl {
 	--bg: transparent !important;
 	--bg-hov: oklch(var(--b2) / 40%) !important;
@@ -80,8 +84,8 @@
 
 	padding: unset;
 
-	min-width: 30px;
-	height: 30px;
+	min-width: 28px;
+	height: 28px;
 	pointer-events: auto;
 
 	justify-content: center;

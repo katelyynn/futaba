@@ -188,20 +188,19 @@ export function TopNav({ minimal }: TopNavProps) {
 						className={[
 							styles.controls,
 							styles.windowControls,
-							styles.arrow,
 						].join(' ')}
 					>
 						<SakuraButton
 							elem='button'
 							onClick={() => appWindow?.minimize()}
-							identify={`${styles.windowControl} ${styles.arrow} ${styles.minimise} ${styles.control}`}
+							identify={`${styles.windowControl} ${styles.minimise} ${styles.control}`}
 						>
 							<MinimizeRegular size={14} />
 						</SakuraButton>
 						<SakuraButton
 							elem='button'
 							onClick={() => appWindow?.toggleMaximize()}
-							identify={`${styles.windowControl} ${styles.arrow} ${styles.maximise} ${styles.control}`}
+							identify={`${styles.windowControl} ${styles.maximise} ${styles.control}`}
 						>
 							<SquareRegular size={12} />
 						</SakuraButton>
@@ -210,7 +209,6 @@ export function TopNav({ minimal }: TopNavProps) {
 							onClick={() => appWindow?.close()}
 							identify={[
 								styles.windowControl,
-								styles.arrow,
 								styles.close,
 								styles.control,
 								'colourful',
@@ -230,32 +228,16 @@ export function AuthStatus() {
 
 	if (!session) {
 		return (
-			<SakuraButton
-				elem='link'
-				href='/auth/login'
-				identify={`${styles.windowControl}`}
-			>
+			<SakuraButton elem='link' identifyOwn='menu' href='/auth/login'>
 				<Icon name={KeyingRegular} size={16} />
 			</SakuraButton>
 		);
 	}
 
 	return (
-		<SakuraMenu
-			content={
-				<SakuraButton
-					elem='link'
-					identifyOwn='menu'
-					href='/auth/logout'
-				>
-					<Icon name={ExitRegular} size={16} />
-					Logout
-				</SakuraButton>
-			}
-		>
-			<SakuraButton elem='button' identify={`${styles.windowControl}`}>
-				<Icon name={User4Regular} size={16} />
-			</SakuraButton>
-		</SakuraMenu>
+		<SakuraButton elem='link' identifyOwn='menu' href='/auth/logout'>
+			<Icon name={ExitRegular} size={16} />
+			Logout
+		</SakuraButton>
 	);
 }
