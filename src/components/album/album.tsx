@@ -1,7 +1,13 @@
 import styles from './album.module.css';
 import { SakuraImage } from '../image/image.tsx';
 import type { album } from '@/types/album.ts';
-import React, { useEffect, useRef, useState, type ReactNode } from 'react';
+import React, {
+	useEffect,
+	useRef,
+	useState,
+	type CSSProperties,
+	type ReactNode,
+} from 'react';
 import { releaseType } from '@/tools/type.ts';
 import { DateTime } from 'luxon';
 import { usePlayer } from '@/api/player.ts';
@@ -30,9 +36,12 @@ import {
 	PlayCircleFilled,
 	PlayFilled,
 } from '@mingcute/react/core-filled';
-import { Icon } from '@/components/icon/icon.tsx';
+import { Icon, SpinnerIcon } from '@/components/icon/icon.tsx';
 import { LISTENED_ICON, SONG_ICON } from '@/types/icon.tsx';
 import { getColour } from '../colour/colour.ts';
+import { getAlbumSongs } from '@/tools/album.ts';
+import { useSession } from '@/session.tsx';
+import { c } from '@/tools/class.ts';
 
 interface SakuraAlbumProps {
 	album: album;
@@ -57,6 +66,33 @@ export function SakuraAlbum({
 
 	const ref = useRef<HTMLAnchorElement>(null);
 	const [visible, setVisible] = useState(false);
+
+	const { clearQueue, addToQueue, play } = usePlayer();
+
+	const { session } = useSession();
+
+	const [songs, setSongs] = useState<song[]>([]);
+	const [loading, setLoading] = useState(false);
+
+	async function playAlbum() {
+		let s = songs;
+
+		console.info('attempting to play...');
+		if (s.length == 0) {
+			console.info('awaiting...');
+			setLoading(true);
+			s = await getAlbumSongs(session!, album.id);
+			setLoading(false);
+			setSongs(s);
+		}
+
+		console.info('continuing', s);
+		if (s.length == 0) return;
+
+		clearQueue();
+		addToQueue(s, null, false);
+		play(s[0], session!);
+	}
 
 	useEffect(() => {
 		if (!album.art || !visible) return;
@@ -122,11 +158,10 @@ export function SakuraAlbum({
 	}, []);
 
 	return (
-		<Link
-			to={`/album/${album.id}`}
+		<div
 			className={`${styles.album}`}
 			ref={ref}
-			style={{ '--delay': index * 0.02 + 's' } as React.CSSProperties}
+			style={{ '--delay': index * 0.02 + 's' } as CSSProperties}
 		>
 			<SakuraImage
 				url={album.art}
@@ -135,7 +170,24 @@ export function SakuraAlbum({
 				identify={`${styles.art} colourful`}
 				explicit={album.explicit}
 				ref={artworkRef}
-			/>
+			>
+				<div className={styles.imageActions}>
+					<SakuraButton
+						elem='button'
+						className={c([styles.imageButton])}
+						primary
+						onClick={playAlbum}
+						disabled={loading}
+					>
+						{!loading ? (
+							<Icon name={PlayFilled} />
+						) : (
+							<SpinnerIcon />
+						)}
+						Play
+					</SakuraButton>
+				</div>
+			</SakuraImage>
 			<div className={styles.info}>
 				{(album.type || album.played || album.starred) && (
 					<SakuraMetaList>
@@ -204,7 +256,8 @@ export function SakuraAlbum({
 					)}
 				</SakuraMetaList>
 			</div>
-		</Link>
+			<Link className={styles.link} to={`/album/${album.id}`} />
+		</div>
 	);
 }
 

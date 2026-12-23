@@ -23,6 +23,8 @@
 	color: oklch(var(--c2)) !important;
 	text-decoration: none !important;
 
+	position: relative;
+
 	.art {
 		--w: auto !important;
 		border-radius: var(--item-small-radius) !important;
@@ -39,13 +41,13 @@
 		margin-top: 4px;
 	}
 
-	transition-property: opacity, background-color, scale;
+	transition-property: opacity, background-color, translate;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
 	&:active {
 		background-color: var(--bg-atv);
-		scale: 0.98;
+		translate: 0 1px;
 	}
 
 	&:hover {
@@ -57,6 +59,11 @@
 		.name {
 			color: oklch(var(--l3-c));
 		}
+
+		.imageActions {
+			opacity: 1;
+			translate: 0 0;
+		}
 	}
 
 	animation-name: show;
@@ -65,6 +72,41 @@
 	animation-delay: var(--delay, 0s);
 	animation-fill-mode: backwards;
 }
+
+.imageActions {
+	position: absolute;
+	inset: 0;
+	padding: 8px;
+
+	display: flex;
+	justify-content: end;
+	align-items: end;
+
+	z-index: 100;
+	pointer-events: auto;
+
+	opacity: 0;
+	translate: 0 10px;
+
+	transition-property: opacity, translate;
+	transition-duration: var(--trans);
+	transition-timing-function: var(--trans-function);
+}
+.imageButton {
+	font-size: 0 !important;
+	gap: unset !important;
+
+	aspect-ratio: 1 / 1;
+	border-radius: 50% !important;
+
+	width: 32px;
+	padding: unset !important;
+
+	justify-content: center;
+
+	--icon-size: 16px;
+}
+
 .link {
 	position: absolute;
 	inset: 0;
