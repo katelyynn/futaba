@@ -92,9 +92,9 @@ export async function requestV2(session: session, endpoint: string, params = {})
   const url = new URL(`/${endpoint}`, baseURL);
 
   /* @ts-expect-error guhh */
-  url.search = new URLSearchParams({
-    ...params
-  });
+  url.search = params instanceof URLSearchParams
+      ? params.toString()
+      : new URLSearchParams(params).toString();
 
   const res = await fetch(url, {
     headers: {
