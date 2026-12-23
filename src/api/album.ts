@@ -23,25 +23,13 @@ export async function getAlbumsV2(
 
 	const recently_played = sort == 'recent';
 
-	const params = new URLSearchParams();
-
-	params.append('_start', String(start));
-	params.append('_end', String(end));
-	params.append('_order', order);
-	params.append('_sort', sort);
-
-	if (recently_played) {
-		params.append('recently_played', 'true');
-	}
-
-	if (ids) {
-		ids.forEach(id => {
-			params.append('id', id);
-		});
-	}
-
-	console.error(`api/album?${params.toString()}`);
-	const res = await requestV2(session, `api/album?${params.toString()}`);
+	const res = await requestV2(session, `api/album`, {
+		_start: start,
+		_end: end,
+		_order: order,
+		_sort: sort,
+		recently_played,
+	});
 
 	const albums: album[] = [];
 	/* @ts-expect-error guhh */
