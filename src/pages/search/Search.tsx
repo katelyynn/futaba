@@ -13,6 +13,7 @@ import { Icon } from '@/components/icon/icon.tsx';
 import { SearchRegular } from '@mingcute/react/core-regular';
 import { useRef } from 'react';
 import { ALBUM_ICON, ARTIST_ICON, SONG_ICON } from '@/types/icon';
+import { LoadingState } from '@/components/loading/loading';
 
 export default function Search() {
 	const [searchParams] = useSearchParams();
@@ -23,7 +24,7 @@ export default function Search() {
 
 	const { data, isLoading, error } = useSearch(session, query);
 
-	if (isLoading) return <div>loading</div>;
+	if (isLoading) return <LoadingState>Discovering new music...</LoadingState>;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
 
 	console.log('search data', data);
@@ -31,7 +32,7 @@ export default function Search() {
 	return (
 		<>
 			<SearchHolder query={query} />
-			{query != '' ? (
+			{query != '' && (
 				<>
 					<SakuraGroupList>
 						{data.artists.length > 0 && (
@@ -85,8 +86,6 @@ export default function Search() {
 						)}
 					</SakuraGroupList>
 				</>
-			) : (
-				<p>Enter a search to start</p>
 			)}
 		</>
 	);

@@ -19,6 +19,7 @@ import { EyeCloseRegular } from '@mingcute/react/core-regular';
 import { useEffect, useState, type ReactElement } from 'react';
 import { SakuraMetaList, SakuraMetaV2 } from '@/components/meta/meta';
 import { SakuraActions } from '@/components/header/actions';
+import { LoadingState } from '@/components/loading/loading';
 
 export default function Artist() {
 	const [loved, setLoved] = useState(false);
@@ -39,7 +40,8 @@ export default function Artist() {
 		setLoved(data?.starred || false);
 	}, [data]);
 
-	if (isLoadingV2 || isLoading) return <div>loading</div>;
+	if (isLoadingV2 || isLoading)
+		return <LoadingState>Picking out an artist...</LoadingState>;
 	if (errorV2 || !dataV2)
 		return <ErrorHandler error={errorV2 || 'unknown'} />;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;

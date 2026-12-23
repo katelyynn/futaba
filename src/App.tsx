@@ -27,6 +27,7 @@ import '@fontsource-variable/hanken-grotesk';
 import { GeneralSettings } from './pages/settings/General';
 import { SettingsLayout } from './pages/settings/layout';
 import { BrowseLayout } from './pages/browse/layout';
+import Loved from './pages/loved/Loved';
 
 function App() {
 	const { theme, solarium, colourFromNowPlaying, fullscreen, hue, sat, lit } =
@@ -161,6 +162,7 @@ function App() {
 								/>
 								<Route path='/search' element={<Search />} />
 								<Route path='/auth/login' element={<Login />} />
+								<Route path='/loved' element={<Loved />} />
 							</Routes>
 						</main>
 						{session && (

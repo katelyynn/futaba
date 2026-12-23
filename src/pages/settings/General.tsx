@@ -1,3 +1,5 @@
+import { LoadingState } from '@/components/loading/loading';
+
 export function GeneralSettings() {
-	return 'hi';
+	return <LoadingState>futaba</LoadingState>;
 }

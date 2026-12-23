@@ -3,6 +3,7 @@ import { ErrorHandler } from '@/errorHandler.tsx';
 import { useSession } from '@/session.tsx';
 import { useArtistsV2 } from '@/hook/artist';
 import { SakuraArtist, SakuraArtistList } from '@/components/artist/artist';
+import { LoadingState } from '@/components/loading/loading';
 
 interface ArtistsListProps {
 	order: string;
@@ -33,7 +34,7 @@ export function ArtistsList({
 		sort,
 	);
 
-	if (isLoading) return <div>loading</div>;
+	if (isLoading) return <LoadingState>Loading artists...</LoadingState>;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
 
 	return (

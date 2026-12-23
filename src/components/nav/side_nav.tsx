@@ -40,6 +40,7 @@ import {
 } from '@mingcute/react/core-filled';
 import { useSettings } from '@/api/settings';
 import { Icon } from '@/components/icon/icon.tsx';
+import { LoadingState } from '../loading/loading';
 
 export function SideNav() {
 	const path = useLocation().pathname;
@@ -243,7 +244,7 @@ export function SideAlbumList({
 		currentSong?.id || '',
 	);
 
-	if (isLoading) return <div>loading</div>;
+	if (isLoading) return <LoadingState>Loading albums...</LoadingState>;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
 
 	console.log('album data', data);
@@ -270,7 +271,7 @@ export function SidePlaylistList({
 }) {
 	const { data, isLoading, error } = usePlaylists(session, 10);
 
-	if (isLoading) return <div>loading</div>;
+	if (isLoading) return <LoadingState>Loading playlists...</LoadingState>;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
 
 	return (
@@ -304,7 +305,7 @@ export function SidePinsList({
 		pins,
 	);
 
-	if (isLoading) return <div>loading</div>;
+	if (isLoading) return <LoadingState>Loading pins...</LoadingState>;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
 
 	console.log('pin data', data);

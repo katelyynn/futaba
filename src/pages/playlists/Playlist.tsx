@@ -1,5 +1,6 @@
 import { SakuraActions } from '@/components/header/actions.tsx';
 import { SakuraBackground, SakuraHeader } from '@/components/header/header.tsx';
+import { LoadingState } from '@/components/loading/loading';
 import { SakuraSongList } from '@/components/song/song.tsx';
 import { SortableSong } from '@/components/song/sortable_song.tsx';
 import {
@@ -22,7 +23,7 @@ export default function Playlist() {
 
 	const { data, isLoading, error } = usePlaylist(session, id);
 
-	if (isLoading) return <div>loading</div>;
+	if (isLoading) return <LoadingState>Collecting your music...</LoadingState>;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
 
 	return (

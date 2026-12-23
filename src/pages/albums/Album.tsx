@@ -60,6 +60,7 @@ import {
 import { SideLink, SideLinks } from '@/components/side_link/side_link';
 import { SiLastdotfm } from '@icons-pack/react-simple-icons';
 import { sanitise } from '@/tools/url';
+import { LoadingState } from '@/components/loading/loading';
 
 export default function Album() {
 	const [loved, setLoved] = useState(false);
@@ -80,7 +81,10 @@ export default function Album() {
 		setLoved(dataV2?.starred || false);
 	}, [dataV2]);
 
-	if (isLoadingV2 || isLoading) return <div>loading</div>;
+	if (isLoadingV2 || isLoading)
+		return (
+			<LoadingState>Figuring out the album of the year...</LoadingState>
+		);
 	if (errorV2 || !dataV2)
 		return <ErrorHandler error={errorV2 || 'unknown'} />;
 	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
@@ -295,7 +299,7 @@ export default function Album() {
 			'date',
 		);
 
-		if (isLoading) return <div>loading</div>;
+		if (isLoading) return <LoadingState>Loading albums...</LoadingState>;
 		if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
 
 		return (
