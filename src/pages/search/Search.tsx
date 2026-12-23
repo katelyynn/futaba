@@ -12,6 +12,7 @@ import { SakuraButton } from '@/components/button/button';
 import { Icon } from '@/components/icon/icon.tsx';
 import { SearchRegular } from '@mingcute/react/core-regular';
 import { useRef } from 'react';
+import { ALBUM_ICON, ARTIST_ICON, SONG_ICON } from '@/types/icon';
 
 export default function Search() {
 	const [searchParams] = useSearchParams();
@@ -33,39 +34,45 @@ export default function Search() {
 			{query != '' ? (
 				<>
 					<SakuraGroupList>
-						<SakuraGroup name='Artists'>
-							<SakuraArtistList>
-								{data.artists.map((artist) => (
-									<SakuraArtist
-										artist={artist}
-										key={artist.id}
-									/>
-								))}
-							</SakuraArtistList>
-						</SakuraGroup>
-						<SakuraGroup name='Albums'>
-							<SakuraAlbumList>
-								{data.albums.map((album) => (
-									<SakuraAlbum
-										album={album}
-										key={album.id}
-										showArtist
-									/>
-								))}
-							</SakuraAlbumList>
-						</SakuraGroup>
-						<SakuraGroup name='Songs'>
-							<SakuraSongList index={false} art album>
-								{data.songs.map((song) => (
-									<SakuraSong
-										song={song}
-										key={song.id}
-										showArt
-										hideIndex
-									/>
-								))}
-							</SakuraSongList>
-						</SakuraGroup>
+						{data.artists.length > 0 && (
+							<SakuraGroup icon={<Icon name={ARTIST_ICON} />} name='Artists'>
+								<SakuraArtistList>
+									{data.artists.map((artist) => (
+										<SakuraArtist
+											artist={artist}
+											key={artist.id}
+										/>
+									))}
+								</SakuraArtistList>
+							</SakuraGroup>
+						)}
+						{data.albums.length > 0 && (
+							<SakuraGroup icon={<Icon name={ALBUM_ICON} />} name='Albums'>
+								<SakuraAlbumList>
+									{data.albums.map((album) => (
+										<SakuraAlbum
+											album={album}
+											key={album.id}
+											showArtist
+										/>
+									))}
+								</SakuraAlbumList>
+							</SakuraGroup>
+						)}
+						{data.songs.length > 0 && (
+							<SakuraGroup icon={<Icon name={SONG_ICON} />} name='Songs'>
+								<SakuraSongList index={false} art album>
+									{data.songs.map((song) => (
+										<SakuraSong
+											song={song}
+											key={song.id}
+											showArt
+											hideIndex
+										/>
+									))}
+								</SakuraSongList>
+							</SakuraGroup>
+						)}
 					</SakuraGroupList>
 				</>
 			) : (

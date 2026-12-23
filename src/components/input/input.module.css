@@ -17,6 +17,8 @@
 	--shadow: var(--input-shadow);
 	--col: oklch(var(--c2));
 
+	--button-verts: 7px;
+
 	appearance: none;
 	border: none;
 	background-color: transparent;
