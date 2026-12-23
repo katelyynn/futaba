@@ -12,13 +12,16 @@ import { Icon } from '@/components/icon/icon.tsx';
 import {
 	HeartFilled,
 	PauseFilled,
+	Pin2Filled,
 	PlayFilled,
 } from '@mingcute/react/core-filled';
 import {
 	HeartRegular,
 	ListPlusRegular,
+	Pin2Regular,
 	Share2Regular,
 } from '@mingcute/react/core-regular';
+import { c } from '@/tools/class';
 
 interface SakuraActionsProps {
 	id: string;
@@ -42,11 +45,15 @@ export function SakuraActions({
 	const { session } = useSession();
 	if (!session) return;
 
+	const { pins, setPins } = useSettings();
+
 	const toScrobble = useSettings((s) => s.scrobble);
 
 	const clearQueue = usePlayer((s) => s.clearQueue);
 	const addToQueue = usePlayer((s) => s.addToQueue);
 	const play = usePlayer((s) => s.play);
+
+	const pinned = pins.includes(id);
 
 	return (
 		<>
@@ -122,6 +129,33 @@ export function SakuraActions({
 						session={session}
 						type={type}
 					/>
+				)}
+				{type == 'album' && (
+					<SakuraButton
+						elem='button'
+						className={c([
+							styles.button,
+							pinned && styles.primary
+						])}
+						tooltip={pinned ? 'Pin album' : 'Unpin album'}
+						onClick={() => {
+							if (pinned) {
+								setPins(pins.filter(v => v != id));
+							} else {
+								setPins([
+									...pins,
+									id
+								]);
+							}
+						}}
+					>
+						{pinned ? (
+							<Icon name={Pin2Filled} size={ICON_SIZE} />
+						) : (
+							<Icon name={Pin2Regular} size={ICON_SIZE} />
+						)}
+						Pin
+					</SakuraButton>
 				)}
 				<SakuraTooltip content='Copy link'>
 					<SakuraButton

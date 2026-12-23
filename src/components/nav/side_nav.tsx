@@ -1,7 +1,7 @@
 import styles from './side_nav.module.css';
 import { SakuraButton } from '@/components/button/button.tsx';
 import { useSession } from '@/session.tsx';
-import { useAlbums } from '@/hook/album.ts';
+import { useAlbums, useAlbumsV2 } from '@/hook/album.ts';
 import { ErrorHandler } from '@/errorHandler.tsx';
 import {
 	SakuraAlbumListSide,
@@ -160,7 +160,9 @@ export function SideNav() {
 					collapsed={collapsed}
 					icon={<Icon name={Pin2Regular} />}
 					label='Pinned'
-				></CollapsibleSidebarGroup>
+				>
+					<SidePinsList session={session} collapsed={collapsed} />
+				</CollapsibleSidebarGroup>
 				<CollapsibleSidebarGroup
 					collapsed={collapsed}
 					icon={<Icon name={HistoryRegular} />}
@@ -281,5 +283,44 @@ export function SidePlaylistList({
 				/>
 			))}
 		</SakuraPlaylistListSide>
+	);
+}
+
+export function SidePinsList({
+	session,
+	collapsed,
+}: {
+	session: session;
+	collapsed?: boolean;
+}) {
+	const {
+		pins,
+		setPins
+	} = useSettings();
+
+	const { data, isLoading, error } = useAlbumsV2(
+		session,
+		0,
+		10,
+		'DESC',
+		'play_date',
+		pins
+	);
+
+	if (isLoading) return <div>loading</div>;
+	if (error || !data) return <ErrorHandler error={error || 'unknown'} />;
+
+	console.log('pin data', data);
+
+	return (
+		<SakuraAlbumListSide>
+			{data.map((album) => (
+				<SakuraAlbumSide
+					album={album}
+					collapsed={collapsed}
+					key={album.id}
+				/>
+			))}
+		</SakuraAlbumListSide>
 	);
 }

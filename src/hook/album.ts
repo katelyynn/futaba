@@ -14,10 +14,11 @@ export function useAlbumsV2(
 	end = 20,
 	order = 'DESC',
 	sort = 'recently_added',
+	ids?: string[]
 ) {
 	return useQuery({
-		queryKey: ['albumsV2', session, start, end, order, sort],
-		queryFn: () => getAlbumsV2(session!, start, end, order, sort),
+		queryKey: ['albumsV2', session, start, end, order, sort, ids],
+		queryFn: () => getAlbumsV2(session!, start, end, order, sort, ids),
 	});
 }
 
