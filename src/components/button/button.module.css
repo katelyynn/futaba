@@ -40,6 +40,11 @@
 		opacity: 0.8;
 	}
 
+	&[disabled] {
+		opacity: 0.5;
+		pointer-events: none;
+	}
+
 	-webkit-app-region: no-drag;
 	cursor: pointer;
 }

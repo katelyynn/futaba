@@ -135,6 +135,7 @@ export function Player({ fullscreen }: PlayerProps) {
 				onClick={() => {
 					setShuffle(!shuffle);
 				}}
+				disabled={!currentSong?.id}
 			>
 				<Icon name={Shuffle2Regular} size={16} />
 			</SakuraButton>
@@ -145,6 +146,7 @@ export function Player({ fullscreen }: PlayerProps) {
 				onClick={() => {
 					playPrev(session!, scrobble);
 				}}
+				disabled={!currentSong?.id}
 			>
 				<Icon name={FastRewindFilled} size={16} />
 			</SakuraButton>
@@ -159,6 +161,7 @@ export function Player({ fullscreen }: PlayerProps) {
 						resume();
 					}
 				}}
+				disabled={!currentSong?.id}
 			>
 				{nowPlaying ? (
 					<Icon name={PauseFilled} size={16} />
@@ -173,6 +176,7 @@ export function Player({ fullscreen }: PlayerProps) {
 				onClick={() => {
 					playNext(session!, scrobble);
 				}}
+				disabled={!currentSong?.id}
 			>
 				<Icon name={FastForwardFilled} size={16} />
 			</SakuraButton>
@@ -195,6 +199,7 @@ export function Player({ fullscreen }: PlayerProps) {
 						setLoop(true);
 					}
 				}}
+				disabled={!currentSong?.id}
 			>
 				{loop == 'once' ? (
 					<Icon name={RepeatOneRegular} size={16} />
