@@ -120,12 +120,6 @@ function App() {
 				<div className='middle'>
 					<SideNav />
 					<div className='outer'>
-						<div className='floatingNav'>
-							<div className='navInner'>
-								<Navigation />
-							</div>
-							<AuthStatus />
-						</div>
 						<main>
 							<Routes>
 								{session ? (

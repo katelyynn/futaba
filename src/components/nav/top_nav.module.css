@@ -54,10 +54,10 @@
 	z-index: 10;
 }
 
-.floatingArrows,
+/*.floatingArrows,
 .avatar {
 	box-shadow: var(--overlay-shadow) !important;
-}
+	}*/
 
 @supports (-apple-visual-effect: -apple-system-glass-material) {
 	:global(.solarium) .arrows {

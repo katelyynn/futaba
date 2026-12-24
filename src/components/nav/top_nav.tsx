@@ -81,7 +81,9 @@ export function TopNav({ minimal }: TopNavProps) {
 		>
 			<div className={styles.main}>
 				{darwin && desktop && <div className={styles.larp} />}
-				{minimal && (
+				{!minimal ? (
+					<Navigation />
+				) : (
 					<div className={styles.arrows}>
 						<SakuraTooltip content='Exit fullscreen'>
 							<SakuraButton
@@ -103,6 +105,13 @@ export function TopNav({ minimal }: TopNavProps) {
 				)}
 			</div>
 			<div className={[styles.controls, styles.controlHolder].join(' ')}>
+				{!minimal && (
+					<>
+						<div className={styles.arrows}>
+							<AuthStatus />
+						</div>
+					</>
+				)}
 				{!darwin && desktop && (
 					<div
 						className={[
@@ -151,7 +160,7 @@ export function Navigation() {
 
 	return (
 		<>
-			<div className={c([styles.arrows, styles.floatingArrows])}>
+			<div className={styles.arrows}>
 				<SakuraTooltip
 					content={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 				>
@@ -174,7 +183,7 @@ export function Navigation() {
 					</SakuraButton>
 				</SakuraTooltip>
 			</div>
-			<div className={c([styles.arrows, styles.floatingArrows])}>
+			<div className={styles.arrows}>
 				<SakuraTooltip content='Back'>
 					<SakuraButton
 						elem='button'
