@@ -119,3 +119,9 @@ export async function getArtist(
 		starred: artist.starred,
 	};
 }
+
+export async function getArtistInfo(session: session, id: string) {
+	const res = await request(session, 'getArtistInfo2', { id });
+
+	return res.artistInfo2;
+}

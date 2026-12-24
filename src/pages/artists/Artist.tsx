@@ -7,7 +7,7 @@ import {
 	SakuraSplit,
 } from '@/components/split/split.tsx';
 import { ErrorHandler } from '@/errorHandler.tsx';
-import { useArtist, useArtistAlbumsV2 } from '@/hook/artist.ts';
+import { useArtist, useArtistAlbumsV2, useArtistInfo } from '@/hook/artist.ts';
 import { useSession } from '@/session.tsx';
 import { sanitiseReleaseType } from '@/tools/type';
 import type { album } from '@/types/album';
@@ -20,6 +20,12 @@ import { useEffect, useState, type ReactElement } from 'react';
 import { SakuraMetaList, SakuraMetaV2 } from '@/components/meta/meta';
 import { SakuraActions } from '@/components/header/actions';
 import { LoadingState } from '@/components/loading/loading';
+import { SideLink, SideLinks } from '@/components/side_link/side_link';
+import { SiLastdotfm } from '@icons-pack/react-simple-icons';
+import { sanitise } from '@/tools/url';
+import DOMPurify from 'dompurify';
+import { Markdown } from '@/components/markdown/markdown';
+import styles from './Artist.module.css';
 
 export default function Artist() {
 	const [loved, setLoved] = useState(false);
@@ -161,8 +167,35 @@ export default function Artist() {
 							{data.albumCount} album{data.albumCount > 1 && 's'}
 						</SakuraMetaV2>
 					</SakuraMetaList>
+					<SideLinks>
+						<SideLink
+							type='lastfm'
+							href={`https://www.last.fm/music/${sanitise(data.name)}`}
+							icon={<Icon name={SiLastdotfm} />}
+						>
+							Last.fm
+						</SideLink>
+					</SideLinks>
+					<h3>About</h3>
+					<div className={styles.about}>
+						<About />
+					</div>
 				</SakuraSplit>
 			</SakuraPage>
 		</>
 	);
+
+	function About() {
+		const { data, isLoading, error } = useArtistInfo(session, id);
+
+		if (isLoading)
+			return <LoadingState>Figuring out this artist...</LoadingState>;
+		if (error) return <ErrorHandler error={error} />;
+
+		if (!data.biography) return;
+
+		const clean = DOMPurify.sanitize(data.biography);
+
+		return <Markdown text={clean} />;
+	}
 }

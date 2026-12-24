@@ -17,7 +17,7 @@ import {
 	SakuraSplit,
 } from '@/components/split/split.tsx';
 import { ErrorHandler } from '@/errorHandler.tsx';
-import { useAlbum, useAlbumV2 } from '@/hook/album.ts';
+import { useAlbum, useAlbumInfo, useAlbumV2 } from '@/hook/album.ts';
 import { useArtistAlbumsV2 } from '@/hook/artist.ts';
 import { useSession } from '@/session.tsx';
 import { bytes } from '@/tools/size.ts';
@@ -61,6 +61,8 @@ import { SideLink, SideLinks } from '@/components/side_link/side_link';
 import { SiLastdotfm } from '@icons-pack/react-simple-icons';
 import { sanitise } from '@/tools/url';
 import { LoadingState } from '@/components/loading/loading';
+import DOMPurify from 'dompurify';
+import { Markdown } from '@/components/markdown/markdown';
 
 export default function Album() {
 	const [loved, setLoved] = useState(false);
@@ -256,37 +258,26 @@ export default function Album() {
 						</SideLink>
 					</SideLinks>
 					<h3>About</h3>
-					<About />
+					<div className={styles.about}>
+						<About />
+					</div>
 				</SakuraSplit>
 			</SakuraPage>
 		</>
 	);
 
 	function About() {
-		const comment = (data as album_full).songsList[0]?.comment;
+		const { data, isLoading, error } = useAlbumInfo(session, id);
 
-		if (comment) {
-			return <div>{comment}</div>;
-		}
-
-		return (
-			<div>
-				<em>No comment</em>
-			</div>
-		);
-
-		/*const { data, isLoading, error } = useAlbumInfo(session, id);
-
-		if (isLoading) return <div>loading</div>;
+		if (isLoading)
+			return <LoadingState>Figuring out this album...</LoadingState>;
 		if (error) return <ErrorHandler error={error} />;
 
-		console.log("info", data);
+		if (!data.notes) return;
 
-		return (
-		  <div>
-			{data.notes}
-		  </div>
-		)*/
+		const clean = DOMPurify.sanitize(data.notes);
+
+		return <Markdown text={clean} />;
 	}
 
 	function OtherAlbumsByArtist() {

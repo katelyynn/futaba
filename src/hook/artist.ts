@@ -3,6 +3,7 @@ import type { session } from '@/api/client.ts';
 import {
 	getArtist,
 	getArtistAlbumsV2,
+	getArtistInfo,
 	getArtists,
 	getArtistsV2,
 } from '@/api/artist.ts';
@@ -48,5 +49,12 @@ export function useArtist(session: session | null, id: string | null) {
 	return useQuery({
 		queryKey: ['artist', id, session],
 		queryFn: () => getArtist(session!, id!),
+	});
+}
+
+export function useArtistInfo(session: session | null, id: string | null) {
+	return useQuery({
+		queryKey: ['artistInfo', id, session],
+		queryFn: () => getArtistInfo(session!, id!),
 	});
 }
