@@ -60,8 +60,8 @@ jobs:
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               with:
-                  tagName: __VERSION__ # the action automatically replaces __VERSION__ with the app version.
-                  releaseName: 'futaba (beta) v__VERSION__'
+                  tagName: 20__VERSION__ # the action automatically replaces __VERSION__ with the app version.
+                  releaseName: 'futaba (beta) 20__VERSION__'
                   releaseBody: 'this is a beta, please report any issues you have here or in Discord. thank you xoxo'
                   releaseDraft: false
                   prerelease: false
