@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Home from '@/pages/home/Home';
 import { useEffect } from 'react';
-import { TopNav } from '@/components/nav/top_nav.tsx';
+import { AuthStatus, Navigation, TopNav } from '@/components/nav/top_nav.tsx';
 import { Draggable } from '@/components/drag/drag.tsx';
 import { SideNav } from '@/components/nav/side_nav.tsx';
 import { SakuraAside } from '@/components/aside/aside.tsx';
@@ -120,6 +120,12 @@ function App() {
 				<div className='middle'>
 					<SideNav />
 					<div className='outer'>
+						<div className='floatingNav'>
+							<div className='navInner'>
+								<Navigation />
+							</div>
+							<AuthStatus />
+						</div>
 						<main>
 							<Routes>
 								{session ? (

@@ -235,7 +235,6 @@ strong {
 }
 
 #root {
-	--pad: 10px;
 	padding: var(--pad) !important;
 	display: flex;
 	flex-direction: column;
@@ -1011,11 +1010,14 @@ body {
 /* attributes */
 .theme-preview,
 body {
+	--pad: 10px;
 	--card-padding: 20px;
 	--card-padding-v: 40px;
 	--card-radius: 7px;
 	--card-shadow: 0 8px 35px rgba(0, 0, 0, 0.45);
 	--card-gap: 15px;
+
+	--nav-gap: calc(28px);
 
 	--cards-main-width: 902px;
 	--cards-sidebar-width: 400px;
@@ -1265,4 +1267,23 @@ b {
 
 em {
 	font-style: italic;
+}
+
+.floatingNav {
+	position: absolute;
+	top: var(--pad);
+	left: var(--pad);
+	right: var(--pad);
+
+	z-index: 100;
+
+	display: flex;
+	justify-content: space-between;
+
+	pointer-events: none;
+}
+
+.navInner {
+	display: flex;
+	gap: 6px;
 }

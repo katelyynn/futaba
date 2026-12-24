@@ -22,10 +22,13 @@
 	flex: 1;
 
 	pointer-events: none;
+
+	height: 28px;
 }
 
 .arrows {
 	display: flex;
+	align-items: center;
 	gap: unset !important;
 	border-radius: 50px;
 	position: relative;
@@ -40,6 +43,15 @@
 		box-shadow: inset 0 0 0 1px var(--separator-base);
 		pointer-events: none;
 	}
+}
+.arrowDivider {
+	display: block;
+	width: 1px;
+	height: 14px;
+
+	background: var(--separator-base);
+
+	z-index: 10;
 }
 
 @supports (-apple-visual-effect: -apple-system-glass-material) {
@@ -120,4 +132,29 @@
 
 .exitFullscreen {
 	pointer-events: var(--pointer, none);
+}
+
+.openAvatar {
+	height: 28px;
+	aspect-ratio: 1 / 1;
+	pointer-events: auto;
+	cursor: pointer;
+	border-radius: 50px;
+}
+
+.avatar {
+	width: 100%;
+	height: 100%;
+
+	background-color: oklch(var(--b2) / 30%);
+	border-radius: inherit;
+
+	z-index: 10;
+}
+.missingAvatar {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: oklch(var(--c3));
+	--icon-size: 16px;
 }

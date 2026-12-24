@@ -20,7 +20,7 @@ import { SakuraInput } from '@/components/input/input.tsx';
 import { SakuraMenu, SakuraMenuDivider } from '@/components/menu/menu.tsx';
 import { Futaba } from '@/components/logo/logo.tsx';
 import { useNavigate } from 'react-router-dom';
-import { useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import {
 	ArrowLeftRegular,
@@ -39,15 +39,23 @@ import {
 	Settings3Regular,
 	SidebarLeftOpenRegular,
 	SquareRegular,
+	User1Regular,
+	User2Regular,
 	User4Regular,
 } from '@mingcute/react/core-regular';
 import { isTauri } from '@tauri-apps/api/core';
 import { Icon } from '@/components/icon/icon.tsx';
 import { useSettings } from '@/api/settings';
-import { SidebarLeftCloseFilled } from '@mingcute/react/core-filled';
+import {
+	SidebarLeftCloseFilled,
+	User2Filled,
+	User3Filled,
+} from '@mingcute/react/core-filled';
+import { useAvatar } from '@/hook/user';
+import { c } from '@/tools/class';
 
-const desktop = isTauri();
-const appWindow = desktop ? getCurrentWindow() : null;
+export const desktop = isTauri();
+export const appWindow = desktop ? getCurrentWindow() : null;
 
 export const darwin = /Macintosh|Mac OS X/.test(navigator.userAgent);
 
@@ -73,58 +81,7 @@ export function TopNav({ minimal }: TopNavProps) {
 		>
 			<div className={styles.main}>
 				{darwin && desktop && <div className={styles.larp} />}
-				{!minimal ? (
-					<>
-						<div className={styles.arrows}>
-							<SakuraTooltip
-								content={
-									collapsed
-										? 'Expand sidebar'
-										: 'Collapse sidebar'
-								}
-							>
-								<SakuraButton
-									elem='button'
-									identify={`${styles.windowControl} ${styles.arrow} ${styles.normal}`}
-									onClick={() => setCollapsed(!collapsed)}
-								>
-									{collapsed ? (
-										<Icon
-											name={SidebarLeftOpenRegular}
-											size={iconSize}
-										/>
-									) : (
-										<Icon
-											name={SidebarLeftCloseFilled}
-											size={iconSize}
-										/>
-									)}
-								</SakuraButton>
-							</SakuraTooltip>
-						</div>
-						<div className={styles.arrows}>
-							<SakuraTooltip content='Back'>
-								<SakuraButton
-									elem='button'
-									identify={`${styles.windowControl} ${styles.left} ${styles.arrow}`}
-									onClick={() => window.history.back()}
-								>
-									<Icon name={LeftRegular} size={iconSize} />
-								</SakuraButton>
-							</SakuraTooltip>
-							<SakuraTooltip content='Forward'>
-								<SakuraButton
-									elem='button'
-									identify={`${styles.windowControl} ${styles.right} ${styles.arrow}`}
-									onClick={() => window.history.forward()}
-								>
-									<Icon name={RightRegular} size={iconSize} />
-								</SakuraButton>
-							</SakuraTooltip>
-						</div>
-						<Futaba />
-					</>
-				) : (
+				{minimal && (
 					<div className={styles.arrows}>
 						<SakuraTooltip content='Exit fullscreen'>
 							<SakuraButton
@@ -146,43 +103,6 @@ export function TopNav({ minimal }: TopNavProps) {
 				)}
 			</div>
 			<div className={[styles.controls, styles.controlHolder].join(' ')}>
-				{!minimal && (
-					<div className={styles.arrows}>
-						<SakuraMenu
-							content={
-								<>
-									<AuthStatus />
-									<SakuraMenuDivider />
-									<SakuraButton
-										identifyOwn='menu'
-										onClick={() => startScan(session!)}
-									>
-										<FolderSearchRegular size={16} />
-										Start scan
-									</SakuraButton>
-									<SakuraButton
-										elem='link'
-										identifyOwn='menu'
-										href='/settings'
-									>
-										<Settings3Regular size={16} />
-										Settings
-									</SakuraButton>
-								</>
-							}
-						>
-							<SakuraButton
-								identify={[
-									styles.windowControl,
-									styles.arrow,
-									styles.normal,
-								].join(' ')}
-							>
-								<More1Regular size={iconSize} />
-							</SakuraButton>
-						</SakuraMenu>
-					</div>
-				)}
 				{!darwin && desktop && (
 					<div
 						className={[
@@ -223,8 +143,81 @@ export function TopNav({ minimal }: TopNavProps) {
 	);
 }
 
+export function Navigation() {
+	const iconSize = 16;
+
+	const collapsed = useSettings((s) => s.collapseNav);
+	const setCollapsed = useSettings((s) => s.setCollapseNav);
+
+	return (
+		<>
+			<div className={styles.arrows}>
+				<SakuraTooltip
+					content={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+				>
+					<SakuraButton
+						elem='button'
+						identify={`${styles.windowControl} ${styles.arrow} ${styles.normal}`}
+						onClick={() => setCollapsed(!collapsed)}
+					>
+						{collapsed ? (
+							<Icon
+								name={SidebarLeftOpenRegular}
+								size={iconSize}
+							/>
+						) : (
+							<Icon
+								name={SidebarLeftCloseFilled}
+								size={iconSize}
+							/>
+						)}
+					</SakuraButton>
+				</SakuraTooltip>
+			</div>
+			<div className={styles.arrows}>
+				<SakuraTooltip content='Back'>
+					<SakuraButton
+						elem='button'
+						identify={`${styles.windowControl} ${styles.left} ${styles.arrow}`}
+						onClick={() => window.history.back()}
+					>
+						<Icon name={LeftRegular} size={iconSize} />
+					</SakuraButton>
+				</SakuraTooltip>
+				<div className={styles.arrowDivider} />
+				<SakuraTooltip content='Forward'>
+					<SakuraButton
+						elem='button'
+						identify={`${styles.windowControl} ${styles.right} ${styles.arrow}`}
+						onClick={() => window.history.forward()}
+					>
+						<Icon name={RightRegular} size={iconSize} />
+					</SakuraButton>
+				</SakuraTooltip>
+			</div>
+			<Futaba />
+		</>
+	);
+}
+
 export function AuthStatus() {
 	const { session } = useSession();
+
+	const contents = (
+		<>
+			<SakuraButton
+				identifyOwn='menu'
+				onClick={() => startScan(session!)}
+			>
+				<FolderSearchRegular size={16} />
+				Start scan
+			</SakuraButton>
+			<SakuraButton elem='link' identifyOwn='menu' href='/settings'>
+				<Settings3Regular size={16} />
+				Settings
+			</SakuraButton>
+		</>
+	);
 
 	if (!session) {
 		return (
@@ -234,10 +227,58 @@ export function AuthStatus() {
 		);
 	}
 
+	const { data, isLoading, error } = useAvatar(session, session.username);
+	console.error(data);
+
+	const url = useMemo(() => {
+		if (!data) return undefined;
+
+		if (data.size == 13071) return '';
+
+		return URL.createObjectURL(data);
+	}, [data]);
+
+	useEffect(() => {
+		return () => {
+			if (url) URL.revokeObjectURL(url);
+		};
+	}, [url]);
+
+	if (isLoading || error) return <p>...</p>;
+
 	return (
-		<SakuraButton elem='link' identifyOwn='menu' href='/auth/logout'>
-			<Icon name={ExitRegular} size={16} />
-			Logout
-		</SakuraButton>
+		<SakuraMenu
+			content={
+				<>
+					<SakuraButton
+						elem='link'
+						identifyOwn='menu'
+						href='/auth/logout'
+					>
+						<Icon name={ExitRegular} size={16} />
+						Logout
+					</SakuraButton>
+					<SakuraMenuDivider />
+					{contents}
+				</>
+			}
+		>
+			<SakuraButton
+				className={c([
+					styles.openAvatar,
+					styles.windowControl,
+					styles.arrow,
+					styles.normal,
+				])}
+			>
+				{url ? (
+					<img className={styles.avatar} src={url} />
+				) : (
+					<span className={c([styles.avatar, styles.missingAvatar])}>
+						<Icon name={User3Filled} />
+					</span>
+				)}
+			</SakuraButton>
+		</SakuraMenu>
 	);
 }

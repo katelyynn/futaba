@@ -8,6 +8,7 @@
 .horizontal {
 	flex-direction: row;
 	align-items: center;
+	margin-top: var(--nav-gap);
 	margin-bottom: var(--card-padding);
 
 	gap: 30px;
