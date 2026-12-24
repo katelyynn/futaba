@@ -29,6 +29,18 @@ export default function Playlist() {
 	return (
 		<>
 			<SakuraBackground art={data.art} />
+			<SakuraHeader
+				art={data.art}
+				name={data.name}
+				type='playlist'
+				horizontal
+			/>
+			<SakuraActions
+				id={data.id}
+				songs={data.songs}
+				count={data.songCount}
+				type='playlist'
+			/>
 			<SakuraPage split>
 				<SakuraSplit side='left'>
 					<h3>Tracklist</h3>
@@ -50,16 +62,6 @@ export default function Playlist() {
 				</SakuraSplit>
 				<SakuraSeparator orientation='vertical' />
 				<SakuraSplit side='right'>
-					<SakuraHeader
-						art={data.art}
-						name={data.name}
-						type='playlist'
-					/>
-					<SakuraActions
-						songs={data.songs}
-						count={data.songCount}
-						type='playlist'
-					/>
 					<h3>About</h3>
 					<About />
 				</SakuraSplit>

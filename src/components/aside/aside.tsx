@@ -8,6 +8,7 @@ import {
 	GalleryVerticalFilled,
 	MicrophoneFilled,
 } from '@mingcute/react/core-filled';
+import { LoadingState } from '../loading/loading';
 
 interface SakuraAsideProps {
 	fullscreen?: boolean;
@@ -47,7 +48,7 @@ export function SakuraAside({ fullscreen }: SakuraAsideProps) {
 					</div>
 					<strong className={styles.label}>Lyrics</strong>
 				</div>
-				<p className='subtle'>not implemented</p>
+				<LoadingState>Lyrics are not implemented</LoadingState>
 			</>
 		);
 	}
