@@ -27,6 +27,7 @@
 	color: oklch(var(--l3-c));
 
 	animation: boop 1.8s var(--trans-function-ani) infinite;
+	animation-fill-mode: backwards;
 }
 
 .item1 {
