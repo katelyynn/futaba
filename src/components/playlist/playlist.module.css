@@ -28,13 +28,13 @@
 		margin-top: 4px;
 	}
 
-	transition-property: opacity, background-color, scale;
+	transition-property: opacity, background-color, translate;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
 	&:active {
 		background-color: var(--bg-atv);
-		scale: 0.98;
+		translate: 0 1px;
 	}
 
 	&:not(.visible) {
@@ -56,21 +56,21 @@
 	font-size: var(--font-size);
 	line-height: var(--line-height);
 
-	transition-property: background-color, scale;
+	transition-property: background-color, translate;
 	transition-duration: var(--trans);
 	transition-timing-function: var(--trans-function);
 
 	&:hover {
 		background-color: var(--bg-hov);
 
-		transition-property: scale;
+		transition-property: translate;
 		transition-duration: var(--trans);
 		transition-timing-function: var(--trans-function);
 	}
 
 	&:active {
 		background-color: var(--bg-atv);
-		scale: 0.98;
+		translate: 0 1px;
 	}
 
 	& > :global(.tabler-icon) {
