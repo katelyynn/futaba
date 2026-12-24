@@ -18,6 +18,9 @@
 		height: var(--pad);
 
 		background: linear-gradient(0deg, transparent, oklch(var(--b6)));
+
+		z-index: 10;
+		pointer-events: none;
 	}
 
 	&:after {
@@ -30,6 +33,9 @@
 		height: var(--pad);
 
 		background: linear-gradient(180deg, transparent, oklch(var(--b6)));
+
+		z-index: 10;
+		pointer-events: none;
 	}
 
 	overflow: hidden;
