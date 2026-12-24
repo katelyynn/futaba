@@ -151,7 +151,7 @@ export function Navigation() {
 
 	return (
 		<>
-			<div className={styles.arrows}>
+			<div className={c([styles.arrows, styles.floatingArrows])}>
 				<SakuraTooltip
 					content={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 				>
@@ -174,7 +174,7 @@ export function Navigation() {
 					</SakuraButton>
 				</SakuraTooltip>
 			</div>
-			<div className={styles.arrows}>
+			<div className={c([styles.arrows, styles.floatingArrows])}>
 				<SakuraTooltip content='Back'>
 					<SakuraButton
 						elem='button'
