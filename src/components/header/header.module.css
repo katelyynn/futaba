@@ -132,19 +132,40 @@
 }
 
 @supports (-apple-visual-effect: -apple-system-glass-material) {
-	:global(.solarium) .play {
-		position: relative;
+	:global(.solarium) {
+		.play {
+			position: relative;
+			overflow: unset;
 
-		&:after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			-apple-visual-effect: -apple-system-glass-material-clear;
-			border-radius: inherit;
+			&:after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				-apple-visual-effect: -apple-system-glass-material-clear;
+				border-radius: inherit;
+			}
+
+			& > svg {
+				z-index: 20;
+			}
 		}
 
-		& > svg {
-			z-index: 20;
-		}
+		/*.button {
+			position: relative;
+			overflow: hidden;
+
+			&:after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				-apple-visual-effect: -apple-system-glass-material-clear;
+				scale: 1.05;
+				border-radius: inherit;
+			}
+
+			& > svg {
+				z-index: 20;
+			}
+			}*/
 	}
 }

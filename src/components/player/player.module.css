@@ -49,10 +49,10 @@
 			content: '';
 			position: absolute;
 			inset: 0;
-			background: oklch(var(--b5) / 85%);
+			background: oklch(var(--b5) / 80%);
 			-apple-visual-effect: -apple-system-glass-material-clear;
 			border-radius: inherit;
-			scale: 1.05;
+			scale: 1.03;
 			z-index: -1;
 		}
 

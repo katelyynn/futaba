@@ -110,6 +110,45 @@
 	pointer-events: auto;
 }
 
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+	:global(.solarium) .imageButton {
+		backdrop-filter: unset;
+		overflow: hidden;
+		position: relative;
+
+		--opacity: 50%;
+
+		--bg: oklch(var(--h3) / var(--opacity));
+		--bg-hov: color-mix(
+			in oklch,
+			oklch(var(--h4) / var(--opacity)),
+			oklch(var(--h3) / var(--opacity)) 80%
+		);
+		--bg-atv: color-mix(
+			in oklch,
+			oklch(var(--h4) / var(--opacity)),
+			oklch(var(--h3) / var(--opacity)) 60%
+		);
+
+		&:before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			-apple-visual-effect: -apple-system-glass-material-clear;
+			border-radius: inherit;
+			scale: 1;
+			z-index: -1;
+		}
+
+		&:after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
+	}
+}
+
 .link {
 	position: absolute;
 	inset: 0;
