@@ -18,22 +18,18 @@ import {
 	SakuraMeta,
 	SakuraMetaList,
 } from '@/components/meta/meta.tsx';
-import { FastAverageColor } from 'fast-average-color';
 import { convertColour } from '@/tools/colour.ts';
 import { SakuraButton } from '@/components/button/button.tsx';
 import { SakuraTooltip } from '@/components/tooltip/tooltip.tsx';
 import { SakuraArtists } from '@/components/artists/artists.tsx';
 import {
 	CalendarRegular,
-	HistoryRegular,
 	LeftRegular,
 	RightRegular,
 } from '@mingcute/react/core-regular';
 import {
 	HeartFilled,
-	Music2Filled,
 	PauseFilled,
-	PlayCircleFilled,
 	PlayFilled,
 } from '@mingcute/react/core-filled';
 import { Icon, SpinnerIcon } from '@/components/icon/icon.tsx';
@@ -67,7 +63,15 @@ export function SakuraAlbum({
 	const ref = useRef<HTMLAnchorElement>(null);
 	const [visible, setVisible] = useState(false);
 
-	const { clearQueue, addToQueue, play } = usePlayer();
+	const {
+		clearQueue,
+		addToQueue,
+		play,
+		currentSong,
+		nowPlaying,
+		pause,
+		resume,
+	} = usePlayer();
 
 	const { session } = useSession();
 
@@ -75,6 +79,16 @@ export function SakuraAlbum({
 	const [loading, setLoading] = useState(false);
 
 	async function playAlbum() {
+		if (current) {
+			if (nowPlaying) {
+				pause();
+			} else {
+				resume();
+			}
+
+			return;
+		}
+
 		let s = songs;
 
 		console.info('attempting to play...');
@@ -157,6 +171,8 @@ export function SakuraAlbum({
 		return () => observer.disconnect();
 	}, []);
 
+	const current = currentSong && currentSong.albumId == album.id;
+
 	return (
 		<div
 			className={`${styles.album}`}
@@ -181,7 +197,11 @@ export function SakuraAlbum({
 						disabled={loading}
 					>
 						{!loading ? (
-							<Icon name={PlayFilled} />
+							nowPlaying && current ? (
+								<Icon name={PauseFilled} />
+							) : (
+								<Icon name={PlayFilled} />
+							)
 						) : (
 							<SpinnerIcon />
 						)}
