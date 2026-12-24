@@ -41,6 +41,7 @@ import {
 import { useSettings } from '@/api/settings';
 import { Icon } from '@/components/icon/icon.tsx';
 import { LoadingState } from '../loading/loading';
+import { LISTENED_ICON, PLAYLIST_ICON } from '@/types/icon';
 
 export function SideNav() {
 	const path = useLocation().pathname;
@@ -166,14 +167,14 @@ export function SideNav() {
 				</CollapsibleSidebarGroup>
 				<CollapsibleSidebarGroup
 					collapsed={collapsed}
-					icon={<Icon name={HistoryRegular} />}
+					icon={<Icon name={LISTENED_ICON} />}
 					label='Recent'
 				>
 					<SideAlbumList session={session} collapsed={collapsed} />
 				</CollapsibleSidebarGroup>
 				<CollapsibleSidebarGroup
 					collapsed={collapsed}
-					icon={<Icon name={Playlist2Filled} />}
+					icon={<Icon name={PLAYLIST_ICON} />}
 					label='Playlists'
 				>
 					<SidePlaylistList session={session} collapsed={collapsed} />

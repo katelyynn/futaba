@@ -2,7 +2,12 @@ import { forwardRef, type ReactNode } from 'react';
 import styles from './image.module.css';
 import { SakuraDialog } from '@/components/dialog/dialog.tsx';
 import { Icon } from '@/components/icon/icon.tsx';
-import { ALBUM_ICON, ARTIST_ICON, SONG_ICON } from '@/types/icon';
+import {
+	ALBUM_ICON,
+	ARTIST_ICON,
+	PLAYLIST_ICON,
+	SONG_ICON,
+} from '@/types/icon';
 import { Question2Regular } from '@mingcute/react/core-regular';
 
 interface SakuraImageProps {
@@ -43,6 +48,9 @@ export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 				break;
 			case 'song':
 				icon = SONG_ICON;
+				break;
+			case 'playlist':
+				icon = PLAYLIST_ICON;
 				break;
 		}
 
