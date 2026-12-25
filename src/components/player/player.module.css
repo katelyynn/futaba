@@ -155,10 +155,25 @@
 }
 
 .artists {
-	display: flex;
-	gap: 4px;
 	font-size: 13px;
 	line-height: 15px;
+
+	display: -webkit-box;
+	-webkit-box-orient: horizontal;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+	word-wrap: break-word;
+}
+
+.em {
+	color: oklch(var(--c2) / 80%);
+	margin: 0 4px;
+}
+
+.album {
+	color: oklch(var(--c2) / 80%);
+	text-decoration: none !important;
+	text-overflow: ellipsis;
 }
 
 .fullscreenArtists {
@@ -426,6 +441,7 @@
 	min-width: var(--w);
 	height: var(--w);
 	border-radius: 3px;
+	margin-right: 4px;
 
 	display: flex;
 	justify-content: center;
@@ -439,7 +455,7 @@
 	font-weight: var(--font-weight-medium);
 
 	position: relative;
-	top: 2px;
+	top: 1px;
 }
 
 .fullscreenExplicit {

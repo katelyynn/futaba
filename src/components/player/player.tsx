@@ -537,6 +537,7 @@ export function PlaybackSongPreview({
 							</span>
 						)}
 						<SakuraArtists
+							className={styles.innerArtists}
 							artists={currentSong.artists}
 							onClick={() => {
 								if (!fullscreen) return;
@@ -544,6 +545,17 @@ export function PlaybackSongPreview({
 								setFullscreen(false);
 							}}
 						/>
+						{currentSong.album && (
+							<>
+								<span className={styles.em}>—</span>
+								<Link
+									to={`/album/${currentSong.albumId}`}
+									className={styles.album}
+								>
+									{currentSong.album}
+								</Link>
+							</>
+						)}
 					</span>
 				</div>
 				<div className={styles.songActions}>

@@ -11,7 +11,7 @@ export async function getAlbumsV2(
 	end = 20,
 	order = 'DESC',
 	sort = 'recently_added',
-	ids?: string[]
+	ids?: string[],
 ) {
 	if (sort == 'recent') {
 		sort = 'play_date';
@@ -31,7 +31,7 @@ export async function getAlbumsV2(
 	});
 
 	if (recently_played) params.append('recently_played', 'true');
-	ids?.forEach(id => params.append('id', id));
+	ids?.forEach((id) => params.append('id', id));
 
 	const res = await requestV2(session, `api/album`, params);
 
@@ -206,6 +206,8 @@ export async function getAlbum(
 			name: song.title,
 			artists,
 			artistId: song.artistId,
+			album: song.album,
+			albumId: song.albumId,
 			duration: song.duration,
 			played: song.played,
 			plays: song.playCount,
