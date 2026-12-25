@@ -8,12 +8,16 @@
 	justify-content: center;
 	align-items: center;
 
-	z-index: 1000;
+	z-index: 10000000000;
+
+	animation-fill-mode: backwards;
+
+	pointer-events: auto;
 }
 
 .dialog {
 	width: 100%;
-	max-width: 70vw;
+	max-width: 500px;
 	max-height: 70vh;
 
 	background: oklch(var(--b5));
@@ -23,6 +27,42 @@
 	outline: none;
 
 	overflow: hidden;
+	overflow-y: auto;
+	pointer-events: auto;
+
+	animation-fill-mode: backwards;
+
+	z-index: 10000000000;
+
+	&[data-state='open'] {
+		animation: dialogIn var(--trans) var(--trans-function);
+	}
+
+	&[data-state='closed'] {
+		animation: dialogOut var(--trans) var(--trans-function);
+	}
+}
+
+@keyframes dialogIn {
+	from {
+		translate: 0 10px;
+		opacity: 0;
+	}
+	to {
+		translate: 0 0;
+		opacity: 1;
+	}
+}
+
+@keyframes dialogOut {
+	from {
+		translate: 0 0;
+		opacity: 1;
+	}
+	to {
+		translate: 0 10px;
+		opacity: 0;
+	}
 }
 
 .title {

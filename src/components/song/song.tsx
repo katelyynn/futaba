@@ -46,12 +46,18 @@ import {
 	AlbumRegular,
 	Clock2Regular,
 	HeartRegular,
+	InformationRegular,
 	ListMinusRegular,
 	ListPlusRegular,
 	More1Regular,
 	Star2Regular,
 } from '@mingcute/react/core-regular';
 import { ALBUM_ICON, ARTIST_ICON } from '@/types/icon';
+import type { session } from '@/api/client';
+import { LoadingState } from '../loading/loading';
+import { useInspect } from '@/hook/song';
+import { ErrorHandler } from '@/errorHandler';
+import { SakuraDialog } from '../dialog/dialog';
 
 interface SakuraSongListProps {
 	art?: boolean;
@@ -200,6 +206,8 @@ export function SakuraSong({
 		}
 	}
 
+	const inspectContents = <div className={styles.inspector} />;
+
 	const menu = (
 		<>
 			<SakuraMenuHeader>
@@ -310,6 +318,15 @@ export function SakuraSong({
 				<Icon name={ARTIST_ICON} size={14} />
 				Go to artist
 			</SakuraButton>
+			<SakuraDialog
+				title='About'
+				content={<Inspect session={session!} />}
+			>
+				<SakuraButton identifyOwn='menu'>
+					<Icon name={InformationRegular} size={14} />
+					About this song
+				</SakuraButton>
+			</SakuraDialog>
 		</>
 	);
 
@@ -426,6 +443,39 @@ export function SakuraSong({
 			</div>
 		</SakuraContextMenu>
 	);
+
+	function Inspect({ session }: { session: session }) {
+		const {
+			data: inspectData,
+			isLoading,
+			error,
+		} = useInspect(session, song.id);
+
+		if (isLoading)
+			return <LoadingState>Figuring out this artist...</LoadingState>;
+		if (error || !inspectData) return <ErrorHandler error={error} />;
+
+		const tags = inspectData.rawTags as Record<string, string[]>;
+
+		return (
+			<div className={styles.inspector}>
+				<div className={styles.inspect}>
+					<span className={styles.inspectLabel}>file</span>
+					<span className={styles.inspectValue}>
+						{inspectData.file}
+					</span>
+				</div>
+				{Object.entries(tags).map(([key, val]) => (
+					<div className={styles.inspect}>
+						<span className={styles.inspectLabel}>{key}</span>
+						<span className={styles.inspectValue}>
+							{val.map((v) => v)}
+						</span>
+					</div>
+				))}
+			</div>
+		);
+	}
 }
 
 export function SakuraComment({ text }: { text?: string }) {

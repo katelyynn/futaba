@@ -334,3 +334,30 @@ body {
 	width: var(--duration-size);
 	justify-content: end;
 }
+
+.inspector {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.inspect {
+	display: flex;
+	gap: 10px;
+
+	&:not(:last-child) {
+		padding-bottom: 6px;
+		border-bottom: 1px solid var(--separator-base);
+	}
+}
+
+.inspectLabel {
+	flex: 1;
+	color: oklch(var(--c3));
+}
+.inspectValue {
+	flex: 1;
+	user-select: text;
+	-webkit-user-select: text;
+	pointer-events: auto;
+}
