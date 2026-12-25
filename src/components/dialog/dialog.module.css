@@ -1,12 +1,33 @@
 .overlay {
-  position: fixed;
-  inset: 0;
+	position: fixed;
+	inset: 0;
 
-  background: oklch(var(--b7) / 50%);
+	background: oklch(var(--b7) / 50%);
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 
-  z-index: 1000;
+	z-index: 1000;
+}
+
+.dialog {
+	width: 100%;
+	max-width: 70vw;
+	max-height: 70vh;
+
+	background: oklch(var(--b5));
+	padding: var(--card-padding);
+	border: 1px solid var(--card-border-base);
+	border-radius: var(--card-radius);
+	outline: none;
+}
+
+.title {
+	font-size: 16px;
+	line-height: 20px;
+
+	padding-bottom: var(--pad);
+	margin-bottom: var(--pad);
+	border-bottom: 1px solid var(--card-border-base);
 }

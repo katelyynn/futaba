@@ -63,6 +63,7 @@ import { sanitise } from '@/tools/url';
 import { LoadingState } from '@/components/loading/loading';
 import DOMPurify from 'dompurify';
 import { Markdown } from '@/components/markdown/markdown';
+import { AboutPanel } from '@/components/about/about';
 
 export default function Album() {
 	const [loved, setLoved] = useState(false);
@@ -267,17 +268,17 @@ export default function Album() {
 	);
 
 	function About() {
-		const { data, isLoading, error } = useAlbumInfo(session, id);
+		const { data: aboutData, isLoading, error } = useAlbumInfo(session, id);
 
 		if (isLoading)
 			return <LoadingState>Figuring out this album...</LoadingState>;
 		if (error) return <ErrorHandler error={error} />;
 
-		if (!data.notes) return;
+		if (!aboutData.notes) return;
 
-		const clean = DOMPurify.sanitize(data.notes);
+		const clean = DOMPurify.sanitize(aboutData.notes);
 
-		return <Markdown text={clean} />;
+		return <AboutPanel name={dataV2!.name} text={clean} />;
 	}
 
 	function OtherAlbumsByArtist() {

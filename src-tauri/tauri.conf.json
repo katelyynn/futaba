@@ -2,7 +2,7 @@
 	"$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
 	"productName": "futaba",
 	"version": "26.12.24",
-	"identifier": "com.katelyn.futaba",
+	"identifier": "pet.yuzu.futaba",
 	"build": {
 		"frontendDist": "../dist",
 		"devUrl": "http://localhost:5173",

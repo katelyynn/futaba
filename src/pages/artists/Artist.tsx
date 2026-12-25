@@ -26,6 +26,7 @@ import { sanitise } from '@/tools/url';
 import DOMPurify from 'dompurify';
 import { Markdown } from '@/components/markdown/markdown';
 import styles from './Artist.module.css';
+import { AboutPanel } from '@/components/about/about';
 
 export default function Artist() {
 	const [loved, setLoved] = useState(false);
@@ -186,16 +187,20 @@ export default function Artist() {
 	);
 
 	function About() {
-		const { data, isLoading, error } = useArtistInfo(session, id);
+		const {
+			data: aboutData,
+			isLoading,
+			error,
+		} = useArtistInfo(session, id);
 
 		if (isLoading)
 			return <LoadingState>Figuring out this artist...</LoadingState>;
 		if (error) return <ErrorHandler error={error} />;
 
-		if (!data.biography) return;
+		if (!aboutData.biography) return;
 
-		const clean = DOMPurify.sanitize(data.biography);
+		const clean = DOMPurify.sanitize(aboutData.biography);
 
-		return <Markdown text={clean} />;
+		return <AboutPanel name={data!.name} text={clean} />;
 	}
 }
