@@ -97,7 +97,13 @@ export const SakuraImage = forwardRef<HTMLDivElement, SakuraImageProps>(
 			return (
 				<SakuraDialog
 					title={'avatar'}
-					content={<img src={url} alt='something' />}
+					content={
+						<img
+							className={styles.expanded}
+							src={url}
+							alt='something'
+						/>
+					}
 				>
 					{elem}
 				</SakuraDialog>

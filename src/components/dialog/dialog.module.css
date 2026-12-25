@@ -21,6 +21,8 @@
 	border: 1px solid var(--card-border-base);
 	border-radius: var(--card-radius);
 	outline: none;
+
+	overflow: hidden;
 }
 
 .title {
