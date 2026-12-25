@@ -1,7 +1,7 @@
 {
 	"$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
 	"productName": "futaba",
-	"version": "26.12.24",
+	"version": "26.12.25",
 	"identifier": "pet.yuzu.futaba",
 	"build": {
 		"frontendDist": "../dist",
